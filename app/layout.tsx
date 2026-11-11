@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import Header from "@/components/layout/Header";
+import ScrollReveal from "@/components/layout/ScrollReveal";
+import SoonDialog from "@/components/layout/SoonDialog";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.gcode.in"),
+  title: {
+    default: "GCODE | Global Community of Domain Experts",
+    template: "%s | GCODE",
+  },
+  description:
+    "GCODE is a global platform that connects domain experts, industry professionals, and interns to collaborate, share expertise, and drive innovation.",
+  icons: { icon: "/favicon.ico" },
+  openGraph: { siteName: "GCODE", type: "website", images: ["/assets/img/hero.jpg"] },
+};
+
+export const viewport: Viewport = { themeColor: "#1b3041" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        {children}
+        <SoonDialog />
+        <ScrollReveal />
+      </body>
+    </html>
+  );
+}
