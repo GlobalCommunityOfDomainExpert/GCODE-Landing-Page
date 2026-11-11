@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MATCH_ROLES } from "@/data/home";
 import { SIGNUP, icon } from "@/lib/site";
+import { reduceMotion } from "@/lib/motion";
 
 const MS = 3800;
 
@@ -18,7 +19,7 @@ export default function MatchCard() {
   const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
-    setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setReduce(reduceMotion());
     if (!ref.current || !("IntersectionObserver" in window)) { setVisible(true); return; }
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
     io.observe(ref.current);

@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { GAP_GROUPS, GAP_TAB_ORDER, type GroupKey } from "@/data/home";
 import { icon } from "@/lib/site";
+import { reduceMotion } from "@/lib/motion";
 
 type Mode = "off" | "on";
 
@@ -33,7 +34,7 @@ export default function GapMap() {
   useEffect(() => {
     const el = mapRef.current;
     if (!el || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduceMotion()) return;
     let started = false;
     let cycle: ReturnType<typeof setInterval> | undefined;
     let kick: ReturnType<typeof setTimeout> | undefined;

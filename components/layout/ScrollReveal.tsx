@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { ANIMATIONS_OFF } from "@/lib/motion";
 
 /** Fades `.reveal` elements in as they scroll into view, staggered among siblings. Re-runs on navigation. */
 export default function ScrollReveal() {
@@ -9,7 +10,7 @@ export default function ScrollReveal() {
 
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)");
-    if (!("IntersectionObserver" in window)) {
+    if (ANIMATIONS_OFF || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-in"));
       return;
     }

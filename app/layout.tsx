@@ -1,3 +1,4 @@
+import { ANIMATIONS_OFF } from "@/lib/motion";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Header from "@/components/layout/Header";
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: "#1b3041" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-motion={ANIMATIONS_OFF ? "off" : undefined}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

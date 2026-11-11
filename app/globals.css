@@ -513,6 +513,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+/* NEXT_PUBLIC_DISABLE_ANIMATIONS=true (see lib/motion.ts): everything visible and static */
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] .reveal { opacity: 1 !important; transform: none !important; }
+html[data-motion="off"] .hero__img { transform: none; }
 
 h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
