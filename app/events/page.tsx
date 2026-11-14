@@ -35,10 +35,10 @@ export default function EventsPage() {
           <Button href="#upcoming" kind="line">See what&apos;s on</Button>
         </>}
         visual={
-          <div className="devices">
+          <div className="relative pb-12">
             <BrowserFrame src="/assets/shots/events-hero.webp" url="events.gcode.in/events"
-              alt="The GCODE Events homepage with search and event categories" className="devices__browser" />
-            <PhoneFrame src="/assets/shots/event-mobile.webp" alt="An event page on GCODE Events on a phone" className="devices__phone" />
+              alt="The GCODE Events homepage with search and event categories" className="w-[92%]" />
+            <PhoneFrame src="/assets/shots/event-mobile.webp" alt="An event page on GCODE Events on a phone" className="absolute bottom-0 right-0 w-[190px] upto-560:w-[130px] upto-560:rounded-[26px] upto-560:p-1.5 upto-560:[&_img]:rounded-[21px]" />
           </div>
         }
       />
@@ -49,7 +49,7 @@ export default function EventsPage() {
         <Formats items={EVENT_FORMATS} />
       </Section>
 
-      <Section className="sec--tint" id="upcoming">
+      <Section tone="tint" id="upcoming">
         <SectionHead chapter="Upcoming" title="On the calendar"
           text={<>A snapshot from events.gcode.in — the live list is always on <a href={EVENTS_APP}>the Events site</a>.</>} />
         <EventGrid events={UPCOMING_EVENTS} cols={2} />
@@ -68,10 +68,10 @@ export default function EventsPage() {
         <Feature num="03" title="Register and get your ticket"
           text="Register in a few taps on any device. You get a booking reference and a ticket with a QR code for check-in."
           bullets={["Works beautifully on mobile", "Booking reference and QR ticket", "Join instructions in one place"]}
-          visual={<PhoneFrame src="/assets/shots/event-mobile.webp" alt="GCODE Events on a phone" className="phone--solo" />} />
+          visual={<PhoneFrame src="/assets/shots/event-mobile.webp" alt="GCODE Events on a phone" className="w-[280px] upto-560:w-[240px]" />} />
       </Section>
 
-      <Section className="sec--tint">
+      <Section tone="tint">
         <SectionHead chapter="Past events" title="The community has been busy" text="A few recent events hosted on GCODE." />
         <EventGrid events={PAST_EVENTS} />
       </Section>
@@ -87,7 +87,7 @@ export default function EventsPage() {
           { title: "Attendee management", text: "Registrations, booking references and QR check-in." },
           { title: "Community reach", text: "Get discovered by GCODE's experts, interns, startups and institutions." },
         ]} />
-        <div className="center reveal"><Button href={HOST}>Talk to us about hosting</Button></div>
+        <div className="reveal mt-12 text-center"><Button href={HOST}>Talk to us about hosting</Button></div>
       </Section>
 
       <Faq items={[

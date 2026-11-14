@@ -40,21 +40,21 @@ export default function OpportunitiesPage() {
         ]} />
       </Section>
 
-      <Section className="sec--tint">
+      <Section tone="tint">
         <Split>
           <SplitCol
             title="Looking for work?"
             items={["Browse jobs, internships and projects in one place", "Apply with your GCODE profile", "Get noticed by founders and domain experts", "Grow with mentorship along the way"]}
-            footer={<Button href={OPPS} size="md">Notify me</Button>}
+            footer={<Button href={OPPS} size="md" className="mt-[26px]">Notify me</Button>}
           />
           <SplitCol
             alt
             title="Hiring or building?"
             items={["Post a job, internship or project", "Reach domain experts, interns and freshers", "Find cost-effective talent for R&D and projects", "Build a pipeline for future hires"]}
-            footer={<Button href={OPPS} kind="red" size="md">Notify me</Button>}
+            footer={<Button href={OPPS} kind="red" size="md" className="mt-[26px]">Notify me</Button>}
           />
         </Split>
-        <p className="center muted reveal">Jobs, internships and projects are coming soon to GCODE.</p>
+        <p className="reveal mt-12 text-center text-[14px] text-ink-2">Jobs, internships and projects are coming soon to GCODE.</p>
       </Section>
 
       <Related current="/opportunities" />

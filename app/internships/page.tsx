@@ -44,7 +44,7 @@ export default function InternshipsPage() {
         ]} />
       </Section>
 
-      <Section className="sec--tint">
+      <Section tone="tint">
         <SectionHead chapter="The GCODE way" title="Internships inside a community"
           text="On GCODE, interns don't work alone — they work alongside domain experts, founders and researchers." />
         <Split>
@@ -57,7 +57,7 @@ export default function InternshipsPage() {
               "Build technical, managerial and soft skills",
               "Stand out with practical, cross-domain experience",
             ]}
-            footer={<Link className="link-arrow link-arrow--dark" href="/for-interns">GCODE for Interns &amp; Freshers <span aria-hidden="true">→</span></Link>}
+            footer={<Link className="text-navy" href="/for-interns">GCODE for Interns &amp; Freshers <span aria-hidden="true">→</span></Link>}
           />
           <SplitCol
             alt
@@ -69,7 +69,7 @@ export default function InternshipsPage() {
               "Identify potential hires from a motivated talent pool",
               "Build a talent pipeline for future growth",
             ]}
-            footer={<Link className="link-arrow link-arrow--dark" href="/for-startups">GCODE for Startups &amp; MSMEs <span aria-hidden="true">→</span></Link>}
+            footer={<Link className="text-navy" href="/for-startups">GCODE for Startups &amp; MSMEs <span aria-hidden="true">→</span></Link>}
           />
         </Split>
       </Section>

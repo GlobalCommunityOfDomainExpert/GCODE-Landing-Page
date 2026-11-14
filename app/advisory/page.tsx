@@ -33,15 +33,15 @@ export default function AdvisoryPage() {
           <Button href="#how" kind="line">See how it works</Button>
         </>}
         visual={<>
-          <div className="snipstack">
-            <DirCard {...PRODUCT_MENTOR} tags={["Product", "Go-to-market", "Pricing"]} />
-            <div className="snipstack__b"><Calendar /></div>
+          <div className="relative grid grid-cols-1 pb-[120px] pr-[22%] upto-560:gap-3.5 upto-560:p-0">
+            <DirCard {...PRODUCT_MENTOR} tags={["Product", "Go-to-market", "Pricing"]} className="max-w-[330px] -rotate-2 upto-560:max-w-none upto-560:rotate-0" />
+            <div className="absolute bottom-0 right-0 w-[64%] rotate-[1.5deg] upto-560:static upto-560:w-full upto-560:rotate-0"><Calendar className="max-w-none" /></div>
           </div>
           <SampleNote />
         </>}
       />
 
-      <Section className="sec--tight">
+      <Section tight>
         <FactBar items={[
           { title: "1:1", text: "video sessions with domain experts" },
           { title: "10 min", text: "room opens before your session" },
@@ -74,16 +74,16 @@ export default function AdvisoryPage() {
           visual={<VideoRoom />} />
       </Section>
 
-      <Section className="sec--dark" id="experts">
+      <Section tone="dark" id="experts">
         <SectionHead light chapter="For experts" title="Turn experience into impact — and income"
           text="Publish your services and weekly hours, accept the requests that fit, and get paid automatically." />
-        <div className="duo">
-          <div className="duo__col reveal">
+        <div className="mb-14 grid grid-cols-2 gap-7 upto-900:grid-cols-1">
+          <div className="reveal rounded-[22px] border border-white/10 bg-white/4 p-7 [&>h3]:mb-2 [&>h3]:mt-6 [&>h3]:text-[22px] [&>h3]:text-white [&>p]:text-[15px] [&>p]:text-white/70">
             <BookingRequest />
             <h3>Stay in control of your calendar</h3>
             <p>Accept, decline or propose a new time. The other person can accept the new time, or decline and the original time stands.</p>
           </div>
-          <div className="duo__col reveal">
+          <div className="reveal rounded-[22px] border border-white/10 bg-white/4 p-7 [&>h3]:mb-2 [&>h3]:mt-6 [&>h3]:text-[22px] [&>h3]:text-white [&>p]:text-[15px] [&>p]:text-white/70">
             <Payouts />
             <h3>Simple, predictable payouts</h3>
             <p>Add a bank account or UPI ID once. Earnings move from escrow to your account on a weekly schedule.</p>
@@ -94,7 +94,7 @@ export default function AdvisoryPage() {
           { title: "Add services & hours", text: "List the sessions you offer, set prices (or make them free) and your weekly availability." },
           { title: "Publish & get booked", text: "Your profile goes live in the directory. Share it to get your first request." },
         ]} />
-        <div className="center reveal"><Button href={ADVISORY} kind="red" arrow>Join the expert waitlist</Button></div>
+        <div className="reveal mt-12 text-center"><Button href={ADVISORY} kind="red" arrow>Join the expert waitlist</Button></div>
       </Section>
 
       <Faq items={[

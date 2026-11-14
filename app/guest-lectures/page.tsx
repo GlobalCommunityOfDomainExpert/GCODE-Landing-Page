@@ -44,7 +44,7 @@ export default function GuestLecturesPage() {
         ]} />
       </Section>
 
-      <Section className="sec--tint">
+      <Section tone="tint">
         <SectionHead chapter="Formats" title="Choose the format that fits" />
         <Formats items={[
           { title: "Guest lecture", text: "A single session on a topic from a practitioner." },

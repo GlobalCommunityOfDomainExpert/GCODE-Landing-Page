@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
+        <a className="absolute -left-[999px] top-2 z-[100] rounded-lg bg-navy px-3.5 py-2 text-white focus:left-2" href="#main">Skip to content</a>
         <Header />
         {children}
         <SoonDialog />

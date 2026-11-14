@@ -5,12 +5,13 @@ import Footer from "./Footer";
 export default function SubPage({ children, ctaTitle, cta }: { children: ReactNode; ctaTitle: ReactNode; cta: ReactNode }) {
   return (
     <>
-      <main id="main" className="sub">{children}</main>
+      {/* "sub" lets shared sections adapt to inner pages, e.g. <Faq> adds top padding via in-[.sub]: */}
+      <main id="main" className="sub overflow-x-clip">{children}</main>
       <Footer
         top={
-          <div className="cta-mini">
-            <h2>{ctaTitle}</h2>
-            <div className="btn-row">{cta}</div>
+          <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-14 pt-[72px]">
+            <h2 className="max-w-[640px] text-[clamp(28px,3.6vw,44px)] text-white">{ctaTitle}</h2>
+            <div className="flex flex-wrap gap-3">{cta}</div>
           </div>
         }
       />

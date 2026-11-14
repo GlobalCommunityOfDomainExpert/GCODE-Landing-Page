@@ -4,6 +4,12 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { GAP_GROUPS, GAP_TAB_ORDER, type GroupKey } from "@/data/home";
 import { icon } from "@/lib/site";
 import { reduceMotion } from "@/lib/motion";
+import { Chapter } from "@/components/ui";
+import { cn } from "@/lib/cn";
+
+/** Detail text that fades out while the article has .is-swap */
+const SWAP = "transition-[opacity,translate] duration-[250ms] ease-brand in-[.is-swap]:translate-y-1 in-[.is-swap]:opacity-0";
+const LABEL = "text-[11.5px] font-semibold uppercase tracking-[.08em] text-ink-2";
 
 type Mode = "off" | "on";
 
@@ -60,90 +66,134 @@ export default function GapMap() {
   const cur = BY_KEY[sel];
   const [ax, ay] = cur.pos;
   const d = BY_KEY[text.sel];
+  const on = mode === "on";
 
   return (
-    <section className={`gap2${mode === "on" ? " gmap-on" : ""}`} id="gap">
-      <div className="wrap gap2__inner">
-        <div className="gap2__copy">
-          <p className="chapter reveal"><span>01</span> The gap — and the fix</p>
-          <h2 className="reveal">Talent, expertise and opportunity already exist. <em>They just don&apos;t meet.</em></h2>
-          <p className="gap2__lead reveal">Every group has something the others need — and a problem it can&apos;t solve alone. Pick a group to see its gap, then flip GCODE on to see what changes.</p>
+    <section className="py-[120px] upto-600:py-20" id="gap">
+      <div className="wrap grid grid-cols-[1fr_1.05fr] items-center gap-16 upto-1024:grid-cols-[minmax(0,1fr)] upto-1024:gap-12">
+        <div className="min-w-0">
+          <Chapter className="reveal"><span>01</span> The gap — and the fix</Chapter>
+          <h2 className="reveal mb-4 text-[clamp(32px,3.8vw,50px)] leading-[1.08] [&_em]:not-italic [&_em]:text-red">Talent, expertise and opportunity already exist. <em>They just don&apos;t meet.</em></h2>
+          <p className="reveal max-w-[540px] text-[17px] text-ink-2">Every group has something the others need — and a problem it can&apos;t solve alone. Pick a group to see its gap, then flip GCODE on to see what changes.</p>
 
-          <button className="gswitch reveal" type="button" role="switch" aria-checked={mode === "on"} aria-label="Show the community with GCODE" onClick={toggle}>
-            <span className="gswitch__lbl gswitch__lbl--off">Without GCODE</span>
-            <span className="gswitch__track" aria-hidden="true"><span className="gswitch__knob"><img src="/assets/gcode-logo.png" alt="" /></span></span>
-            <span className="gswitch__lbl gswitch__lbl--on">With GCODE</span>
+          <button
+            className={cn(
+              "reveal mb-6 mt-[30px] inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-line-2 bg-white px-[18px] py-2.5 font-sans text-[15px] font-semibold leading-[normal] shadow-[0_10px_30px_-18px_#1a2f3f55] transition-[border-color,box-shadow] duration-300 hover:border-navy",
+              "upto-420:gap-2.5 upto-420:px-3.5 upto-420:py-2 upto-420:text-[13.5px]",
+              on && "border-[#c8323c55] shadow-[0_10px_30px_-16px_#c8323c66] hover:border-[#c8323c55]",
+            )}
+            type="button" role="switch" aria-checked={on} aria-label="Show the community with GCODE" onClick={toggle}
+          >
+            <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-ink-2 opacity-60" : "text-navy")}>Without GCODE</span>
+            <span className={cn("relative h-[34px] w-16 flex-none rounded-full shadow-[inset_0_1px_3px_rgba(15,29,41,.2)] transition-[background-color] duration-[400ms] ease-brand upto-420:h-[30px] upto-420:w-14", on ? "bg-red" : "bg-[#c9d0d7]")} aria-hidden="true">
+              <span className={cn(
+                "absolute left-[3px] top-[3px] grid size-7 place-items-center overflow-hidden rounded-full bg-white shadow-[0_2px_6px_rgba(15,29,41,.3)] transition-[translate] duration-[450ms] ease-[cubic-bezier(.5,1.6,.4,1)] upto-420:size-6",
+                on && "translate-x-[30px] upto-420:translate-x-[26px]",
+              )}>
+                {/* Shows just the "G" ring from the wordmark */}
+                <img className={cn("size-[22px] object-cover object-[3%_50%] transition-[filter] duration-[400ms] upto-420:size-[19px]", !on && "[filter:grayscale(1)_opacity(.6)]")} src="/assets/gcode-logo.png" alt="" />
+              </span>
+            </span>
+            <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-red" : "text-ink-2 opacity-60")}>With GCODE</span>
           </button>
 
-          <div className="gps reveal" role="tablist" aria-label="Choose a group">
+          <div className="reveal flex flex-wrap gap-2 upto-600:no-scrollbar upto-600:-mx-4 upto-600:flex-nowrap upto-600:overflow-x-auto upto-600:px-4 upto-600:pb-1" role="tablist" aria-label="Choose a group">
             {GAP_TAB_ORDER.map((k) => {
               const g = BY_KEY[k];
-              const on = k === sel;
+              const isOn = k === sel;
               return (
-                <button key={k} className={`gp${on ? " is-on" : ""}`} type="button" role="tab" aria-selected={on} onClick={() => pick(k)}>
-                  <img src={icon(g.icon)} alt="" />{g.label}
+                <button key={k} type="button" role="tab" aria-selected={isOn} onClick={() => pick(k)}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-2 bg-white py-1.5 pl-1.5 pr-3 font-sans text-[14px] font-medium leading-[normal] text-navy transition-[border-color,background-color,color] duration-200 hover:border-navy upto-600:flex-none",
+                    isOn && "border-navy bg-navy text-white",
+                  )}>
+                  <img className="size-[26px] rounded-full border border-line bg-white p-1" src={icon(g.icon)} alt="" />{g.label}
                 </button>
               );
             })}
           </div>
 
-          <article ref={detailRef} className="gdetail reveal" aria-live="polite">
-            <p className="gdetail__quote">{d.quote}</p>
-            <div className="gdetail__grid">
-              <div><small>{d.p} bring</small><b>{d.has}</b></div>
-              <div><small>{d.p} need</small><b>{d.need}</b></div>
+          {/* .is-swap is toggled on this element via classList (see effect above); children fade with in-[.is-swap]: */}
+          <article ref={detailRef} className="reveal mt-5 rounded-[18px] border border-line bg-white p-6 shadow-[0_24px_48px_-32px_#1a2f3f55] upto-600:p-[18px]" aria-live="polite">
+            <p className={`mb-[18px] font-display text-[21px] font-semibold leading-[1.3] text-navy ${SWAP}`}>{d.quote}</p>
+            <div className="grid grid-cols-2 gap-3 upto-600:grid-cols-1">
+              <div className="grid gap-1 rounded-xl bg-page px-4 py-3.5"><small className={LABEL}>{d.p} bring</small><b className={`text-[14.5px] font-semibold leading-[1.4] text-navy ${SWAP}`}>{d.has}</b></div>
+              <div className="grid gap-1 rounded-xl bg-page px-4 py-3.5"><small className={LABEL}>{d.p} need</small><b className={`text-[14.5px] font-semibold leading-[1.4] text-navy ${SWAP}`}>{d.need}</b></div>
             </div>
-            <p className="gdetail__fix">
-              <span>{text.mode === "on" ? "With GCODE" : "Without GCODE"}</span>
-              <b>{text.mode === "on" ? d.on : d.off}</b>
+            <p className={cn(
+              "mt-3 flex items-baseline gap-3 rounded-xl border-l-[3px] px-4 py-3.5 transition-[background-color,border-color] duration-[400ms] upto-600:flex-col upto-600:gap-1",
+              on ? "border-red bg-red-soft" : "border-ink-2 bg-[#1b30410a]",
+            )}>
+              <span className={cn("flex-none text-[11.5px] font-bold uppercase tracking-[.08em]", on ? "text-red" : "text-ink-2")}>{text.mode === "on" ? "With GCODE" : "Without GCODE"}</span>
+              <b className={`text-[14.5px] font-medium leading-[1.45] text-ink ${SWAP}`}>{text.mode === "on" ? d.on : d.off}</b>
             </p>
           </article>
         </div>
 
-        <div className="gmap reveal" ref={mapRef} data-state={mode} data-sel={sel}>
-          <svg viewBox="0 0 500 500" aria-hidden="true">
-            <circle className="gmap__orbit" cx="250" cy="250" r="185" />
+        <div className="reveal relative mx-auto aspect-square w-full min-w-0 max-w-[560px] before:absolute before:inset-[6%] before:rounded-full before:bg-[radial-gradient(circle,#fff_0%,#ffffff00_70%)] before:content-[''] upto-1024:max-w-[480px]" ref={mapRef} data-state={mode} data-sel={sel}>
+          <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500" aria-hidden="true">
+            <circle className="fill-none stroke-line-2 [stroke-dasharray:3_7] [stroke-width:1.5]" cx="250" cy="250" r="185" />
             {GAP_GROUPS.map((g) => {
               const hot = g.key === sel || cur.from.includes(g.key);
               return (
                 <Fragment key={g.key}>
-                  <line className="spoke-off" x1={g.pos[0]} y1={g.pos[1]} x2={g.spokeEnd[0]} y2={g.spokeEnd[1]} />
-                  <line className={`spoke-on${hot ? " is-hot" : ""}`} data-k={g.key} x1="250" y1="250" x2={g.pos[0]} y2={g.pos[1]} />
+                  <line className={cn("stroke-[#9aa5b1] stroke-2 transition-opacity duration-500 [stroke-dasharray:5_6] [stroke-linecap:round]", on && "opacity-0")} x1={g.pos[0]} y1={g.pos[1]} x2={g.spokeEnd[0]} y2={g.spokeEnd[1]} />
+                  <line className={cn("stroke-2 transition-[opacity,stroke] duration-500", hot ? "stroke-[#c8323c40]" : "stroke-[#1b304133]", on ? "opacity-100" : "opacity-0")} data-k={g.key} x1="250" y1="250" x2={g.pos[0]} y2={g.pos[1]} />
                 </Fragment>
               );
             })}
             <g>
               {cur.from.map((k) => {
                 const [bx, by] = BY_KEY[k].pos;
-                if (mode === "on") {
-                  return <path key={`${sel}-${k}-on`} className="glink glink--on" d={`M${ax},${ay} Q250,250 ${bx},${by}`} />;
+                if (on) {
+                  return <path key={`${sel}-${k}-on`} className="animate-dash fill-none stroke-red opacity-90 [stroke-dasharray:8_8] [stroke-linecap:round] [stroke-width:2.5]" d={`M${ax},${ay} Q250,250 ${bx},${by}`} />;
                 }
                 // Direct attempt that never connects: dotted line broken by an ✕ in the middle
                 const mx = (ax + bx) / 2, my = (ay + by) / 2;
                 return (
                   <Fragment key={`${sel}-${k}-off`}>
-                    <path className="glink glink--off" d={`M${ax},${ay} L${bx},${by}`} />
-                    <g className="gx"><circle cx={mx} cy={my} r="11" /><text x={mx} y={my}>✕</text></g>
+                    <path className="fill-none stroke-[#b9c1ca] [stroke-dasharray:2_7] [stroke-linecap:round] [stroke-width:2.5]" d={`M${ax},${ay} L${bx},${by}`} />
+                    <g>
+                      <circle className="fill-white stroke-[#c9d0d7] [stroke-width:1.5]" cx={mx} cy={my} r="11" />
+                      <text className="fill-red [dominant-baseline:central] [font:700_14px_var(--font-sans)] [text-anchor:middle]" x={mx} y={my}>✕</text>
+                    </g>
                   </Fragment>
                 );
               })}
             </g>
           </svg>
-          <div className="gmap__hub">
-            <span className="gmap__q">?</span>
-            <img src="/assets/gcode-logo.png" alt="GCODE" />
+          <div className={cn(
+            "absolute left-1/2 top-1/2 grid aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-white transition-[border-color,box-shadow] duration-500",
+            on ? "animate-hubpulse border-solid border-transparent shadow-[0_0_0_10px_var(--color-red-soft),0_24px_50px_-20px_#1a2f3f66]" : "border-dashed border-[#b9c1ca]",
+          )}>
+            <span className={cn("font-display text-[44px] font-extrabold text-[#b9c1ca] transition-opacity duration-[400ms] upto-600:text-[30px]", on && "opacity-0")}>?</span>
+            <img className={cn("absolute w-[74%] transition-[opacity,scale] duration-500 ease-brand", on ? "scale-100 opacity-100" : "scale-80 opacity-0")} src="/assets/gcode-logo.png" alt="GCODE" />
           </div>
           {GAP_GROUPS.map((g) => {
-            const cls = ["gnode", g.key === sel && "is-sel", cur.from.includes(g.key) && "is-match"].filter(Boolean).join(" ");
+            const isSel = g.key === sel;
+            const isMatch = on && cur.from.includes(g.key);
             return (
-              <button key={g.key} className={cls} type="button" aria-label={g.aria} onClick={() => pick(g.key)}
+              <button key={g.key} type="button" aria-label={g.aria} onClick={() => pick(g.key)}
+                className="group/node absolute left-(--x) top-(--y) z-[2] grid -translate-x-1/2 -translate-y-1/2 cursor-pointer justify-items-center gap-2 border-0 bg-transparent p-0"
                 style={{ ["--x" as string]: pct(g.pos[0]), ["--y" as string]: pct(g.pos[1]) }}>
-                <span className="gnode__icon"><img src={icon(g.icon)} alt="" /></span>
-                <span className="gnode__label">{g.label}</span>
+                <span className={cn(
+                  "grid size-[72px] place-items-center rounded-[22px] border-[1.5px] border-line-2 bg-white shadow-[0_14px_30px_-18px_#1a2f3f66] transition-[translate,scale,border-color,box-shadow,filter,opacity] duration-[350ms] ease-brand group-hover/node:-translate-y-[3px] upto-600:size-[52px] upto-600:rounded-2xl",
+                  !on && !isSel && "opacity-70 grayscale",
+                  isSel && "scale-[1.08] border-navy shadow-[0_0_0_5px_#1b304114,0_18px_36px_-18px_#1a2f3f88]",
+                  isMatch && "border-red shadow-[0_0_0_5px_var(--color-red-soft),0_18px_36px_-18px_#1a2f3f88]",
+                )}>
+                  <img className="size-10 upto-600:size-[30px]" src={icon(g.icon)} alt="" />
+                </span>
+                <span className={cn(
+                  "whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-[3px] text-[13px] font-semibold text-navy transition-[color,background-color] duration-300 upto-600:px-[7px] upto-600:py-0.5 upto-600:text-[11px]",
+                  !on && "text-ink-2",
+                  isSel && "border-navy bg-navy text-white",
+                  isMatch && "border-[#c8323c40] text-red",
+                )}>{g.label}</span>
               </button>
             );
           })}
-          <p className="gmap__cap">{mode === "on" ? "One community. Every need has a match." : "Five groups, working in silos."}</p>
+          <p className={cn("absolute inset-x-0 -bottom-2 text-center text-[14px] font-semibold", on ? "text-red" : "text-ink-2")}>{on ? "One community. Every need has a match." : "Five groups, working in silos."}</p>
         </div>
       </div>
     </section>

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { EVENTS_APP, mailto } from "@/lib/site";
 import LaunchPill from "@/components/ui/LaunchPill";
+import { buttonClass } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 
 const SOON = {
   advisory: {
@@ -67,20 +69,26 @@ export default function SoonDialog() {
 
   return (
     <div
-      className={`soon${open ? " is-open" : ""}`}
+      className={cn(
+        "fixed inset-0 z-[200] grid place-items-center bg-[rgba(15,29,41,.55)] p-4 backdrop-blur-[4px] transition-[opacity,visibility] duration-[250ms]",
+        open ? "visible opacity-100" : "invisible opacity-0",
+      )}
       role="dialog"
       aria-modal="true"
       aria-labelledby="soonTitle"
       onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="soon__box">
-        <button ref={closeRef} className="soon__x" type="button" aria-label="Close" onClick={() => setOpen(false)}>×</button>
-        <div className="soon__tag">{c.tag}</div>
-        <h3 id="soonTitle">{c.title}</h3>
-        <p>{c.body}</p>
-        <div className="soon__actions">
-          <a className="btn btn--navy" href={mailto(c.subject)}>Notify me</a>
-          <a className="btn btn--line" href={EVENTS_APP}>Explore events</a>
+      <div className={cn(
+        "relative w-full max-w-[440px] rounded-[22px] bg-white px-7 pb-[26px] pt-8 text-left shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)] transition-transform duration-300 ease-brand",
+        open ? "[transform:none]" : "[transform:translateY(12px)_scale(.98)]",
+      )}>
+        <button ref={closeRef} className="absolute right-3.5 top-3.5 size-9 cursor-pointer rounded-full border border-line-2 bg-white text-[18px] text-navy hover:border-navy" type="button" aria-label="Close" onClick={() => setOpen(false)}>×</button>
+        <div className="mb-4">{c.tag}</div>
+        <h3 id="soonTitle" className="mb-2.5 pr-8 text-[26px]">{c.title}</h3>
+        <p className="text-[15.5px] text-ink-2">{c.body}</p>
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          <a className={buttonClass("navy", "md", "flex-[1_1_auto]")} href={mailto(c.subject)}>Notify me</a>
+          <a className={buttonClass("line", "md", "flex-[1_1_auto]")} href={EVENTS_APP}>Explore events</a>
         </div>
       </div>
     </div>

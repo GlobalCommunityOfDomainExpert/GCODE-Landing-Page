@@ -98,7 +98,8 @@ export type Tier = {
   variant: "learn" | "build" | "lead";
   name: string;
   tag: string;
-  tagClass?: string;
+  /** Tag colour; navy when omitted */
+  tagTone?: "red" | "light";
   flag?: string;
   for: string;
   /** Big line: [before, emphasised, after] */
@@ -113,11 +114,11 @@ export const TIERS: Tier[] = [
   { variant: "learn", name: "Learn", tag: "Interns & Freshers", for: "For students and early-career talent who learn by doing.",
     big: ["Get ", "real", " work."], cta: "Join as an intern", ctaKind: "line", more: "/for-interns",
     perks: ["Internships with startups and MSMEs", "Mentorship from industry and academic leaders", "Exposure to veterans, founders and researchers", "Hackathons and ideathons to sharpen your edge", "A network that opens career doors"] },
-  { variant: "build", name: "Build", tag: "Startups & MSMEs", tagClass: "tag--red", flag: "Most collaborative",
+  { variant: "build", name: "Build", tag: "Startups & MSMEs", tagTone: "red", flag: "Most collaborative",
     for: "For founders and growing businesses solving hard problems.",
     big: ["Scale ", "smarter."], cta: "Join as a startup", ctaKind: "red", more: "/for-startups",
     perks: ["Access to industry expertise and best practices", "Cost-effective intern support with fresh skills", "Mentorship on product, scaling and compliance", "Visibility through GCODE-backed platforms and events", "Pitch events and investor meets"] },
-  { variant: "lead", name: "Lead", tag: "Domain Experts", tagClass: "tag--light", for: "For seasoned professionals ready to give back — and grow.",
+  { variant: "lead", name: "Lead", tag: "Domain Experts", tagTone: "light", for: "For seasoned professionals ready to give back — and grow.",
     big: ["Pass it ", "on."], cta: "Join as an expert", ctaKind: "white", more: "/for-experts",
     perks: ["Mentor interns and transform startups and MSMEs", "Paid 1:1 sessions on GCODE Advisory", "Recognition as a mentor and thought leader", "Doors to co-founding, consulting and investing", "A network across industry and academia"] },
 ];

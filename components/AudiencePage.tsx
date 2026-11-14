@@ -1,5 +1,5 @@
 import SubPage from "@/components/layout/SubPage";
-import { BenefitGroups, Button, Faq, LinkCardGrid, PageHero, Photo, Related, Section, SectionHead } from "@/components/ui";
+import { BenefitGroups, Button, Chapter, Faq, LinkCardGrid, PageHero, Photo, Related, Section, SectionHead } from "@/components/ui";
 import type { Audience } from "@/data/audiences";
 import { OFFERINGS, SIGNUP, mailto } from "@/lib/site";
 
@@ -27,14 +27,14 @@ export default function AudiencePage({ a }: { a: Audience }) {
       />
 
       <Section>
-        <div className="intro reveal">
-          <p className="chapter">Why GCODE</p>
-          <h2>{a.introTitle}</h2>
-          <p>{a.intro}</p>
+        <div className="reveal max-w-[860px]">
+          <Chapter>Why GCODE</Chapter>
+          <h2 className="mb-[18px] text-[clamp(30px,3.6vw,44px)]">{a.introTitle}</h2>
+          <p className="text-[18px] leading-[1.7] text-ink-2">{a.intro}</p>
         </div>
       </Section>
 
-      <Section className="sec--tint" id="benefits">
+      <Section tone="tint" id="benefits">
         <SectionHead chapter="Benefits" title={`Benefits for ${a.name}`} text="How the GCODE community helps, area by area." />
         <BenefitGroups groups={a.benefits} />
       </Section>
