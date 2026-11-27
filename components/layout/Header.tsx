@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { ADVISORY_SIGNUP, AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, icon, type NavItem } from "@/lib/site";
+import { AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, icon, type NavItem } from "@/lib/site";
 
 
 function Dropdown({ label, items, open, onToggle, current }: {
@@ -150,7 +150,7 @@ export default function Header() {
           <Link className={NAV_LINK} href={`${home}#how`}>How it works</Link>
           <Link className={NAV_LINK} href={`${home}#faq`}>FAQ</Link>
           <div className={`hidden flex-wrap gap-2 pt-2.5 upto-1080:flex`}>
-            <a className={buttonClass("red", "md", "flex-[1_1_100%]")} href={ADVISORY_SIGNUP}>Join as a mentor</a>
+            <a className={buttonClass("red", "md", "flex-[1_1_100%]")} href="/events">GCODE Events</a>
             {user ? (
               <Link className={buttonClass("navy", "md", "flex-1")} href="/account">My account</Link>
             ) : (
@@ -163,8 +163,7 @@ export default function Header() {
         </nav>
         <div className={`flex items-center gap-[18px] upto-1080:hidden`}>
           {!user && <Link className="text-[14.5px] font-semibold text-navy hover:text-red" href={SIGNIN}>Sign in</Link>}
-          {/* Mentors sign up on GCODE Advisory to offer 1:1 sessions */}
-          <a className={buttonClass("line", "sm", "border-red text-red hover:border-red hover:bg-red hover:text-white")} href={ADVISORY_SIGNUP}>Join as a mentor</a>
+          <a className={buttonClass("line", "sm", "border-red text-red hover:border-red hover:bg-red hover:text-white")} href="/events">GCODE Events</a>
           {user ? (
             <Link className={buttonClass("navy", "sm", "gap-2")} href="/account">
               <span aria-hidden className="grid size-5 place-items-center rounded-full bg-white/20 text-[11px]">{user[0]?.toUpperCase()}</span>

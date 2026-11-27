@@ -1,23 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Serve the Advisory and Events apps under this domain (proxied, the URL stays on gcode.in).
   async rewrites() {
     return [
-      {
-        source: "/index.html",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/events",
-        destination: "https://events-uat.vercel.app/",
-        permanent: true,
-      },
-      {
-        source: "/advisory",
-        destination: "https://advisory-uat.vercel.app/",
-        permanent: true,
-      },
+      { source: "/events", destination: "https://events-uat.vercel.app/" },
+      { source: "/events/:path*", destination: "https://events-uat.vercel.app/:path*" },
+      { source: "/advisory", destination: "https://advisory-uat.vercel.app/" },
+      { source: "/advisory/:path*", destination: "https://advisory-uat.vercel.app/:path*" },
     ];
   },
 };

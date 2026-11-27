@@ -38,7 +38,7 @@ branch and production URLs Vercel provides, and reset emails link to the stable 
 |---|---|
 | `/` | Home |
 | `/about-advisory`, `/about-events` | GCODE Advisory and GCODE Events offerings |
-| `/advisory`, `/events` | Redirect to the Advisory and Events apps (see `next.config.ts`) |
+| `/advisory`, `/events` | Proxied to the Advisory and Events apps (rewrites in `next.config.ts`) |
 | `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners` | Audience pages |
 | `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
