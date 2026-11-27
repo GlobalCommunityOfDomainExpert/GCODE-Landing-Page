@@ -36,7 +36,7 @@ export const buttonClass = (kind: ButtonKind = "navy", size: keyof typeof SIZE =
   KIND[kind], SIZE[size], "leading-none", className,
 );
 
-/** Link styled as a button: <Button href="/events" kind="red" arrow>Explore</Button> */
+/** Link styled as a button: <Button href="/about-events" kind="red" arrow>Explore</Button> */
 export default function Button({ href, children, kind = "navy", size = "lg", arrow, block, className, tabIndex }: Props) {
   return (
     <SmartLink className={buttonClass(kind, size, cn(block && "w-full", className))} href={href} tabIndex={tabIndex}>

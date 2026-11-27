@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta(
   "GCODE Advisory",
   "Book domain experts, mentors and institutions for focused 1:1 video sessions on GCODE Advisory.",
-  "/advisory",
+  "/about-advisory",
 );
 
 export default function AdvisoryPage() {
@@ -122,7 +122,7 @@ export default function AdvisoryPage() {
         { q: "What do I need for the call?", a: "A browser with camera and mic access. The room opens 10 minutes before the session and closes 15 minutes after the scheduled end." },
       ]} />
 
-      <Related current="/advisory" />
+      <Related current="/about-advisory" />
     </SubPage>
   );
 }

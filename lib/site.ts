@@ -30,8 +30,8 @@ export type NavItem = {
 };
 
 export const OFFERINGS: NavItem[] = [
-  { href: "/advisory", label: "Advisory", desc: "1:1 expert sessions · live now", icon: "home-domain-experts" },
-  { href: "/events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
+  { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · live now", icon: "home-domain-experts" },
+  { href: "/about-events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },
   { href: "/guest-lectures", label: "Guest Lectures", desc: "Practitioners in your classroom", icon: "home-institutions", hidden: true },
   { href: "/opportunities", label: "Jobs & Projects", desc: "Roles and project work · coming soon", icon: "home-startups", hidden: true },

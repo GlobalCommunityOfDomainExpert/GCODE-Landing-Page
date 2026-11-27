@@ -11,7 +11,7 @@ import { EVENT_FORMATS, PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
 export const metadata = pageMeta(
   "GCODE Events",
   "Hackathons, ideathons, expert AMAs, webinars and community events from the GCODE community.",
-  "/events",
+  "/about-events",
   "/assets/shots/events-hero.webp",
 );
 
@@ -105,7 +105,7 @@ export default function EventsPage() {
             text: "Find experts by skill or industry, pick a slot and meet in a built-in video room.",
             points: ["Free and paid sessions", "Book in your time zone", "Experts who speak at events can offer sessions too"],
             primary: { label: "Book an expert", href: ADVISORY_SIGNUP },
-            secondary: { label: "How Advisory works", href: "/advisory" },
+            secondary: { label: "How Advisory works", href: "/about-advisory" },
           }}
         />
       </Section>
@@ -117,7 +117,7 @@ export default function EventsPage() {
         { q: "How do I host an event?", a: <>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your event idea and we&apos;ll get you set up.</> },
       ]} />
 
-      <Related current="/events" />
+      <Related current="/about-events" />
     </SubPage>
   );
 }

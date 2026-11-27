@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-/** Page metadata with matching Open Graph tags. `path` is the route, e.g. "/events". */
+/** Page metadata with matching Open Graph tags. `path` is the route, e.g. "/about-events". */
 export function pageMeta(title: string, description: string, path: string, image = "/assets/img/hero.jpg"): Metadata {
   return {
     title,
