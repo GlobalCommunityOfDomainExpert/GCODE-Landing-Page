@@ -1,14 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ADVISORY, APP, AUDIENCES, DIRECTORY, EMAIL, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, APP, AUDIENCES, EMAIL, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
 
 const LINK = "text-[14px] transition-colors duration-200 hover:text-white";
 const TITLE = "mb-1 text-[14px] font-semibold text-white";
 const COL = "grid content-start gap-[11px]";
-
-function SoonTag({ children }: { children: ReactNode }) {
-  return <em className="ml-1 rounded-[5px] bg-white/12 px-1.5 py-0.5 align-[1px] text-[10.5px] font-bold uppercase not-italic tracking-[.04em] text-pink">{children}</em>;
-}
 
 /** Site footer. `top` is the page-specific block above the link grid (home chooser or sub-page CTA). */
 export default function Footer({ top }: { top?: ReactNode }) {
@@ -34,8 +30,8 @@ export default function Footer({ top }: { top?: ReactNode }) {
           <div className={COL}>
             <p className={TITLE}>Platforms</p>
             <a className={LINK} href={EVENTS_APP}>GCODE Events ↗</a>
-            <a className={LINK} href={ADVISORY}>GCODE Advisory <SoonTag>Nov</SoonTag></a>
-            <a className={LINK} href={DIRECTORY}>Expert directory <SoonTag>Soon</SoonTag></a>
+            <a className={LINK} href={ADVISORY}>GCODE Advisory ↗</a>
+            <a className={LINK} href={ADVISORY_SIGNUP}>Offer 1:1 sessions</a>
             <a className={LINK} href={SIGNUP}>Register</a>
             <a className={LINK} href={SIGNIN}>Sign in</a>
           </div>

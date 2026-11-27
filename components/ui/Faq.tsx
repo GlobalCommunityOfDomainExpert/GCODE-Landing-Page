@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { EMAIL } from "@/lib/site";
+import { cn } from "@/lib/cn";
 import { Chapter } from "./Labels";
 
 export type FaqItem = { q: ReactNode; a: ReactNode };
@@ -11,6 +12,8 @@ type Props = {
   chapter?: ReactNode;
   title?: ReactNode;
   intro?: ReactNode;
+  /** Extra classes, e.g. the home page's own padding */
+  className?: string;
 };
 
 /** "+" icon drawn with two gradients; rotates into "×" when the item is open. */
@@ -26,6 +29,7 @@ export default function Faq({
   chapter = "Questions",
   title = "Good to know",
   intro = <>Still curious? Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>,
+  className,
 }: Props) {
   const refs = useRef<(HTMLDetailsElement | null)[]>([]);
 
@@ -35,9 +39,9 @@ export default function Faq({
   };
 
   return (
-    <section className="wrap grid grid-cols-[0.8fr_1.2fr] items-start gap-[72px] pb-[120px] in-[.sub]:pt-28 upto-960:gap-7 upto-880:grid-cols-1 upto-720:pb-20 upto-720:in-[.sub]:pt-20" id="faq">
+    <section className={cn("wrap grid grid-cols-[0.8fr_1.2fr] items-start gap-[72px] pb-[120px] in-[.sub]:pt-28 upto-960:gap-7 upto-880:grid-cols-1 upto-720:pb-20 upto-720:in-[.sub]:pt-20", className)} id="faq">
       <div className="sticky top-[100px] upto-880:static [&_a]:font-semibold [&_a]:text-red">
-        <Chapter className="reveal mt-3.5 text-ink-2">{chapter}</Chapter>
+        <Chapter className="reveal">{chapter}</Chapter>
         <h2 className="reveal mb-7 text-[clamp(32px,4vw,48px)]">{title}</h2>
         <p className="reveal mt-3.5 text-ink-2">{intro}</p>
       </div>

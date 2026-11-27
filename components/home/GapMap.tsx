@@ -69,7 +69,7 @@ export default function GapMap() {
   const on = mode === "on";
 
   return (
-    <section className="py-[120px] upto-600:py-20" id="gap">
+    <section className="py-20 upto-720:py-14" id="gap">
       <div className="wrap grid grid-cols-[1fr_1.05fr] items-center gap-16 upto-1024:grid-cols-[minmax(0,1fr)] upto-1024:gap-12">
         <div className="min-w-0">
           <Chapter className="reveal"><span>01</span> The gap — and the fix</Chapter>
@@ -146,7 +146,8 @@ export default function GapMap() {
               {cur.from.map((k) => {
                 const [bx, by] = BY_KEY[k].pos;
                 if (on) {
-                  return <path key={`${sel}-${k}-on`} className="animate-dash fill-none stroke-red opacity-90 [stroke-dasharray:8_8] [stroke-linecap:round] [stroke-width:2.5]" d={`M${ax},${ay} Q250,250 ${bx},${by}`} />;
+                  // Drawn from the provider to the selected group so the dashes flow *into* the group that needs help
+                  return <path key={`${sel}-${k}-on`} className="animate-dash fill-none stroke-red opacity-90 [stroke-dasharray:8_8] [stroke-linecap:round] [stroke-width:2.5]" d={`M${bx},${by} Q250,250 ${ax},${ay}`} />;
                 }
                 // Direct attempt that never connects: dotted line broken by an ✕ in the middle
                 const mx = (ax + bx) / 2, my = (ay + by) / 2;

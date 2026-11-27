@@ -41,9 +41,9 @@ export default function HowItWorks() {
   }, [active]);
 
   return (
-    <section className="wrap grid grid-cols-[0.9fr_1.1fr] items-start gap-16 py-[120px] upto-960:grid-cols-1 upto-960:gap-9 upto-720:py-20" id="how">
+    <section className="wrap grid grid-cols-[0.9fr_1.1fr] items-start gap-16 py-20 upto-720:py-14 upto-960:grid-cols-1 upto-960:gap-9" id="how">
       <div className="sticky top-[100px] upto-960:static">
-        <Chapter className="reveal text-[17px] text-ink-2"><span>02</span> How it works</Chapter>
+        <Chapter className="reveal"><span>02</span> How it works</Chapter>
         <h2 className="reveal mb-4 text-[clamp(32px,4vw,48px)]">From sign-up to impact in four steps.</h2>
         <p className="reveal text-[17px] text-ink-2 [&_b]:text-navy">Whoever you are, the journey on GCODE follows the same arc: <b>connect</b>, <b>collaborate</b>, <b>contribute</b>.</p>
         <figure className="reveal relative mt-7 aspect-[16/10] overflow-hidden rounded-card shadow-[0_30px_60px_-40px_#1a2f3f80] upto-960:hidden">

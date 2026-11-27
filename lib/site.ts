@@ -1,14 +1,21 @@
 // Central place for links and navigation data shared across every page.
 
 export const APP = "https://www.gcode.in/ords/r/gcode2/gcode";
-export const SIGNUP = `${APP}/sign-up`;
-export const SIGNIN = `${APP}/home`;
+// GCODE accounts: this site's own pages, backed by the same AUTH_PKG (via ORDS) as GCODE Advisory and Events.
+// APP stays only for the policy pages that haven't moved yet.
+export const SIGNUP = "/sign-up";
+export const SIGNIN = "/sign-in";
 export const EVENTS_APP = "https://events.gcode.in/events";
 export const EMAIL = "connect@gcode.in";
 
+// GCODE Advisory (live): the app root sends signed-out visitors to sign-in and signed-in ones to their dashboard.
+export const ADVISORY = "https://advisory.gcode.in";
+export const ADVISORY_SIGNUP = `${ADVISORY}/sign-up`;
+export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
+/** The expert directory sits inside the Advisory app. */
+export const DIRECTORY = ADVISORY;
+
 // Unreleased products never link out; <SoonDialog> intercepts these hashes and opens a "coming soon" dialog.
-export const ADVISORY = "#soon-advisory";
-export const DIRECTORY = "#soon-advisory";
 export const OPPS = "#soon-opps";
 
 export type IconName = "home-domain-experts" | "home-partners" | "home-interns" | "home-institutions" | "home-startups";
@@ -23,7 +30,7 @@ export type NavItem = {
 };
 
 export const OFFERINGS: NavItem[] = [
-  { href: "/advisory", label: "Advisory", desc: "1:1 expert sessions · launching Nov", icon: "home-domain-experts" },
+  { href: "/advisory", label: "Advisory", desc: "1:1 expert sessions · live now", icon: "home-domain-experts" },
   { href: "/events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },
   { href: "/guest-lectures", label: "Guest Lectures", desc: "Practitioners in your classroom", icon: "home-institutions", hidden: true },

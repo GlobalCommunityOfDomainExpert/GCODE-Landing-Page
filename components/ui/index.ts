@@ -12,3 +12,4 @@ export { Split, SplitCol } from "./Split";
 export { default as Faq, type FaqItem } from "./Faq";
 export { LinkCard, LinkCardGrid, Related } from "./LinkCards";
 export { Chapter, Kicker } from "./Labels";
+export { Platforms, PlatformCard, PlatformPromo, type PlatformPitch, type Cta } from "./Platforms";

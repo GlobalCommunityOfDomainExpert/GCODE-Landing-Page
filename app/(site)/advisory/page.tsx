@@ -3,9 +3,9 @@ import {
   BookingRequest, Calendar, Checkout, DirCard, DirectoryPair, PRODUCT_MENTOR, Payouts, SampleNote, VideoRoom,
 } from "@/components/advisory/mocks";
 import {
-  Button, FactBar, Faq, Feature, LaunchPill, PageHero, Related, Section, SectionHead, StepsRow,
+  Button, FactBar, Faq, Feature, LaunchPill, PageHero, PlatformPromo, Related, Section, SectionHead, StepsRow,
 } from "@/components/ui";
-import { ADVISORY, EVENTS_APP } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
@@ -17,20 +17,20 @@ export const metadata = pageMeta(
 export default function AdvisoryPage() {
   return (
     <SubPage
-      ctaTitle="GCODE Advisory launches at the end of November."
+      ctaTitle="GCODE Advisory is live. Book your first session today."
       cta={<>
-        <Button href={ADVISORY} kind="red" arrow>Notify me at launch</Button>
-        <Button href={EVENTS_APP} kind="white">Explore events meanwhile</Button>
+        <Button href={ADVISORY_SIGNUP} kind="red" arrow>Book an expert</Button>
+        <Button href={ADVISORY_SIGNUP} kind="white">Offer 1:1 sessions</Button>
       </>}
     >
       <PageHero
         crumb="Advisory"
-        kicker={<LaunchPill>Launching end of November 2026</LaunchPill>}
+        kicker={<LaunchPill live>Live now · advisory.gcode.in</LaunchPill>}
         title={<>Get unstuck in <span>one conversation.</span></>}
         lead="GCODE Advisory lets you book domain experts, mentors and institutions for focused 1:1 video sessions. Pick a slot, pay securely and meet in a built-in room — no cold emails, no back-and-forth."
         actions={<>
-          <Button href={ADVISORY} arrow>Notify me at launch</Button>
-          <Button href="#how" kind="line">See how it works</Button>
+          <Button href={ADVISORY_SIGNUP} arrow>Book an expert</Button>
+          <Button href="#experts" kind="line">I&apos;m an expert</Button>
         </>}
         visual={<>
           <div className="relative grid grid-cols-1 pb-[120px] pr-[22%] upto-560:gap-3.5 upto-560:p-0">
@@ -94,12 +94,28 @@ export default function AdvisoryPage() {
           { title: "Add services & hours", text: "List the sessions you offer, set prices (or make them free) and your weekly availability." },
           { title: "Publish & get booked", text: "Your profile goes live in the directory. Share it to get your first request." },
         ]} />
-        <div className="reveal mt-12 text-center"><Button href={ADVISORY} kind="red" arrow>Join the expert waitlist</Button></div>
+        <div className="reveal mt-12 text-center"><Button href={ADVISORY_SIGNUP} kind="red" arrow>Start offering sessions</Button></div>
+      </Section>
+
+      <Section>
+        <PlatformPromo
+          platform="events"
+          chapter="Meet in person"
+          title="See experts in action before you book"
+          text="GCODE Events is where the community meets: AMAs, hackathons and workshops with domain experts. For experts, speaking at an event is a great way to get noticed before your first booking."
+          pitch={{
+            title: "Hackathons, AMAs and workshops",
+            text: "Discover what's on, register in a few taps and meet the community face to face.",
+            points: ["Ask experts anything at live AMAs", "Compete across judged rounds", "Experts can judge, mentor or host"],
+            primary: { label: "Browse events", href: EVENTS_APP },
+            secondary: { label: "Speak at an event", href: mailto("I'd like to speak or judge at a GCODE event") },
+          }}
+        />
       </Section>
 
       <Faq items={[
-        { q: "When does GCODE Advisory launch?", a: "The platform is built and launches at the end of November 2026. Tap Notify me at launch and we will let you know the moment it is live." },
-        { q: "Who can offer sessions?", a: "Domain experts and institutions will be able to sign up on GCODE Advisory, add their services and weekly hours, and publish their profile." },
+        { q: "Is GCODE Advisory live?", a: <>Yes. GCODE Advisory is live at <a href={ADVISORY}>advisory.gcode.in</a>. Create an account to browse experts and book, or to publish your own services.</> },
+        { q: "Who can offer sessions?", a: "Domain experts and institutions can sign up on GCODE Advisory, add their services and weekly hours, and publish their profile." },
         { q: "Can sessions be free?", a: "Yes. Experts choose whether each service is free or paid. Free sessions skip payment entirely." },
         { q: "What if I need a different time?", a: "Either side can suggest a new time with a short reason. The other person can accept it, or decline and the original time stands." },
         { q: "How do expert payouts work?", a: "GCODE keeps 15% of paid sessions. Each session's money is released a week after it, then paid out every Monday to the bank account or UPI ID in your payout settings." },

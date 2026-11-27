@@ -1,9 +1,10 @@
 import SubPage from "@/components/layout/SubPage";
 import { EventGrid } from "@/components/events/EventCard";
+import { EventBrowse, EventFilters, EventPage, MiniEventCard, PhoneTicket, SAMPLE_EVENTS, SampleNote } from "@/components/events/mocks";
 import {
-  BrowserFrame, Button, Cards, Faq, Feature, Formats, PageHero, PhoneFrame, Related, Section, SectionHead,
+  Button, Cards, Faq, Feature, Formats, PageHero, PlatformPromo, Related, Section, SectionHead,
 } from "@/components/ui";
-import { EMAIL, EVENTS_APP, mailto } from "@/lib/site";
+import { ADVISORY_SIGNUP, EMAIL, EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { EVENT_FORMATS, PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
 
@@ -34,13 +35,16 @@ export default function EventsPage() {
           <Button href={EVENTS_APP} arrow>Explore events</Button>
           <Button href="#upcoming" kind="line">See what&apos;s on</Button>
         </>}
-        visual={
-          <div className="relative pb-12">
-            <BrowserFrame src="/assets/shots/events-hero.webp" url="events.gcode.in/events"
-              alt="The GCODE Events homepage with search and event categories" className="w-[92%]" />
-            <PhoneFrame src="/assets/shots/event-mobile.webp" alt="An event page on GCODE Events on a phone" className="absolute bottom-0 right-0 w-[190px] upto-560:w-[130px] upto-560:rounded-[26px] upto-560:p-1.5 upto-560:[&_img]:rounded-[21px]" />
+        visual={<>
+          <div className="relative pb-10 pr-[40%] upto-1080:pb-0 upto-1080:pr-0 upto-960:pb-10 upto-960:pr-[40%] upto-560:p-0">
+            <div className="grid -rotate-[1.5deg] gap-3.5 upto-560:rotate-0">
+              <EventFilters />
+              <MiniEventCard ev={SAMPLE_EVENTS[1]} />
+            </div>
+            <PhoneTicket zoom={0.74} className="absolute bottom-0 right-0 rotate-[2deg] upto-1080:hidden upto-960:block upto-560:static upto-560:mx-auto upto-560:mt-5 upto-560:rotate-0" />
           </div>
-        }
+          <SampleNote />
+        </>}
       />
 
       <Section>
@@ -56,19 +60,19 @@ export default function EventsPage() {
       </Section>
 
       <Section>
-        <SectionHead chapter="How it works" title="From discovery to your seat" text="A quick tour of the real GCODE Events experience." />
+        <SectionHead chapter="How it works" title="From discovery to your seat" text="A quick tour of the GCODE Events experience, from browsing to check-in." />
         <Feature num="01" title="Browse and filter"
           text="Search by name, or filter by format, free or paid, and online or in person. Featured events are hand-picked by the GCODE team."
           bullets={["Upcoming and past events in one place", "See how many people are attending", "Reserve a seat straight from the list"]}
-          visual={<BrowserFrame src="/assets/shots/events-grid.webp" url="events.gcode.in/events" alt="Event cards with dates, venues and Reserve Seat buttons" />} />
+          visual={<EventBrowse />} />
         <Feature num="02" flip title="Everything on one page"
           text="Each event page covers what it's about, the schedule, location and who it's for — with ticket tiers, early-bird offers and the host."
           bullets={["Share, ask the host, or mark yourself interested", "Clear ticket tiers and closing times", "Free and paid tickets"]}
-          visual={<BrowserFrame src="/assets/shots/event-detail.webp" url="events.gcode.in/events/481" alt="An event detail page with a ticket panel" />} />
+          visual={<EventPage />} />
         <Feature num="03" title="Register and get your ticket"
           text="Register in a few taps on any device. You get a booking reference and a ticket with a QR code for check-in."
           bullets={["Works beautifully on mobile", "Booking reference and QR ticket", "Join instructions in one place"]}
-          visual={<PhoneFrame src="/assets/shots/event-mobile.webp" alt="GCODE Events on a phone" className="w-[280px] upto-560:w-[240px]" />} />
+          visual={<PhoneTicket zoom={0.92} className="mx-auto" />} />
       </Section>
 
       <Section tone="tint">
@@ -88,6 +92,22 @@ export default function EventsPage() {
           { title: "Community reach", text: "Get discovered by GCODE's experts, interns, startups and institutions." },
         ]} />
         <div className="reveal mt-12 text-center"><Button href={HOST}>Talk to us about hosting</Button></div>
+      </Section>
+
+      <Section tone="tint">
+        <PlatformPromo
+          platform="advisory"
+          chapter="After the event"
+          title="Met an expert you want to hear more from?"
+          text="Events open the door; GCODE Advisory keeps it open. Book the judges, speakers and mentors you meet for a focused 1:1 video session."
+          pitch={{
+            title: "Continue the conversation 1:1",
+            text: "Find experts by skill or industry, pick a slot and meet in a built-in video room.",
+            points: ["Free and paid sessions", "Book in your time zone", "Experts who speak at events can offer sessions too"],
+            primary: { label: "Book an expert", href: ADVISORY_SIGNUP },
+            secondary: { label: "How Advisory works", href: "/advisory" },
+          }}
+        />
       </Section>
 
       <Faq items={[

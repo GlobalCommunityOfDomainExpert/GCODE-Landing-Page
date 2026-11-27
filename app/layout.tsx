@@ -1,7 +1,6 @@
 import { ANIMATIONS_OFF } from "@/lib/motion";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import Header from "@/components/layout/Header";
 import ScrollReveal from "@/components/layout/ScrollReveal";
 import SoonDialog from "@/components/layout/SoonDialog";
 import "./globals.css";
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <a className="absolute -left-[999px] top-2 z-[100] rounded-lg bg-navy px-3.5 py-2 text-white focus:left-2" href="#main">Skip to content</a>
-        <Header />
         {children}
         <SoonDialog />
         <ScrollReveal />

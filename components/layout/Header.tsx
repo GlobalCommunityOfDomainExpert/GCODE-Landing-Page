@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP, icon, type NavItem } from "@/lib/site";
+import { ADVISORY_SIGNUP, AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, icon, type NavItem } from "@/lib/site";
 
 
 function Dropdown({ label, items, open, onToggle, current }: {
@@ -72,6 +72,17 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDd, setOpenDd] = useState<number | null>(null);
   const barRef = useRef<HTMLSpanElement>(null);
+  // First name of the signed-in person, or null. Read from our own /api/auth/session (the token never reaches the browser).
+  const [user, setUser] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/auth/session", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (live && d?.authenticated) setUser((d.user?.fullName || "Account").split(" ")[0]); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [pathname]);
 
   // Scrolled border + reading progress bar
   useEffect(() => {
@@ -138,17 +149,30 @@ export default function Header() {
           <Dropdown label="Who it's for" items={AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} />
           <Link className={NAV_LINK} href={`${home}#how`}>How it works</Link>
           <Link className={NAV_LINK} href={`${home}#faq`}>FAQ</Link>
-          <div className={`hidden gap-2 pt-2.5 upto-1080:flex`}>
-            <a className={buttonClass("line", "md", "flex-1")} href={SIGNIN}>Sign in</a>
-            <a className={buttonClass("navy", "md", "flex-1")} href={SIGNUP}>Join now</a>
+          <div className={`hidden flex-wrap gap-2 pt-2.5 upto-1080:flex`}>
+            <a className={buttonClass("red", "md", "flex-[1_1_100%]")} href={ADVISORY_SIGNUP}>Join as a mentor</a>
+            {user ? (
+              <Link className={buttonClass("navy", "md", "flex-1")} href="/account">My account</Link>
+            ) : (
+              <>
+                <Link className={buttonClass("line", "md", "flex-1")} href={SIGNIN}>Sign in</Link>
+                <Link className={buttonClass("navy", "md", "flex-1")} href={SIGNUP}>Join now</Link>
+              </>
+            )}
           </div>
         </nav>
         <div className={`flex items-center gap-[18px] upto-1080:hidden`}>
-          <a className="inline-flex items-center gap-2 rounded-full border border-line-2 px-3 py-[7px] text-[13.5px] font-semibold text-navy transition-[border-color] duration-200 hover:border-red" href={EVENTS_APP}>
-            <span className="size-[7px] animate-pulse-ring rounded-full bg-red shadow-[0_0_0_0_#c8323c66]"></span> GCODE Events <span aria-hidden="true">↗</span>
-          </a>
-          <a className="text-[14.5px] font-semibold text-navy hover:text-red" href={SIGNIN}>Sign in</a>
-          <a className={buttonClass("navy", "sm")} href={SIGNUP}>Join now</a>
+          {!user && <Link className="text-[14.5px] font-semibold text-navy hover:text-red" href={SIGNIN}>Sign in</Link>}
+          {/* Mentors sign up on GCODE Advisory to offer 1:1 sessions */}
+          <a className={buttonClass("line", "sm", "border-red text-red hover:border-red hover:bg-red hover:text-white")} href={ADVISORY_SIGNUP}>Join as a mentor</a>
+          {user ? (
+            <Link className={buttonClass("navy", "sm", "gap-2")} href="/account">
+              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-white/20 text-[11px]">{user[0]?.toUpperCase()}</span>
+              {user}
+            </Link>
+          ) : (
+            <Link className={buttonClass("navy", "sm")} href={SIGNUP}>Join now</Link>
+          )}
         </div>
         <button
           className={`group/b relative hidden size-[42px] cursor-pointer rounded-[10px] border border-line-2 bg-white upto-1080:block`}

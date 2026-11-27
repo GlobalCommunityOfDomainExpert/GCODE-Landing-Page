@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { FaqItem } from "@/components/ui";
-import { EMAIL, EVENTS_APP, SIGNUP, type IconName } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, EMAIL, EVENTS_APP, SIGNUP, type IconName } from "@/lib/site";
 
 /* ---------------------------------------------------------------- Hero "I'm a ___" card */
 export type MatchRole = { role: string; label: string; cta: string; items: [IconName, string][] };
@@ -134,11 +134,11 @@ export const START_OPTIONS: { icon: IconName; label: string }[] = [
 
 /* ---------------------------------------------------------------- FAQ */
 export const HOME_FAQ: FaqItem[] = [
-  { q: "How do I join GCODE?", a: <>Register on <a href={SIGNUP}>gcode.in</a> and tell us how you&apos;ll use GCODE — as a domain expert, intern or fresher, startup or MSME, institution or partner.</> },
+  { q: "How do I join GCODE?", a: <><a href={SIGNUP}>Create a GCODE account</a> and tell us how you&apos;ll use GCODE — as a domain expert, intern or fresher, startup or MSME, institution or partner.</> },
   { q: "Who can join?", a: "GCODE is built for five groups: domain experts, interns & freshers, startups & MSMEs, institutions and enabling partners such as incubators, accelerators, industry associations and financial institutions." },
-  { q: "What can I do on GCODE?", a: "Find internships, jobs and projects, get mentorship, invite experts for guest lectures, join events like hackathons and AMAs, and book 1:1 sessions with experts on GCODE Advisory (launching end of November)." },
-  { q: "When do Advisory, internships and jobs launch?", a: <>GCODE Advisory launches at the end of November 2026. Internships and jobs &amp; projects are coming soon after. GCODE Events is live today at <a href={EVENTS_APP}>events.gcode.in</a>.</> },
-  { q: "How do I offer 1:1 sessions as an expert?", a: <>Once <Link href="/advisory">GCODE Advisory</Link> launches at the end of November, sign up as an expert or institution, add your services and weekly hours, then publish your profile so people can book you. Accept requests, meet in the built-in video room and track payouts from your dashboard.</> },
+  { q: "What can I do on GCODE?", a: "Find internships, jobs and projects, get mentorship, invite experts for guest lectures, join events like hackathons and AMAs, and book 1:1 sessions with experts on GCODE Advisory." },
+  { q: "What is live today?", a: <>GCODE Advisory is live at <a href={ADVISORY}>advisory.gcode.in</a> and GCODE Events at <a href={EVENTS_APP}>events.gcode.in</a>. Internships and jobs &amp; projects are coming soon.</> },
+  { q: "How do I offer 1:1 sessions as an expert?", a: <><a href={ADVISORY_SIGNUP}>Sign up on GCODE Advisory</a> as an expert or institution, add your services and weekly hours, then publish your profile so people can book you. Accept requests, meet in the built-in video room and track payouts from your dashboard.</> },
   { q: "Are events free?", a: <>GCODE Events hosts both free and paid events depending on the organiser and format. Fees and conditions are shown on each event page. See the <a href="https://events.gcode.in/refund-policy">refund policy</a> for paid events.</> },
   { q: "How do I reach the team?", a: <>Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> — we&apos;re available Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
 ];

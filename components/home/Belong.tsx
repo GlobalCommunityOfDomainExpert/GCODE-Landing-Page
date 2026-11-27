@@ -33,9 +33,9 @@ export default function Belong() {
   return (
     <section className="overflow-x-clip border-y border-line bg-white">
       <Band />
-      <div className="wrap grid grid-cols-[1.05fr_1fr] items-center gap-16 pb-[120px] pt-24 upto-880:grid-cols-1 upto-880:gap-12 upto-720:pb-20 upto-720:pt-16">
+      <div className="wrap grid grid-cols-[1.05fr_1fr] items-center gap-16 py-20 upto-720:py-14 upto-880:grid-cols-1 upto-880:gap-12">
         <div>
-          <Chapter className="reveal"><span>04</span> Is this you?</Chapter>
+          <Chapter className="reveal"><span>03</span> Is this you?</Chapter>
           <h2 className="reveal mb-9 text-[clamp(32px,4vw,48px)]">Who belongs at GCODE</h2>
           <Check>
             <p>You believe <b>experience</b> should be passed on, not locked away. You&apos;d rather <b>build</b> with others than wait for permission. <b>Impact</b> over titles. <b>Learning</b> over comfort.</p>
