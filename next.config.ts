@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
 
-
 const nextConfig: NextConfig = {
-  async redirects() {
+  async rewrites() {
     return [
-      { source: "/index.html", destination: "/", permanent: true },
-     { source: "/events", destination: "https://events-uat.vercel.app/", permanent: true},
-     {source: "/advisory", destination : "https://advisory-uat.vercel.app", permanent: true}
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/events",
+        destination: "https://events-uat.vercel.app/",
+        permanent: true,
+      },
+      {
+        source: "/advisory",
+        destination: "https://advisory-uat.vercel.app/",
+        permanent: true,
+      },
     ];
   },
 };
