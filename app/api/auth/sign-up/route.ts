@@ -1,7 +1,7 @@
 import { clientIp, fail, isResponse, json, limited, readJson, str } from "@/lib/server/guard";
-import { ords } from "@/lib/server/ords";
-import { passwordForBackend } from "@/lib/server/password";
 import { authSecret } from "@/lib/server/env";
+import { eventsAuth } from "@/lib/server/events-api";
+import { passwordForBackend } from "@/lib/server/password";
 import { setTicket } from "@/lib/server/ticket";
 import { isPasswordValid } from "@/lib/auth/password-rules";
 import { isEmail, normalizeEmail, normalizeFullName, normalizePhone } from "@/lib/auth/validators";
@@ -18,33 +18,34 @@ export async function POST(request: Request) {
   if (!fullName) return fail("Enter your full name.");
   if (!isEmail(email)) return fail("Enter a valid email address.");
   if (!phone) return fail("Enter a 10-digit mobile number.");
-  if (!isPasswordValid(password) || password.toLowerCase() === email) return fail("Password does not meet the requirements.");
+  if (!isPasswordValid(password) || password.toLowerCase() === email.toLowerCase()) return fail("Password does not meet the requirements.");
 
-  // Fail before touching the backend if the server isn't configured: otherwise the account is created, saving the
-  // signed cookie then throws, and the person is left with an account they can't finish signing up for.
+  // Fail before touching Events if the server isn't configured: otherwise the code is emailed, saving the signed
+  // cookie then throws, and the person can't finish signing up.
   try {
     authSecret();
   } catch {
-    return fail("Sign-up isn’t available right now.", 503);
+    return fail("Sign-up isn't available right now.", 503);
   }
 
+  const ip = clientIp(request);
   const blocked = limited([
-    [`signup:ip:${clientIp(request)}`, 10, 60 * 60],
-    [`signup:email:${email}`, 5, 60 * 60],
+    [`signup:ip:${ip}`, 10, 60 * 60],
+    [`signup:email:${email.toLowerCase()}`, 5, 60 * 60],
   ]);
   if (blocked) return blocked;
 
-  // The backend answers { message } only: the account row is created later, when a role is chosen.
-  const result = await ords<{ message?: string }>("/auth/sign-up", {
-    body: { email, full_name: fullName, phone, password: passwordForBackend(password) },
+  // Events parks the details and emails a code; the account is created when a role is chosen.
+  const result = await eventsAuth("/sign-up", {
+    body: { email, fullName, phone, password: passwordForBackend(password) },
+    ip,
   });
 
   if (!result.ok) {
-    // Naming the clash tells a visitor the email is registered. The sign-up form needs it to be usable, so it is
-    // allowed here, and the sign-up limit above caps how fast it can be used to probe addresses.
-    if (/already|exist|registered|duplicate|unique/i.test(result.message)) {
-      return fail("An account with this email already exists. Try signing in instead.", 409);
-    }
+    // Naming the clash tells a visitor the email is registered. The form needs it to be usable; the limit above
+    // caps how fast it can be used to probe addresses.
+    if (result.status === 409) return fail("An account with this email already exists. Try signing in instead.", 409);
+    if (result.status === 429) return fail("Too many attempts. Please wait a few minutes and try again.", 429);
     return fail("Could not create your account. Please try again.", result.status === 502 ? 502 : 400);
   }
 

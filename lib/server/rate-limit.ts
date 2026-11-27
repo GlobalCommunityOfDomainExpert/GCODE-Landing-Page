@@ -1,6 +1,6 @@
 /**
  * Fixed-window attempt limiter, held in memory. Good for one server process; behind several instances (or
- * serverless) each keeps its own count, so move this to a shared store (Redis, or an ORDS table) before relying on
+ * serverless) each keeps its own count, so move this to a shared store (Redis, or a database table) before relying on
  * it at scale. Pair a per-IP key with a per-account key: one attacker can't grind one account from many places for
  * free, and can't lock a victim out of everything from one place.
  */

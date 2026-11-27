@@ -2,8 +2,9 @@
 
 export const OTP_LENGTH = 6;
 
+/** Trimmed only: GCODE Events matches pending sign-ups by exact email, so changing case would break sign-up. */
 export function normalizeEmail(value: string): string {
-  return value.trim().toLowerCase();
+  return value.trim();
 }
 
 export function isEmail(value: string): boolean {

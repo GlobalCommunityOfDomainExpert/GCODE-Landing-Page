@@ -1,6 +1,6 @@
 import { fail, isResponse, json, limited, readJson } from "@/lib/server/guard";
-import { ords } from "@/lib/server/ords";
-import { setSession } from "@/lib/server/session";
+import { eventsAuth } from "@/lib/server/events-api";
+import { getSession, setSession } from "@/lib/server/session";
 import { clearTicket, getTicket } from "@/lib/server/ticket";
 import { isSignUpRole } from "@/lib/auth/validators";
 
@@ -8,22 +8,25 @@ export async function POST(request: Request) {
   const body = await readJson(request);
   if (isResponse(body)) return body;
 
-  // Only someone who passed the email-code step (or proved their password at sign-in) holds a verified ticket.
-  // User id and email come from it; a client-supplied id is never read.
+  // Only someone who passed the email-code step (or signed in to a role-less account) holds a verified ticket.
+  // The email comes from it; a client-supplied email is never read.
   const ticket = await getTicket();
   if (!ticket || ticket.stage !== "verified") return fail("Verify your email first.", 401);
 
   if (!isSignUpRole(body.role)) return fail("Choose who you are.");
 
-  const blocked = limited([[`role:acct:${ticket.email}`, 10, 10 * 60]]);
+  const blocked = limited([[`role:acct:${ticket.email.toLowerCase()}`, 10, 10 * 60]]);
   if (blocked) return blocked;
 
-  const result = await ords<{ token?: string }>("/auth/select-stakeholder", {
-    body: { email: ticket.email, role_name: body.role },
+  // The session goes along for a role-less account that is already signed in (Events checks it's the same one).
+  const session = await getSession();
+  const result = await eventsAuth("/select-role", {
+    body: { email: ticket.email, role: body.role },
+    session: session?.token,
   });
-  if (!result.ok || !result.data.token) return fail("Could not complete setup. Please try again.", 502);
+  if (!result.ok || !result.session) return fail("Could not complete setup. Please try again.", 502);
 
-  if (!(await setSession(result.data.token))) return fail("Could not start your session. Please sign in.", 502);
+  if (!(await setSession(result.session))) return fail("Could not start your session. Please sign in.", 502);
   await clearTicket();
   return json({ ok: true });
 }

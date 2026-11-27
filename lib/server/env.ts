@@ -8,9 +8,9 @@ function required(name: string): string {
 
 export const isProd = process.env.NODE_ENV === "production";
 
-/** ORDS base, e.g. https://host/ords/wksp_gcode2/v1 (no trailing slash). Never exposed to the browser. */
-export function ordsBaseUrl(): string {
-  return required("ORDS_BASE_URL").replace(/\/+$/, "");
+/** GCODE Events app origin, e.g. https://events.gcode.in (no trailing slash). Its /api/v1/auth owns accounts. */
+export function eventsApiUrl(): string {
+  return required("EVENTS_API_URL").replace(/\/+$/, "");
 }
 
 /** Signs the onboarding ticket cookie. At least 32 characters. */

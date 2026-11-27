@@ -14,7 +14,7 @@ const TICKET_COOKIE = isProd ? "__Host-gcode_onboarding" : "gcode_onboarding";
 const TTL_SECONDS = 30 * 60;
 
 export interface Ticket {
-  /** Only present after a password sign-in. The backend's sign-up does not return an id (see AUTH_PKG.sign_up). */
+  /** Not used with the Events API (it identifies people by email); kept so older cookies still parse. */
   uid?: string;
   email: string;
   stage: "created" | "verified";

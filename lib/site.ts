@@ -1,7 +1,7 @@
 // Central place for links and navigation data shared across every page.
 
 export const APP = "https://www.gcode.in/ords/r/gcode2/gcode";
-// GCODE accounts: this site's own pages, backed by the same AUTH_PKG (via ORDS) as GCODE Advisory and Events.
+// GCODE accounts: this site's own pages; the server forwards to the GCODE Events auth API (lib/server/events-api.ts).
 // APP stays only for the policy pages that haven't moved yet.
 export const SIGNUP = "/sign-up";
 export const SIGNIN = "/sign-in";

@@ -17,9 +17,9 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `ORDS_BASE_URL` | `.env.local` | ORDS base for the shared `AUTH_PKG` (same backend as GCODE Advisory and Events). Server-only. |
+| `EVENTS_API_URL` | `.env.local` | GCODE Events app origin. Its `/api/v1/auth/*` owns accounts; called server-side only. |
 | `AUTH_SECRET` | `.env.local` | Signs the short-lived sign-up cookie. 32+ random characters. |
-| `NEXT_PUBLIC_SITE_URL` | `.env.local` | Public origin of this site. Used for the request origin check and password-reset links. |
+| `NEXT_PUBLIC_SITE_URL` | `.env.local` | Public origin of this site, for the request origin check. Optional on Vercel. |
 | `NEXT_PUBLIC_DISABLE_ANIMATIONS` | `.env` | `true` turns off all animations (handy for screenshots). |
 | `DISABLE_RATE_LIMIT` | `.env.local` | `true` skips auth rate limits in local dev only. |
 
@@ -27,10 +27,9 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 
 ### Vercel
 
-Set `ORDS_BASE_URL` and `AUTH_SECRET` for Production and Preview, and `NEXT_PUBLIC_SITE_URL` for Production only.
-Preview links change on every push, so previews use Vercel's own URLs instead: the auth API accepts the deployment,
-branch and production URLs Vercel provides, and reset emails link to the stable branch URL.
-`ORDS_BASE_URL` must be reachable from Vercel (the cloud ORDS, not `localhost`).
+Set `EVENTS_API_URL` and `AUTH_SECRET` for Production and Preview. `NEXT_PUBLIC_SITE_URL` is optional: preview links
+change on every push, so the auth API accepts the deployment, branch and production URLs Vercel provides.
+The Events deployment must not sit behind Vercel Deployment Protection, or every call is redirected to a login page.
 
 ## Routes
 
@@ -49,15 +48,17 @@ branch and production URLs Vercel provides, and reset emails link to the stable 
 ```
 app/(site)/        marketing pages, with the site header
 app/(auth)/        sign-in / sign-up pages, own full-page layout
-app/api/auth/      auth routes; call ORDS server-side, set httpOnly cookies
+app/api/auth/      auth routes; forward to the Events auth API, set httpOnly cookies
 components/        layout, home sections, UI kit, Advisory/Events mock-ups
 data/              page copy (home, audiences)
 lib/site.ts        URLs, nav items, shared constants
-lib/server/        server-only auth helpers (ORDS client, session, rate limit)
+lib/server/        server-only auth helpers (Events API client, session, rate limit)
 lib/auth/          shared validators and password rules
 ```
 
 ## Accounts
 
-One GCODE account works across this site, GCODE Advisory and GCODE Events: all three call the same `AUTH_PKG`.
-Each site keeps its own session cookie, so people sign in on each app with the same email and password.
+Accounts live in GCODE Events. This site never touches the database: its `/api/auth/*` routes call the Events
+`/api/v1/auth/*` API from the server and keep the Events session JWT in an httpOnly `gcode_session` cookie, the same
+name Events uses, so the Events app proxied under `/events` shares the sign-in. Password-reset emails come from Events
+and link to its own reset page.

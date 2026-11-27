@@ -1,8 +1,11 @@
 import { cookies } from "next/headers";
 import { isProd } from "./env";
 
-/** `__Host-` pins the cookie to this exact host: Secure, path "/", no Domain. Plain-http local dev can't set it. */
-const SESSION_COOKIE = isProd ? "__Host-gcode_session" : "gcode_session";
+/**
+ * The GCODE Events session JWT, kept in our own httpOnly cookie under the same name Events uses. Same name means
+ * the Events app proxied under this domain (/events/*) sees the same sign-in.
+ */
+export const SESSION_COOKIE = "gcode_session";
 const MAX_AGE = 60 * 60 * 24 * 7;
 
 export interface Session {
@@ -16,19 +19,19 @@ export interface Session {
 type Claims = Omit<Session, "token"> & { exp?: number };
 
 /**
- * Reads the JWT's claims for display and routing only. The signature is verified by the backend on every call
- * (AUTH_PKG.get_verified_user_id); the browser never holds the token, so a claim can't be forged client-side.
+ * Reads the JWT's claims (Events' signSession: sub, role, name, email, exp) for display and routing only.
+ * The signature is checked by Events whenever it matters (GET /api/v1/auth/me); the browser never sees the token.
  */
 function decode(token: string): Claims | null {
   try {
     const part = token.split(".")[1];
     if (!part) return null;
     const payload = JSON.parse(Buffer.from(part, "base64url").toString("utf8"));
-    if (payload.sub === undefined || payload.sub === null) return null;
+    if (typeof payload.sub !== "string" || !payload.sub) return null;
     return {
-      userId: String(payload.sub),
+      userId: payload.sub,
       roleName: typeof payload.role === "string" ? payload.role : "NONE",
-      fullName: typeof payload.full_name === "string" ? payload.full_name : "",
+      fullName: typeof payload.name === "string" ? payload.name : "",
       email: typeof payload.email === "string" ? payload.email : undefined,
       exp: typeof payload.exp === "number" ? payload.exp : undefined,
     };
@@ -43,13 +46,7 @@ export async function setSession(token: string): Promise<boolean> {
   const claims = decode(token);
   if (!claims || (claims.exp !== undefined && claims.exp <= now())) return false;
   const maxAge = Math.min(MAX_AGE, claims.exp !== undefined ? claims.exp - now() : MAX_AGE);
-  (await cookies()).set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: "lax",
-    path: "/",
-    maxAge,
-  });
+  (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, secure: isProd, sameSite: "lax", path: "/", maxAge });
   return true;
 }
 
@@ -62,7 +59,6 @@ export async function getSession(): Promise<Session | null> {
 }
 
 export async function clearSession(): Promise<void> {
-  // Expire with the same attributes the cookie was set with. A bare delete() omits `Secure`, and browsers ignore
-  // that for a Secure (and `__Host-`) cookie, so sign-out would silently do nothing.
+  // Expire with the same attributes it was set with, so a Secure cookie is really cleared.
   (await cookies()).set(SESSION_COOKIE, "", { httpOnly: true, secure: isProd, sameSite: "lax", path: "/", maxAge: 0 });
 }
