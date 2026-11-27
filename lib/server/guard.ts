@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { siteOrigin } from "./env";
+import { allowedOrigins } from "./env";
 import { hit, type LimitResult } from "./rate-limit";
 
 const DEFAULT_MAX_BODY_BYTES = 8 * 1024;
@@ -30,11 +30,11 @@ export function limited(rules: [key: string, max: number, windowSeconds: number]
   return null;
 }
 
-/** Same-origin only: the Origin header must be this site and Sec-Fetch-Site must not say cross-site. */
+/** Same-origin only: the Origin header must be one of this site's own origins and Sec-Fetch-Site must not say cross-site. */
 export function checkOrigin(request: Request): NextResponse | null {
   const origin = request.headers.get("origin");
   const fetchSite = request.headers.get("sec-fetch-site");
-  return origin !== siteOrigin() || (fetchSite && fetchSite !== "same-origin") ? fail("Request blocked.", 403) : null;
+  return !origin || !allowedOrigins().has(origin) || (fetchSite && fetchSite !== "same-origin") ? fail("Request blocked.", 403) : null;
 }
 
 /**

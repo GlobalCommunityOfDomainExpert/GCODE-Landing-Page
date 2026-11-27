@@ -20,7 +20,34 @@ export function authSecret(): string {
   return secret;
 }
 
-/** Public origin of this app. Used for the Origin check and for links in emails (never taken from the request). */
+const https = (host: string | undefined) => (host ? `https://${host}` : null);
+
+/**
+ * Public origin of this app, for links in emails (never taken from the request).
+ * On a Vercel preview the per-deployment URL changes every push, so use the branch URL (stable per branch)
+ * unless NEXT_PUBLIC_SITE_URL is set explicitly for that environment.
+ */
 export function siteOrigin(): string {
-  return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").origin;
+  const preview = process.env.VERCEL_ENV === "preview";
+  const url =
+    (preview ? https(process.env.VERCEL_BRANCH_URL) ?? https(process.env.VERCEL_URL) : null) ??
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    https(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
+    "http://localhost:3000";
+  return new URL(url).origin;
+}
+
+/**
+ * Origins allowed to call the auth API: the configured site plus this deployment's own Vercel URLs
+ * (deployment, branch alias, production domain). All are set by Vercel itself, never by the request.
+ */
+export function allowedOrigins(): Set<string> {
+  const list = [
+    siteOrigin(),
+    process.env.NEXT_PUBLIC_SITE_URL,
+    https(process.env.VERCEL_URL),
+    https(process.env.VERCEL_BRANCH_URL),
+    https(process.env.VERCEL_PROJECT_PRODUCTION_URL),
+  ];
+  return new Set(list.filter((u): u is string => !!u).map((u) => new URL(u).origin));
 }

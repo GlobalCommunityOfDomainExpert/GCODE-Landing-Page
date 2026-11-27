@@ -25,12 +25,20 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 
 `.env.local` is git-ignored. The site needs a Node server (`next start`), not static hosting, because of the auth API routes.
 
+### Vercel
+
+Set `ORDS_BASE_URL` and `AUTH_SECRET` for Production and Preview, and `NEXT_PUBLIC_SITE_URL` for Production only.
+Preview links change on every push, so previews use Vercel's own URLs instead: the auth API accepts the deployment,
+branch and production URLs Vercel provides, and reset emails link to the stable branch URL.
+`ORDS_BASE_URL` must be reachable from Vercel (the cloud ORDS, not `localhost`).
+
 ## Routes
 
 | Path | Page |
 |---|---|
 | `/` | Home |
-| `/about-advisory`, `/about-events` | GCODE Advisory and GCODE Events offerings (`/advisory`, `/events` redirect here) |
+| `/about-advisory`, `/about-events` | GCODE Advisory and GCODE Events offerings |
+| `/advisory`, `/events` | Redirect to the Advisory and Events apps (see `next.config.ts`) |
 | `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners` | Audience pages |
 | `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
