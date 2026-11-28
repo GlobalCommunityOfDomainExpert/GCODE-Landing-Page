@@ -52,7 +52,7 @@ export default function SignUpFlow({ roleOnlyEmail, redirectTo }: SignUpFlowProp
   const [step, setStep] = useState<Step>(roleOnlyEmail ? 2 : 0);
   // The API identifies the sign-up by email at every step, so the flow carries it.
   const [email, setEmail] = useState(roleOnlyEmail ?? "");
-  const signInHref = redirectTo === "/account" ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(redirectTo)}`;
+  const signInHref = redirectTo === "/" ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(redirectTo)}`;
 
   return (
     <>

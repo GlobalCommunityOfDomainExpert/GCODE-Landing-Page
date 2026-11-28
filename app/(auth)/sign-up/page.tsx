@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Create account" };
 
 export default async function SignUpPage({ searchParams }: { searchParams: Promise<{ redirect?: string; role?: string }> }) {
   const params = await searchParams;
-  const redirectTo = safeRedirect(params.redirect, "/account");
+  const redirectTo = safeRedirect(params.redirect, "/");
   const user = await getSessionUser();
 
   // Signed in with a role: nothing to do here. Signed in without one: finish "Who are you?" for that account.

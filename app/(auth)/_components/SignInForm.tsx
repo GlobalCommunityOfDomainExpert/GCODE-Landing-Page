@@ -12,7 +12,7 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const withRedirect = (href: string) => (redirectTo === "/account" ? href : `${href}?redirect=${encodeURIComponent(redirectTo)}`);
+  const withRedirect = (href: string) => (redirectTo === "/" ? href : `${href}?redirect=${encodeURIComponent(redirectTo)}`);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

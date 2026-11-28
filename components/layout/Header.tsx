@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
+import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
 import { AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, icon, type NavItem } from "@/lib/site";
 
@@ -118,6 +119,12 @@ export default function Header() {
     setOpenDd(null);
   }, [pathname]);
 
+  async function signOut() {
+    await callAuth("sign-out", {});
+    setUser(null);
+    setMenuOpen(false);
+  }
+
   const home = isHome ? "" : "/";
   const toggleDd = (i: number) => setOpenDd((cur) => (cur === i ? null : i));
 
@@ -152,7 +159,7 @@ export default function Header() {
           <div className={`hidden flex-wrap gap-2 pt-2.5 upto-1080:flex`}>
             <a className={buttonClass("red", "md", "flex-[1_1_100%]")} href="/events">GCODE Events</a>
             {user ? (
-              <Link className={buttonClass("navy", "md", "flex-1")} href="/account">My account</Link>
+              <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-1")}>Sign out</button>
             ) : (
               <>
                 <Link className={buttonClass("line", "md", "flex-1")} href={SIGNIN}>Sign in</Link>
@@ -165,10 +172,13 @@ export default function Header() {
           {!user && <Link className="text-[14.5px] font-semibold text-navy hover:text-red" href={SIGNIN}>Sign in</Link>}
           <a className={buttonClass("line", "sm", "border-red text-red hover:border-red hover:bg-red hover:text-white")} href="/events">GCODE Events</a>
           {user ? (
-            <Link className={buttonClass("navy", "sm", "gap-2")} href="/account">
-              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-white/20 text-[11px]">{user[0]?.toUpperCase()}</span>
-              {user}
-            </Link>
+            <>
+              <span className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy">
+                <span aria-hidden className="grid size-7 place-items-center rounded-full bg-navy text-[12px] text-white">{user[0]?.toUpperCase()}</span>
+                {user}
+              </span>
+              <button type="button" onClick={signOut} className={buttonClass("navy", "sm")}>Sign out</button>
+            </>
           ) : (
             <Link className={buttonClass("navy", "sm")} href={SIGNUP}>Join now</Link>
           )}

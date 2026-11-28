@@ -8,7 +8,7 @@ import SignInForm from "../_components/SignInForm";
 export const metadata: Metadata = { title: "Sign in" };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ redirect?: string }> }) {
-  const redirectTo = safeRedirect((await searchParams).redirect, "/account");
+  const redirectTo = safeRedirect((await searchParams).redirect, "/");
   if (await getSessionUser()) redirect(redirectTo);
 
   return (

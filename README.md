@@ -37,7 +37,6 @@ routes. On Vercel, set the same variables for Production and Preview.
 | `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners` | Audience pages |
 | `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
-| `/account` | Landing page after sign-in |
 | `/api/v1/auth/*` | Auth API (sign-up, verify-otp, select-role, sign-in, me, sign-out, forgot/reset password, google) |
 
 ## Project layout
