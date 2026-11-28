@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { icon, type IconName } from "@/lib/site";
-import { postAuth } from "@/lib/auth/client";
+import { callAuth } from "@/lib/auth/client";
+import { hashPassword } from "@/lib/auth/hash-password";
 import { isPasswordValid } from "@/lib/auth/password-rules";
 import { isEmail, maskEmail, normalizeEmail, normalizeFullName, normalizePhone, type SignUpRole } from "@/lib/auth/validators";
 import AuthHeader from "./AuthHeader";
@@ -40,18 +41,17 @@ function Progress({ step }: { step: Step }) {
 }
 
 export interface SignUpFlowProps {
-  /** Where the server's onboarding ticket says this person is, so a refresh resumes at the right step. */
-  initialStep: Step;
-  /** Already masked server-side. */
-  initialMaskedEmail: string;
+  /** Set when a signed-in account has no role yet: skip straight to "Who are you?". */
+  roleOnlyEmail: string | null;
   /** Already checked by `safeRedirect` on the server. */
   redirectTo: string;
 }
 
-/** Details → email code → role. Same backend steps as GCODE Advisory and Events, so the account works on both. */
-export default function SignUpFlow({ initialStep, initialMaskedEmail, redirectTo }: SignUpFlowProps) {
-  const [step, setStep] = useState<Step>(initialStep);
-  const [maskedEmail, setMaskedEmail] = useState(initialMaskedEmail);
+/** Details → email code → role, against the same /api/v1/auth routes as GCODE Events. */
+export default function SignUpFlow({ roleOnlyEmail, redirectTo }: SignUpFlowProps) {
+  const [step, setStep] = useState<Step>(roleOnlyEmail ? 2 : 0);
+  // The API identifies the sign-up by email at every step, so the flow carries it.
+  const [email, setEmail] = useState(roleOnlyEmail ?? "");
   const signInHref = redirectTo === "/account" ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(redirectTo)}`;
 
   return (
@@ -60,7 +60,7 @@ export default function SignUpFlow({ initialStep, initialMaskedEmail, redirectTo
       {step === 0 && (
         <>
           <AuthHeader title="Create your account" subtitle="One GCODE account for Advisory, Events and more." />
-          <DetailsStep onDone={(email) => { setMaskedEmail(maskEmail(email)); setStep(1); }} />
+          <DetailsStep onDone={(e) => { setEmail(e); setStep(1); }} />
           <p className="mt-6 text-center text-[14.5px] text-ink-2">
             Already have an account? <Link href={signInHref} className={LINK}>Sign in</Link>
           </p>
@@ -68,14 +68,14 @@ export default function SignUpFlow({ initialStep, initialMaskedEmail, redirectTo
       )}
       {step === 1 && (
         <>
-          <AuthHeader title="Check your email" subtitle={<>We sent a 6-character code to <span className="font-semibold text-navy">{maskedEmail}</span>.</>} />
-          <VerifyStep onVerified={() => setStep(2)} onRestart={() => setStep(0)} />
+          <AuthHeader title="Check your email" subtitle={<>We sent a 6-character code to <span className="font-semibold text-navy">{maskEmail(email)}</span>.</>} />
+          <VerifyStep email={email} onVerified={() => setStep(2)} onRestart={() => setStep(0)} />
         </>
       )}
       {step === 2 && (
         <>
           <AuthHeader title="Who are you?" subtitle="Pick the one that fits best. It shapes what GCODE shows you." />
-          <RoleStep redirectTo={redirectTo} />
+          <RoleStep email={email} redirectTo={redirectTo} />
         </>
       )}
     </>
@@ -103,7 +103,12 @@ function DetailsStep({ onDone }: { onDone: (email: string) => void }) {
     if (!valid) return;
     setSubmitting(true);
     setError(null);
-    const res = await postAuth("sign-up", { fullName, email, phone, password });
+    const res = await callAuth("sign-up", {
+      email: normalizeEmail(email),
+      fullName: normalizeFullName(fullName),
+      phone: normalizePhone(phone),
+      password: await hashPassword(password),
+    });
     setSubmitting(false);
     if (!res.ok) return setError(res.error ?? null);
     setPassword("");
@@ -141,7 +146,7 @@ function DetailsStep({ onDone }: { onDone: (email: string) => void }) {
   );
 }
 
-function VerifyStep({ onVerified, onRestart }: { onVerified: () => void; onRestart: () => void }) {
+function VerifyStep({ email, onVerified, onRestart }: { email: string; onVerified: () => void; onRestart: () => void }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -150,19 +155,10 @@ function VerifyStep({ onVerified, onRestart }: { onVerified: () => void; onResta
     event.preventDefault();
     setChecking(true);
     setError(null);
-    const res = await postAuth("verify-otp", { code });
+    const res = await callAuth("verify-otp", { email, code, purpose: "REGISTRATION" });
     setChecking(false);
-    if (!res.ok) {
-      // The onboarding cookie expired or was cleared: nothing to verify against, so start over.
-      if (res.status === 401) return onRestart();
-      return setError(res.error ?? null);
-    }
+    if (!res.ok) return setError(res.error ?? null);
     onVerified();
-  }
-
-  async function startOver() {
-    await postAuth("sign-out", {});
-    onRestart();
   }
 
   return (
@@ -171,13 +167,13 @@ function VerifyStep({ onVerified, onRestart }: { onVerified: () => void; onResta
       {error && <FormError center>{error}</FormError>}
       <SubmitButton loading={checking} disabled={code.length !== 6}>Verify email</SubmitButton>
       <p className="text-center text-[14px] text-ink-2">
-        Wrong email? <button type="button" onClick={startOver} className={cn(LINK, "cursor-pointer")}>Start over</button>
+        Wrong email? <button type="button" onClick={onRestart} className={cn(LINK, "cursor-pointer")}>Start over</button>
       </p>
     </form>
   );
 }
 
-function RoleStep({ redirectTo }: { redirectTo: string }) {
+function RoleStep({ email, redirectTo }: { email: string; redirectTo: string }) {
   const router = useRouter();
   const [role, setRole] = useState<SignUpRole | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -187,10 +183,11 @@ function RoleStep({ redirectTo }: { redirectTo: string }) {
     if (!role) return;
     setSubmitting(true);
     setError(null);
-    const res = await postAuth("select-stakeholder", { role });
+    // Signs the user in (sets the session cookie).
+    const res = await callAuth("select-role", { email, role });
     if (!res.ok) {
       setSubmitting(false);
-      if (res.status === 401) return router.replace("/sign-in");
+      if (res.status === 403) return setError("Your email isn't verified yet, or your session expired. Start sign-up again.");
       return setError(res.error ?? null);
     }
     router.replace(redirectTo);

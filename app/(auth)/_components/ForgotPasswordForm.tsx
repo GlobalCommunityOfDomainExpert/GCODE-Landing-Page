@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { postAuth } from "@/lib/auth/client";
+import { callAuth } from "@/lib/auth/client";
 import AuthHeader from "./AuthHeader";
 import { Field, FormError, LINK, SubmitButton, TextInput } from "./fields";
 
@@ -16,7 +16,7 @@ export default function ForgotPasswordForm() {
     event.preventDefault();
     setSubmitting(true);
     setError(null);
-    const res = await postAuth("forgot-password", { email });
+    const res = await callAuth("forgot-password", { email: email.trim() });
     setSubmitting(false);
     if (!res.ok) return setError(res.error ?? null);
     setSent(true);

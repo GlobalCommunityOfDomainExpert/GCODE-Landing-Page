@@ -72,14 +72,14 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDd, setOpenDd] = useState<number | null>(null);
   const barRef = useRef<HTMLSpanElement>(null);
-  // First name of the signed-in person, or null. Read from our own /api/auth/session (the token never reaches the browser).
+  // First name of the signed-in person, or null. From /api/v1/auth/me (the session cookie itself is httpOnly).
   const [user, setUser] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
-    fetch("/api/auth/session", { credentials: "same-origin" })
+    fetch("/api/v1/auth/me", { credentials: "same-origin" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (live && d?.authenticated) setUser((d.user?.fullName || "Account").split(" ")[0]); })
+      .then((d) => { if (live && d?.data) setUser((d.data.fullName || "Account").split(" ")[0]); })
       .catch(() => {});
     return () => { live = false; };
   }, [pathname]);

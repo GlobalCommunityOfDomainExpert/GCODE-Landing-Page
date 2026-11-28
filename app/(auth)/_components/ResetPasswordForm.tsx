@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { postAuth } from "@/lib/auth/client";
+import { callAuth } from "@/lib/auth/client";
+import { hashPassword } from "@/lib/auth/hash-password";
 import { isPasswordValid } from "@/lib/auth/password-rules";
 import { Field, FormError, LINK, PasswordInput, PasswordRules, SubmitButton } from "./fields";
 
@@ -43,7 +44,7 @@ export default function ResetPasswordForm({ token }: { token: string | null }) {
     if (password !== confirm) return setError("Passwords do not match.");
     setSubmitting(true);
     setError(null);
-    const res = await postAuth("reset-password", { token, password });
+    const res = await callAuth("reset-password", { token, password: await hashPassword(password) });
     setSubmitting(false);
     if (!res.ok) return setError(res.error ?? null);
     setPassword("");

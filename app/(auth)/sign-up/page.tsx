@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/server/session";
-import { getTicket } from "@/lib/server/ticket";
-import { maskEmail } from "@/lib/auth/validators";
+import { getSessionUser } from "@/server/auth/session";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
 import SignUpFlow from "../_components/SignUpFlow";
 
 export const metadata: Metadata = { title: "Create account" };
 
-export default async function SignUpPage({ searchParams }: { searchParams: Promise<{ redirect?: string }> }) {
-  const redirectTo = safeRedirect((await searchParams).redirect, "/account");
-  if (await getSession()) redirect(redirectTo);
+export default async function SignUpPage({ searchParams }: { searchParams: Promise<{ redirect?: string; role?: string }> }) {
+  const params = await searchParams;
+  const redirectTo = safeRedirect(params.redirect, "/account");
+  const user = await getSessionUser();
 
-  // The signed onboarding cookie says how far this person got, so a refresh resumes at the right step.
-  const ticket = await getTicket();
-  return (
-    <SignUpFlow
-      initialStep={ticket ? (ticket.stage === "verified" ? 2 : 1) : 0}
-      initialMaskedEmail={ticket ? maskEmail(ticket.email) : ""}
-      redirectTo={redirectTo}
-    />
-  );
+  // Signed in with a role: nothing to do here. Signed in without one: finish "Who are you?" for that account.
+  if (user && user.role !== "NONE") redirect(redirectTo);
+  const roleOnlyEmail = user && params.role === "1" ? (user.email ?? null) : null;
+
+  return <SignUpFlow roleOnlyEmail={roleOnlyEmail} redirectTo={redirectTo} />;
 }

@@ -17,19 +17,15 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `EVENTS_API_URL` | `.env.local` | GCODE Events app origin. Its `/api/v1/auth/*` owns accounts; called server-side only. |
-| `AUTH_SECRET` | `.env.local` | Signs the short-lived sign-up cookie. 32+ random characters. |
-| `NEXT_PUBLIC_SITE_URL` | `.env.local` | Public origin of this site, for the request origin check. Optional on Vercel. |
+| `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING` | `.env.local` | Oracle connection, same as the Events app. |
+| `DB_WALLET_DIR` or `DB_WALLET_PEM_BASE64`, `DB_WALLET_PASSWORD` | `.env.local` | Autonomous DB wallet (base64 PEM on Vercel). |
+| `AUTH_SECRET` | `.env.local` | Signs the `gcode_session` JWT. Same value as Events, so one session works on both. |
+| `APP_URL` | `.env.local` | Origin for password-reset links. Defaults to the request's origin. |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | `.env.local` | Only for `/api/v1/auth/google`. |
 | `NEXT_PUBLIC_DISABLE_ANIMATIONS` | `.env` | `true` turns off all animations (handy for screenshots). |
-| `DISABLE_RATE_LIMIT` | `.env.local` | `true` skips auth rate limits in local dev only. |
 
-`.env.local` is git-ignored. The site needs a Node server (`next start`), not static hosting, because of the auth API routes.
-
-### Vercel
-
-Set `EVENTS_API_URL` and `AUTH_SECRET` for Production and Preview. `NEXT_PUBLIC_SITE_URL` is optional: preview links
-change on every push, so the auth API accepts the deployment, branch and production URLs Vercel provides.
-The Events deployment must not sit behind Vercel Deployment Protection, or every call is redirected to a login page.
+`.env.local` is git-ignored. The site needs a Node server (`next start`), not static hosting, because of the auth API
+routes. On Vercel, set the same variables for Production and Preview.
 
 ## Routes
 
@@ -42,23 +38,25 @@ The Events deployment must not sit behind Vercel Deployment Protection, or every
 | `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
 | `/account` | Landing page after sign-in |
+| `/api/v1/auth/*` | Auth API (sign-up, verify-otp, select-role, sign-in, me, sign-out, forgot/reset password, google) |
 
 ## Project layout
 
 ```
-app/(site)/        marketing pages, with the site header
-app/(auth)/        sign-in / sign-up pages, own full-page layout
-app/api/auth/      auth routes; forward to the Events auth API, set httpOnly cookies
-components/        layout, home sections, UI kit, Advisory/Events mock-ups
-data/              page copy (home, audiences)
-lib/site.ts        URLs, nav items, shared constants
-lib/server/        server-only auth helpers (Events API client, session, rate limit)
-lib/auth/          shared validators and password rules
+app/(site)/          marketing pages, with the site header
+app/(auth)/          sign-in / sign-up pages, own full-page layout
+app/api/v1/auth/     auth routes, copied from GCODE Events
+server/              Events server code: auth module, session, HTTP handler, rate limit
+infrastructure/      Events database layer (node-oracledb)
+components/          layout, home sections, UI kit, Advisory/Events mock-ups
+data/                page copy (home, audiences)
+lib/site.ts          URLs, nav items, shared constants
+lib/auth/            browser auth client, validators, password rules
 ```
 
 ## Accounts
 
-Accounts live in GCODE Events. This site never touches the database: its `/api/auth/*` routes call the Events
-`/api/v1/auth/*` API from the server and keep the Events session JWT in an httpOnly `gcode_session` cookie, the same
-name Events uses, so the Events app proxied under `/events` shares the sign-in. Password-reset emails come from Events
-and link to its own reset page.
+Auth is the GCODE Events server code (`server/`, `infrastructure/database`, `app/api/v1/auth`), copied as-is and run
+here against the same database, so accounts, sign-up codes and rate limits are shared with Events. Keep those folders
+in sync with the Events repo when its auth changes. The session is the same `gcode_session` JWT Events issues; with the
+same `AUTH_SECRET` it is valid on both apps.

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Footer from "@/components/layout/Footer";
 import { buttonClass } from "@/components/ui/Button";
 import { LaunchPill } from "@/components/ui";
-import { getSession } from "@/lib/server/session";
+import { getSessionUser } from "@/server/auth/session";
 import { ADVISORY, EVENTS_APP } from "@/lib/site";
 import SignOutButton from "./SignOutButton";
 
@@ -37,7 +37,7 @@ const APPS = [
 
 /** Where people land after signing in on gcode.in: who they are, and the live GCODE apps. */
 export default async function AccountPage() {
-  const session = await getSession();
+  const session = await getSessionUser();
   if (!session) redirect("/sign-in?redirect=/account");
   const first = session.fullName.split(" ")[0] || "there";
 
@@ -50,7 +50,7 @@ export default async function AccountPage() {
             <h1 className="text-[clamp(2.2rem,4vw,3.2rem)]">Welcome, {first}.</h1>
             <p className="mt-3 max-w-[560px] text-[16px] text-ink-2">
               {session.email && <>Signed in as <span className="font-semibold text-navy">{session.email}</span>
-                {ROLE_LABEL[session.roleName] && <> · {ROLE_LABEL[session.roleName]}</>}. </>}
+                {ROLE_LABEL[session.role] && <> · {ROLE_LABEL[session.role]}</>}. </>}
               Use the same email and password on every GCODE app.
             </p>
           </div>

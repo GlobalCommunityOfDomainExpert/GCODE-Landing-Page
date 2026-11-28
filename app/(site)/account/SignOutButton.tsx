@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonClass } from "@/components/ui/Button";
-import { postAuth } from "@/lib/auth/client";
+import { callAuth } from "@/lib/auth/client";
 
 export default function SignOutButton() {
   const router = useRouter();
@@ -11,7 +11,7 @@ export default function SignOutButton() {
 
   async function signOut() {
     setBusy(true);
-    await postAuth("sign-out", {});
+    await callAuth("sign-out", {});
     router.replace("/");
     router.refresh();
   }

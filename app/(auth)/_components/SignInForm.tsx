@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { postAuth } from "@/lib/auth/client";
+import { callAuth, type AuthUser } from "@/lib/auth/client";
+import { hashPassword } from "@/lib/auth/hash-password";
 import { Field, FormError, LINK, PasswordInput, SubmitButton, TextInput } from "./fields";
 
 /** `redirectTo` is already checked by `safeRedirect` on the server. */
@@ -18,17 +19,19 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
     const data = new FormData(event.currentTarget);
     setSubmitting(true);
     setError(null);
-    const res = await postAuth<{ next: "role" | "app" }>("sign-in", {
-      email: String(data.get("email") ?? ""),
-      password: String(data.get("password") ?? ""),
+    const email = String(data.get("email") ?? "").trim();
+    const res = await callAuth<AuthUser>("sign-in", {
+      email,
+      // The API takes the SHA-256 hex, same as the Events app (what GCODE_USERS.PASSWORD_HASH holds).
+      password: await hashPassword(String(data.get("password") ?? "")),
     });
     if (!res.ok) {
       setError(res.error ?? null);
       setSubmitting(false);
       return;
     }
-    // Verified but never picked a role: finish the "Who are you?" step first.
-    router.replace(res.data?.next === "role" ? withRedirect("/sign-up") : redirectTo);
+    // An account with no role yet (e.g. a first Google sign-in on Events) picks one first.
+    router.replace(res.data?.role === "NONE" ? `/sign-up?role=1&email=${encodeURIComponent(email)}&redirect=${encodeURIComponent(redirectTo)}` : redirectTo);
     router.refresh();
   }
 
