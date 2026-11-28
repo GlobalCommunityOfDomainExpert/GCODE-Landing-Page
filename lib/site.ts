@@ -5,15 +5,20 @@ export const APP = "https://www.gcode.in/ords/r/gcode2/gcode";
 // APP stays only for the policy pages that haven't moved yet.
 export const SIGNUP = "/sign-up";
 export const SIGNIN = "/sign-in";
-export const EVENTS_APP = "https://events.gcode.in/events";
+// GCODE Events and Advisory are separate deployments that next.config.ts rewrites under this domain, so links stay
+// same-origin and the gcode_session cookie reaches them.
+export const EVENTS_APP = "/events";
 export const EMAIL = "connect@gcode.in";
 
 // GCODE Advisory (live): the app root sends signed-out visitors to sign-in and signed-in ones to their dashboard.
-export const ADVISORY = "https://advisory.gcode.in";
+export const ADVISORY = "/advisory";
 export const ADVISORY_SIGNUP = `${ADVISORY}/sign-up`;
 export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
 /** The expert directory sits inside the Advisory app. */
 export const DIRECTORY = ADVISORY;
+
+/** Paths served by the rewritten Events/Advisory apps. They need a full page load: next/link would ask this app for them. */
+export const isProxiedPath = (href: string) => /^\/(events|advisory)(?=[/?#]|$)/.test(href);
 
 // Unreleased products never link out; <SoonDialog> intercepts these hashes and opens a "coming soon" dialog.
 export const OPPS = "#soon-opps";

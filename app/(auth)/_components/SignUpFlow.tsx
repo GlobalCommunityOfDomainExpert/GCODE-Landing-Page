@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { icon, type IconName } from "@/lib/site";
+import { icon, isProxiedPath, type IconName } from "@/lib/site";
 import { callAuth } from "@/lib/auth/client";
 import { hashPassword } from "@/lib/auth/hash-password";
 import { isPasswordValid } from "@/lib/auth/password-rules";
@@ -190,6 +190,7 @@ function RoleStep({ email, redirectTo }: { email: string; redirectTo: string }) 
       if (res.status === 403) return setError("Your email isn't verified yet, or your session expired. Start sign-up again.");
       return setError(res.error ?? null);
     }
+    if (isProxiedPath(redirectTo)) return window.location.assign(redirectTo);
     router.replace(redirectTo);
     router.refresh();
   }

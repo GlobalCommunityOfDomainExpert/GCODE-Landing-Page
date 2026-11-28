@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { EVENTS_APP } from "@/lib/site";
 
 export type EventCardProps = {
   id: number;
@@ -12,10 +13,10 @@ export type EventCardProps = {
 const BADGE = "absolute left-3 top-3 rounded-full px-2.5 py-1 text-[12px] font-semibold text-white";
 const TAG = "rounded-full px-2.5 py-[3px] text-[12px] font-semibold";
 
-/** Event tile linking to the event on events.gcode.in. Image is read from /assets/events/ev-{id}.webp. */
+/** Event tile linking to the event in the Events app (/events, rewritten). Image is read from /assets/events/ev-{id}.webp. */
 export default function EventCard({ id, title, meta, tag, price, upcoming }: EventCardProps) {
   return (
-    <a className="reveal group/ev flex flex-col overflow-hidden rounded-[18px] border border-line bg-card transition-[translate,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:shadow-[0_28px_56px_-32px_#1a2f3f66] group-data-[tone=tint]/sec:bg-page" href={`https://events.gcode.in/events/${id}`}>
+    <a className="reveal group/ev flex flex-col overflow-hidden rounded-[18px] border border-line bg-card transition-[translate,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:shadow-[0_28px_56px_-32px_#1a2f3f66] group-data-[tone=tint]/sec:bg-page" href={`${EVENTS_APP}/${id}`}>
       <div className="relative aspect-[8/3] overflow-hidden bg-[#e8ebef]">
         <img className="h-full w-full object-cover transition-transform duration-500 ease-brand group-hover/ev:scale-[1.03]" src={`/assets/events/ev-${id}.webp`} alt="" loading="lazy" />
         {upcoming

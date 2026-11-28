@@ -139,6 +139,6 @@ export const HOME_FAQ: FaqItem[] = [
   { q: "What can I do on GCODE?", a: "Find internships, jobs and projects, get mentorship, invite experts for guest lectures, join events like hackathons and AMAs, and book 1:1 sessions with experts on GCODE Advisory." },
   { q: "What is live today?", a: <>GCODE Advisory is live at <a href={ADVISORY}>advisory.gcode.in</a> and GCODE Events at <a href={EVENTS_APP}>events.gcode.in</a>. Internships and jobs &amp; projects are coming soon.</> },
   { q: "How do I offer 1:1 sessions as an expert?", a: <><a href={ADVISORY_SIGNUP}>Sign up on GCODE Advisory</a> as an expert or institution, add your services and weekly hours, then publish your profile so people can book you. Accept requests, meet in the built-in video room and track payouts from your dashboard.</> },
-  { q: "Are events free?", a: <>GCODE Events hosts both free and paid events depending on the organiser and format. Fees and conditions are shown on each event page. See the <a href="https://events.gcode.in/refund-policy">refund policy</a> for paid events.</> },
+  { q: "Are events free?", a: <>GCODE Events hosts both free and paid events depending on the organiser and format. Fees and conditions are shown on each event page. See the <a href={`${EVENTS_APP}/refund-policy`}>refund policy</a> for paid events.</> },
   { q: "How do I reach the team?", a: <>Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> — we&apos;re available Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
 ];

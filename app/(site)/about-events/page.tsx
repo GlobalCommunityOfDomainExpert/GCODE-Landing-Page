@@ -113,7 +113,7 @@ export default function EventsPage() {
       <Faq items={[
         { q: "Are events free?", a: "Both. Each event page shows whether it's free or paid, and any ticket tiers and conditions." },
         { q: "Do I need an account?", a: "You'll sign in to register so we can issue your booking reference and ticket." },
-        { q: "Can I get a refund?", a: <>See the <a href="https://events.gcode.in/refund-policy">refund policy</a> for paid events.</> },
+        { q: "Can I get a refund?", a: <>See the <a href={`${EVENTS_APP}/refund-policy`}>refund policy</a> for paid events.</> },
         { q: "How do I host an event?", a: <>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your event idea and we&apos;ll get you set up.</> },
       ]} />
 

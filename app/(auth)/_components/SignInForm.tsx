@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { callAuth, type AuthUser } from "@/lib/auth/client";
 import { hashPassword } from "@/lib/auth/hash-password";
+import { isProxiedPath } from "@/lib/site";
 import { Field, FormError, LINK, PasswordInput, SubmitButton, TextInput } from "./fields";
 
 /** `redirectTo` is already checked by `safeRedirect` on the server. */
@@ -31,7 +32,12 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
       return;
     }
     // An account with no role yet (e.g. a first Google sign-in on Events) picks one first.
-    router.replace(res.data?.role === "NONE" ? `/sign-up?role=1&email=${encodeURIComponent(email)}&redirect=${encodeURIComponent(redirectTo)}` : redirectTo);
+    const next = res.data?.role === "NONE" ? `/sign-up?role=1&email=${encodeURIComponent(email)}&redirect=${encodeURIComponent(redirectTo)}` : redirectTo;
+    if (isProxiedPath(next)) {
+      window.location.assign(next);
+      return;
+    }
+    router.replace(next);
     router.refresh();
   }
 
