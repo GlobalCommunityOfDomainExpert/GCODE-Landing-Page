@@ -15,8 +15,18 @@ const ZONES: Record<string, string> = {
   "/advisory": "https://advisory-uat.vercel.app",
 };
 
+/**
+ * GCODE Events' pages from before it moved under /events (events.gcode.in/my-organized-events, /481, ...). Old
+ * bookmarks, autocomplete and shared links still use them; on this domain they'd 404, so send them to /events/...
+ * Sign-in, sign-up and the password pages are this site's own and stay here.
+ */
+const EVENTS_ONLY =
+  /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)(?:\/|$)/;
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  if (EVENTS_ONLY.test(pathname)) return NextResponse.redirect(new URL(`/events${pathname}${search}`, request.url), 308);
+
   const zone = Object.keys(ZONES).find((p) => pathname === p || pathname.startsWith(`${p}/`));
   if (!zone) return NextResponse.next();
 
@@ -29,5 +39,13 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/events", "/events/:path*", "/advisory", "/advisory/:path*"],
+  matcher: [
+    "/events",
+    "/events/:path*",
+    "/advisory",
+    "/advisory/:path*",
+    // EVENTS_ONLY: old Events paths without the /events prefix.
+    "/:id(\\d+)/:path*",
+    "/(my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)/:path*",
+  ],
 };
