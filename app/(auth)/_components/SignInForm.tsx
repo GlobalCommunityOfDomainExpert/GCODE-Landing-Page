@@ -7,6 +7,7 @@ import { callAuth, type AuthUser } from "@/lib/auth/client";
 import { hashPassword } from "@/lib/auth/hash-password";
 import { isProxiedPath } from "@/lib/site";
 import { Field, FormError, LINK, PasswordInput, SubmitButton, TextInput } from "./fields";
+import GoogleButton from "./GoogleButton";
 
 /** `redirectTo` is already checked by `safeRedirect` on the server. */
 export default function SignInForm({ redirectTo }: { redirectTo: string }) {
@@ -43,6 +44,9 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
 
   return (
     <>
+      <div className="mb-4">
+        <GoogleButton redirectTo={redirectTo} />
+      </div>
       <form onSubmit={handleSubmit} noValidate className="grid gap-4">
         <Field label="Email" htmlFor="si-email">
           <TextInput id="si-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />

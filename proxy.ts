@@ -34,6 +34,9 @@ export function proxy(request: NextRequest) {
   const path = pathname.replace(/\.segments\/.*$/, "").replace(/\.rsc$/, "");
   const headers = new Headers(request.headers);
   headers.delete("next-router-segment-prefetch");
+  // The zone only sees its own *.vercel.app host; this tells it which GCODE site the visitor is on, for links it
+  // builds (payment returns, share links). The zone accepts it only for its allowed origins, so a forged one is ignored.
+  headers.set("x-gcode-origin", request.nextUrl.origin);
 
   return NextResponse.rewrite(new URL(`${path}${search}`, ZONES[zone]), { request: { headers } });
 }

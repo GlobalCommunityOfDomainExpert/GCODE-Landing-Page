@@ -11,6 +11,7 @@ import { isPasswordValid } from "@/lib/auth/password-rules";
 import { isEmail, maskEmail, normalizeEmail, normalizeFullName, normalizePhone, type SignUpRole } from "@/lib/auth/validators";
 import AuthHeader from "./AuthHeader";
 import OtpInput from "./OtpInput";
+import GoogleButton from "./GoogleButton";
 import { Checkbox, Field, FormError, LINK, PasswordInput, PasswordRules, SubmitButton, TextInput } from "./fields";
 
 type Step = 0 | 1 | 2;
@@ -60,6 +61,9 @@ export default function SignUpFlow({ roleOnlyEmail, redirectTo }: SignUpFlowProp
       {step === 0 && (
         <>
           <AuthHeader title="Create your account" subtitle="One GCODE account for Advisory, Events and more." />
+          <div className="mb-4">
+            <GoogleButton redirectTo={redirectTo} text="signup_with" />
+          </div>
           <DetailsStep onDone={(e) => { setEmail(e); setStep(1); }} />
           <p className="mt-6 text-center text-[14.5px] text-ink-2">
             Already have an account? <Link href={signInHref} className={LINK}>Sign in</Link>
