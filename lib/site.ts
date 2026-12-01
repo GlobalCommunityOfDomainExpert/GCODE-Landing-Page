@@ -5,7 +5,7 @@ export const APP = "https://www.gcode.in/ords/r/gcode2/gcode";
 // APP stays only for the policy pages that haven't moved yet.
 export const SIGNUP = "/sign-up";
 export const SIGNIN = "/sign-in";
-// GCODE Events and Advisory are separate deployments that next.config.ts rewrites under this domain, so links stay
+// GCODE Events and Advisory are separate deployments that proxy.ts serves under this domain, so links stay
 // same-origin and the gcode_session cookie reaches them.
 export const EVENTS_APP = "/events";
 export const EMAIL = "connect@gcode.in";
@@ -37,6 +37,7 @@ export type NavItem = {
 export const OFFERINGS: NavItem[] = [
   { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · live now", icon: "home-domain-experts" },
   { href: "/about-events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
+  { href: "/solution-architecture", label: "Solution Architecture", desc: "One plan and the partners to deliver it", icon: "home-startups" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },
   { href: "/guest-lectures", label: "Guest Lectures", desc: "Practitioners in your classroom", icon: "home-institutions", hidden: true },
   { href: "/opportunities", label: "Jobs & Projects", desc: "Roles and project work · coming soon", icon: "home-startups", hidden: true },
@@ -51,6 +52,7 @@ export const AUDIENCES: NavItem[] = [
   { href: "/for-experts", label: "Domain Experts", desc: "Mentor, advise and earn", icon: "home-domain-experts" },
   { href: "/for-interns", label: "Interns & Freshers", desc: "Real-world experience, faster", icon: "home-interns" },
   { href: "/for-partners", label: "Partners", desc: "Accelerate the community", icon: "home-partners" },
+  { href: "/for-investors", label: "Investors", desc: "Meet startups early, groundwork done", icon: "home-domain-experts" },
 ];
 
 export const icon = (name: IconName) => `/assets/img/${name}.png`;

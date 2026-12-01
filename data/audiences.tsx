@@ -265,6 +265,48 @@ export const AUDIENCE_PAGES: Audience[] = [
       { q: "How do we start a partnership?", a: <><Register /> as a Partner, or email <Mail subject="Partnership with GCODE" /> — the team replies Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
     ],
   },
+  {
+    slug: "for-investors",
+    name: "Investors",
+    title: ["Meet startups early, ", "with the groundwork done."],
+    lead: "Angels, funds and investor networks: find founders while they're still shaping the plan, backed by domain experts who've already pressure-tested it.",
+    image: "/assets/img/card-job.jpg",
+    imageAlt: "An investor reviewing figures at a desk",
+    introTitle: "Better deal flow, less legwork",
+    intro: "GCODE sees startups from the first idea onward: through Advisory sessions, hackathons and pitch events, and through Solution Architecture, where domain experts and service providers help founders validate, plan, set up and grow. Investors who join the community meet those founders earlier, with clearer plans and fewer gaps, and can lend their own expertise along the way.",
+    benefits: [
+      { title: "Early deal flow", bullets: ["Meet founders at pitch events, ideathons and investor meets before they go to market.", "See startups move through validation, planning and setup on GCODE."] },
+      { title: "Diligence support", bullets: ["Domain experts across industries can sense-check markets, products and teams.", "Startups in Solution Architecture arrive with business models, projections and governance in place."] },
+      { title: "Sector expertise on tap", bullets: ["Book 1:1 time with operators and specialists on GCODE Advisory.", "Pull in legal, financial and technical experts when a deal needs them."] },
+      { title: "Portfolio support", bullets: ["Point portfolio companies to vetted service providers and experts.", "Help founders with hiring, operations and go-to-market through the community."] },
+      { title: "Co-investment & networks", bullets: ["Connect with other angels, funds, incubators and accelerators.", "Form syndicates and strategic partnerships through GCODE events."] },
+      { title: "Visibility & thought leadership", bullets: ["Judge hackathons, speak at AMAs and mentor founders.", "Build your reputation with startups, institutions and experts."] },
+    ],
+    platforms: {
+      advisory: {
+        title: "Offer office hours, or book an expert",
+        text: "List yourself on GCODE Advisory to meet founders 1:1, or book domain experts when you need a second opinion on a deal.",
+        points: ["Free sessions work well as office hours", "Filter experts by industry and skill", "Built-in video room, nothing to install"],
+        primary: { label: "Join Advisory", href: ADVISORY_SIGNUP },
+        secondary: { label: "How Advisory works", href: "/about-advisory" },
+      },
+      events: {
+        title: "Judge, mentor and meet founders",
+        text: "Pitch events, ideathons and partner-onboarding events put you in the room with founders, experts and service providers.",
+        points: ["Join as an investor at partner-onboarding events", "Judge pitches and ideathons", "Meet founders and co-investors in person"],
+        primary: { label: "Browse events", href: EVENTS_APP },
+        secondary: { label: "Solution Architecture", href: "/solution-architecture" },
+      },
+    },
+    ctaTitle: "Find the founders worth backing, earlier.",
+    faq: [
+      { q: "How do investors join GCODE?", a: <>Register as an investor at a partner-onboarding event on <EventsLink />, or email <Mail subject="Investor joining GCODE" />.</> },
+      { q: "What kind of startups will I meet?", a: "Early-stage startups and MSMEs across sectors, from founders validating an idea to companies preparing to raise, many working through GCODE's Solution Architecture with domain experts." },
+      { q: "Is there a fee for investors?", a: <>Joining the community is free. Write to <Mail subject="Investor enquiry" /> for anything specific to your fund or network.</> },
+      { q: "Can I mentor or judge without investing?", a: "Yes. Investors often judge hackathons and pitch events, speak at AMAs or offer office hours on GCODE Advisory." },
+      { q: "Can my portfolio companies use GCODE?", a: <>Yes. They can book experts on <Link href="/about-advisory">GCODE Advisory</Link> and get a plan and partners through <Link href="/solution-architecture">Solution Architecture</Link>.</> },
+    ],
+  },
 ];
 
 export const getAudience = (slug: string) => AUDIENCE_PAGES.find((a) => a.slug === slug);

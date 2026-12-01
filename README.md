@@ -21,7 +21,7 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 | `DB_WALLET_DIR` or `DB_WALLET_PEM_BASE64`, `DB_WALLET_PASSWORD` | `.env.local` | Autonomous DB wallet (base64 PEM on Vercel). |
 | `AUTH_SECRET` | `.env.local` | Signs the `gcode_session` JWT. Same value as Events, so one session works on both. |
 | `APP_URL` | `.env.local` | Origin for password-reset links. Defaults to the request's origin. |
-| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | `.env.local` | Only for `/api/v1/auth/google`. |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | `.env.local` | The "Continue with Google" button and `/api/v1/auth/google`. Unset: no Google button. The site's origin must be under Authorized JavaScript origins for this Client ID; the client secret is not used. |
 | `NEXT_PUBLIC_DISABLE_ANIMATIONS` | `.env` | `true` turns off all animations (handy for screenshots). |
 
 `.env.local` is git-ignored. The site needs a Node server (`next start`), not static hosting, because of the auth API
@@ -32,9 +32,9 @@ routes. On Vercel, set the same variables for Production and Preview.
 | Path | Page |
 |---|---|
 | `/` | Home |
-| `/about-advisory`, `/about-events` | GCODE Advisory and GCODE Events offerings |
-| `/advisory`, `/events` | Proxied to the Advisory and Events apps (rewrites in `next.config.ts`) |
-| `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners` | Audience pages |
+| `/about-advisory`, `/about-events`, `/solution-architecture` | Offerings: GCODE Advisory, GCODE Events, Solution Architecture |
+| `/advisory`, `/events` | Proxied to the Advisory and Events apps (`proxy.ts`) |
+| `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners`, `/for-investors` | Audience pages |
 | `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
 | `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
 | `/api/v1/auth/*` | Auth API (sign-up, verify-otp, select-role, sign-in, me, sign-out, forgot/reset password, google) |
@@ -48,7 +48,7 @@ app/api/v1/auth/     auth routes, copied from GCODE Events
 server/              Events server code: auth module, session, HTTP handler, rate limit
 infrastructure/      Events database layer (node-oracledb)
 components/          layout, home sections, UI kit, Advisory/Events mock-ups
-data/                page copy (home, audiences)
+data/                page copy (home, audiences, events, solution areas)
 lib/site.ts          URLs, nav items, shared constants
 lib/auth/            browser auth client, validators, password rules
 ```

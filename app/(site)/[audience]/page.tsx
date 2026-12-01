@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/meta";
 
 type Params = Promise<{ audience: string }>;
 
-// Only the five audience pages exist; anything else 404s.
+// Only the audience pages in data/audiences.tsx exist; anything else 404s.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
