@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { callAuth, type AuthUser } from "@/lib/auth/client";
 import { hashPassword } from "@/lib/auth/hash-password";
-import { isProxiedPath } from "@/lib/site";
+import { AFTER_SIGN_IN, isProxiedPath } from "@/lib/site";
 import { Field, FormError, LINK, PasswordInput, SubmitButton, TextInput } from "./fields";
 import GoogleButton from "./GoogleButton";
 
@@ -14,7 +14,7 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const withRedirect = (href: string) => (redirectTo === "/" ? href : `${href}?redirect=${encodeURIComponent(redirectTo)}`);
+  const withRedirect = (href: string) => (redirectTo === AFTER_SIGN_IN ? href : `${href}?redirect=${encodeURIComponent(redirectTo)}`);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

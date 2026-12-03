@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { icon, isProxiedPath, type IconName } from "@/lib/site";
+import { AFTER_SIGN_IN, icon, isProxiedPath, type IconName } from "@/lib/site";
 import { callAuth } from "@/lib/auth/client";
 import { hashPassword } from "@/lib/auth/hash-password";
 import { isPasswordValid } from "@/lib/auth/password-rules";
@@ -53,7 +53,7 @@ export default function SignUpFlow({ roleOnlyEmail, redirectTo }: SignUpFlowProp
   const [step, setStep] = useState<Step>(roleOnlyEmail ? 2 : 0);
   // The API identifies the sign-up by email at every step, so the flow carries it.
   const [email, setEmail] = useState(roleOnlyEmail ?? "");
-  const signInHref = redirectTo === "/" ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(redirectTo)}`;
+  const signInHref = redirectTo === AFTER_SIGN_IN ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(redirectTo)}`;
 
   return (
     <>

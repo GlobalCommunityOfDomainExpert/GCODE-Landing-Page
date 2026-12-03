@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { callAuth, type AuthUser } from "@/lib/auth/client";
-import { isProxiedPath } from "@/lib/site";
+import { AFTER_SIGN_IN, isProxiedPath } from "@/lib/site";
 import { FormError } from "./fields";
 
 /**
@@ -50,7 +50,7 @@ export default function GoogleButton({ redirectTo, text = "continue_with" }: { r
       }
       // A first Google sign-in has no role yet: pick one on sign-up. A full load, so the sign-up page starts at that step.
       if (res.data.needsRole) {
-        window.location.assign(`/sign-up?role=1${redirectTo === "/" ? "" : `&redirect=${encodeURIComponent(redirectTo)}`}`);
+        window.location.assign(`/sign-up?role=1${redirectTo === AFTER_SIGN_IN ? "" : `&redirect=${encodeURIComponent(redirectTo)}`}`);
         return;
       }
       if (isProxiedPath(redirectTo)) {

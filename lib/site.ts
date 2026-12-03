@@ -16,6 +16,11 @@ export const ADVISORY_SIGNUP = `${ADVISORY}/sign-up`;
 export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
 /** The expert directory sits inside the Advisory app. */
 export const DIRECTORY = ADVISORY;
+/**
+ * Where signing in (or up) lands when nothing asked for a page: Advisory is the core product. A ?redirect= from Events,
+ * Advisory or a page here still wins.
+ */
+export const AFTER_SIGN_IN = `${ADVISORY}/dashboard`;
 
 /** Paths served by the rewritten Events/Advisory apps. They need a full page load: next/link would ask this app for them. */
 export const isProxiedPath = (href: string) => /^\/(events|advisory)(?=[/?#]|$)/.test(href);
