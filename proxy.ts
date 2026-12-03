@@ -1,4 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySession } from "@/server/auth/session";
+import { AFTER_SIGN_IN } from "@/lib/site";
 
 /**
  * /events and /advisory are separate Next.js apps (multi-zone), each built with that base path, so the path is
@@ -23,12 +25,37 @@ const ZONES: Record<string, string> = {
 const EVENTS_ONLY =
   /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)(?:\/|$)/;
 
-export function proxy(request: NextRequest) {
+/**
+ * Signed-in visitors belong in Advisory, so this site's pages send them to the Advisory dashboard. The exception is
+ * someone who chose to come here from an app's footer: those links carry ?via=footer, which sets a browser-session cookie
+ * so the rest of the visit stays on this site. Sign-in, sign-up and the password pages are never redirected here.
+ */
+const BROWSE_COOKIE = "gcode_browse";
+const VIA_FOOTER = "via";
+const AUTH_PAGES = /^\/(?:sign-in|sign-up|forgot-password|reset-password)(?:\/|$)/;
+
+async function sitePage(request: NextRequest): Promise<NextResponse> {
+  const url = request.nextUrl;
+  if (url.searchParams.get(VIA_FOOTER) === "footer") {
+    const clean = url.clone();
+    clean.searchParams.delete(VIA_FOOTER);
+    const res = NextResponse.redirect(clean);
+    // No maxAge: it ends with the browser session.
+    res.cookies.set(BROWSE_COOKIE, "1", { path: "/", httpOnly: true, sameSite: "lax", secure: url.protocol === "https:" });
+    return res;
+  }
+  if (AUTH_PAGES.test(url.pathname) || request.cookies.has(BROWSE_COOKIE)) return NextResponse.next();
+  // Only a valid session counts: an expired or foreign cookie must not bounce people off the site.
+  if (!(await verifySession(request.cookies.get(SESSION_COOKIE)?.value))) return NextResponse.next();
+  return NextResponse.redirect(new URL(AFTER_SIGN_IN, request.url));
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (EVENTS_ONLY.test(pathname)) return NextResponse.redirect(new URL(`/events${pathname}${search}`, request.url), 308);
 
   const zone = Object.keys(ZONES).find((p) => pathname === p || pathname.startsWith(`${p}/`));
-  if (!zone) return NextResponse.next();
+  if (!zone) return sitePage(request);
 
   // If the segment suffix was already added before this ran, take it off again.
   const path = pathname.replace(/\.segments\/.*$/, "").replace(/\.rsc$/, "");
@@ -50,5 +77,7 @@ export const config = {
     // EVENTS_ONLY: old Events paths without the /events prefix.
     "/:id(\\d+)/:path*",
     "/(my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)/:path*",
+    // This site's own pages (signed-in visitors go to Advisory): everything but the API, build output and static files.
+    "/((?!api/|_next/|assets/|.*\\.).*)",
   ],
 };
