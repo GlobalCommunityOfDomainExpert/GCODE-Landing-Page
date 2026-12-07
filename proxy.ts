@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/server/auth/session";
-import { AFTER_SIGN_IN } from "@/lib/site";
+import { ADVISORY_DASHBOARD } from "@/lib/site";
 
 /**
  * /events and /advisory are separate Next.js apps (multi-zone), each built with that base path, so the path is
@@ -26,28 +26,15 @@ const EVENTS_ONLY =
   /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)(?:\/|$)/;
 
 /**
- * Signed-in visitors belong in Advisory, so this site's pages send them to the Advisory dashboard. The exception is
- * someone who chose to come here from an app's footer: those links carry ?via=footer, which sets a browser-session cookie
- * so the rest of the visit stays on this site. Sign-in, sign-up and the password pages are never redirected here.
+ * Signed-in visitors who open the bare home page go to their Advisory dashboard: the pitch is for newcomers. Any other
+ * page (/for-investors, /solution-architecture, ...) always shows, since opening one means they want it, and so does
+ * the home page when the link says so with ?via= (an app's footer, or this site's own header for signed-in people).
  */
-const BROWSE_COOKIE = "gcode_browse";
-const VIA_FOOTER = "via";
-const AUTH_PAGES = /^\/(?:sign-in|sign-up|forgot-password|reset-password)(?:\/|$)/;
-
-async function sitePage(request: NextRequest): Promise<NextResponse> {
-  const url = request.nextUrl;
-  if (url.searchParams.get(VIA_FOOTER) === "footer") {
-    const clean = url.clone();
-    clean.searchParams.delete(VIA_FOOTER);
-    const res = NextResponse.redirect(clean);
-    // No maxAge: it ends with the browser session.
-    res.cookies.set(BROWSE_COOKIE, "1", { path: "/", httpOnly: true, sameSite: "lax", secure: url.protocol === "https:" });
-    return res;
-  }
-  if (AUTH_PAGES.test(url.pathname) || request.cookies.has(BROWSE_COOKIE)) return NextResponse.next();
+async function home(request: NextRequest): Promise<NextResponse> {
+  if (request.nextUrl.searchParams.has("via")) return NextResponse.next();
   // Only a valid session counts: an expired or foreign cookie must not bounce people off the site.
   if (!(await verifySession(request.cookies.get(SESSION_COOKIE)?.value))) return NextResponse.next();
-  return NextResponse.redirect(new URL(AFTER_SIGN_IN, request.url));
+  return NextResponse.redirect(new URL(ADVISORY_DASHBOARD, request.url));
 }
 
 export async function proxy(request: NextRequest) {
@@ -55,7 +42,7 @@ export async function proxy(request: NextRequest) {
   if (EVENTS_ONLY.test(pathname)) return NextResponse.redirect(new URL(`/events${pathname}${search}`, request.url), 308);
 
   const zone = Object.keys(ZONES).find((p) => pathname === p || pathname.startsWith(`${p}/`));
-  if (!zone) return sitePage(request);
+  if (!zone) return pathname === "/" ? home(request) : NextResponse.next();
 
   // If the segment suffix was already added before this ran, take it off again.
   const path = pathname.replace(/\.segments\/.*$/, "").replace(/\.rsc$/, "");
@@ -77,7 +64,7 @@ export const config = {
     // EVENTS_ONLY: old Events paths without the /events prefix.
     "/:id(\\d+)/:path*",
     "/(my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)/:path*",
-    // This site's own pages (signed-in visitors go to Advisory): everything but the API, build output and static files.
-    "/((?!api/|_next/|assets/|.*\\.).*)",
+    // The home page: signed-in visitors go to Advisory.
+    "/",
   ],
 };

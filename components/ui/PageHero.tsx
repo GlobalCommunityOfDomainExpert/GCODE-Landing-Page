@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { homeFor } from "@/lib/site";
 import { Kicker } from "./Labels";
 
 type Props = {
@@ -16,7 +17,8 @@ type Props = {
 export function Crumbs({ label }: { label: string }) {
   return (
     <nav className="mb-[22px] flex items-center gap-2 text-[13px] text-ink-2" aria-label="Breadcrumb">
-      <Link href="/" className="hover:text-red">Home</Link>
+      {/* ?via= keeps signed-in readers on the home page instead of their Advisory dashboard (proxy.ts); signed-out it changes nothing. */}
+      <Link href={homeFor(true)} className="hover:text-red">Home</Link>
       <span aria-hidden="true" className="opacity-50">/</span>
       <span>{label}</span>
     </nav>
