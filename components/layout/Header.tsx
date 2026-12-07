@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
-import { ADVISORY, AFTER_SIGN_IN, AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
+import { ADVISORY, AFTER_SIGN_IN, AUDIENCES, EVENTS_APP, MY_PROFILE, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
 
 function Dropdown({ label, items, open, onToggle, current }: {
   label: string;
@@ -98,6 +98,7 @@ function AccountMenu({ name, email, open, onToggle, onSignOut }: {
           <p className="truncate text-[14.5px] font-semibold text-navy">{name}</p>
           {email && <p className="truncate text-[12.5px] text-ink-2">{email}</p>}
         </div>
+        <a role="menuitem" className={MENU_ITEM} href={MY_PROFILE}>View my profile</a>
         <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Advisory dashboard</a>
         <a role="menuitem" className={MENU_ITEM} href={`${ADVISORY}/directory`}>Find an expert</a>
         <div className="my-1 h-px bg-line" />
@@ -205,8 +206,9 @@ export default function Header() {
               <>
                 <p className="flex-[1_1_100%] text-[13px] text-ink-2">Signed in as <b className="text-navy">{user.name}</b></p>
                 <a className={buttonClass("navy", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Explore Events</a>
+                <a className={buttonClass("line", "md", "flex-1")} href={MY_PROFILE}>View my profile</a>
                 <a className={buttonClass("line", "md", "flex-1")} href={AFTER_SIGN_IN}>My dashboard</a>
-                <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-1")}>Sign out</button>
+                <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-[1_1_100%]")}>Sign out</button>
               </>
             ) : (
               <>

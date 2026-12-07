@@ -22,6 +22,8 @@ export const DIRECTORY = `${ADVISORY}/directory`;
  */
 export const ADVISORY_DASHBOARD = `${ADVISORY}/dashboard`;
 export const AFTER_SIGN_IN = ADVISORY_DASHBOARD;
+/** Your own profile, as others see it (Advisory holds the full GCODE profile). */
+export const MY_PROFILE = `${ADVISORY}/profile/view`;
 /**
  * The home page for someone signed in: the bare "/" sends them to Advisory (proxy.ts), ?via= says they asked for it.
  * Footers in Events and Advisory use ?via=footer.
