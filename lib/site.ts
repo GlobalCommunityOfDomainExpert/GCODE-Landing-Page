@@ -14,8 +14,8 @@ export const EMAIL = "connect@gcode.in";
 export const ADVISORY = "/advisory";
 export const ADVISORY_SIGNUP = `${ADVISORY}/sign-up`;
 export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
-/** The expert directory sits inside the Advisory app. */
-export const DIRECTORY = ADVISORY;
+/** The expert directory inside the Advisory app; public, so signed-out visitors can browse it too. */
+export const DIRECTORY = `${ADVISORY}/directory`;
 /**
  * Where signing in (or up) lands when nothing asked for a page: Advisory is the core product. A ?redirect= from Events,
  * Advisory or a page here still wins.
