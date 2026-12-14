@@ -6,13 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
-import { ADVISORY, AFTER_SIGN_IN, AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
+import { AFTER_SIGN_IN, NAV_AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
 
-function Dropdown({ label, items, open, onToggle, current }: {
+function Dropdown({ label, items, open, onToggle, onClose, current }: {
   label: string;
   items: NavItem[];
   open: boolean;
   onToggle: () => void;
+  onClose: () => void;
   current: string;
 }) {
   return (
@@ -48,6 +49,14 @@ function Dropdown({ label, items, open, onToggle, current }: {
             key={it.href}
             href={it.href}
             aria-current={it.href === current ? "page" : undefined}
+            // Same page: the router wouldn't move, so go back to the top instead (and skip the navigation, which
+            // would interrupt the smooth scroll).
+            onClick={it.href === current ? (e) => {
+              e.preventDefault();
+              e.currentTarget.blur(); // focus-within would keep the menu open
+              onClose();
+              window.scrollTo({ top: 0 });
+            } : undefined}
             className="group/item flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors duration-200 hover:bg-[#1b30410b] aria-[current=page]:bg-[#1b30410b]"
           >
             <img className="size-[34px] flex-none rounded-[10px] border border-line bg-white p-1.5" src={icon(it.icon)} alt="" />
@@ -98,8 +107,7 @@ function AccountMenu({ name, email, open, onToggle, onSignOut }: {
           <p className="truncate text-[14.5px] font-semibold text-navy">{name}</p>
           {email && <p className="truncate text-[12.5px] text-ink-2">{email}</p>}
         </div>
-        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Advisory dashboard</a>
-        <a role="menuitem" className={MENU_ITEM} href={`${ADVISORY}/directory`}>Find an expert</a>
+        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Browse events</a>
         <div className="my-1 h-px bg-line" />
         <button role="menuitem" type="button" onClick={onSignOut} className={cn(MENU_ITEM, "cursor-pointer text-red")}>Sign out</button>
       </div>
@@ -168,7 +176,7 @@ export default function Header() {
     setOpenDd(null);
   }
 
-  // Off the home page, links back to it need ?via= for signed-in people, or proxy.ts sends them to Advisory.
+  // Off the home page, links back to it need ?via= for signed-in people, or proxy.ts sends them to Events.
   const home = isHome ? "" : homeFor(!!user);
   const toggleDd = (i: number) => setOpenDd((cur) => (cur === i ? null : i));
 
@@ -196,21 +204,19 @@ export default function Header() {
             menuOpen && `upto-1080:visible upto-1080:translate-y-0 upto-1080:opacity-100`,
           )}
         >
-          <Dropdown label="Offerings" items={NAV_OFFERINGS} current={pathname} open={openDd === 0} onToggle={() => toggleDd(0)} />
-          <Dropdown label="Who it's for" items={AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} />
+          <Dropdown label="Offerings" items={NAV_OFFERINGS} current={pathname} open={openDd === 0} onToggle={() => toggleDd(0)} onClose={() => setOpenDd(null)} />
+          <Dropdown label="Who it's for" items={NAV_AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} onClose={() => setOpenDd(null)} />
           <Link className={NAV_LINK} href={`${home}#how`}>How it works</Link>
           <Link className={NAV_LINK} href={`${home}#faq`}>FAQ</Link>
           <div className={`hidden flex-wrap gap-2 border-t border-line pt-4 mt-2 upto-1080:flex`}>
             {user ? (
               <>
                 <p className="flex-[1_1_100%] text-[13px] text-ink-2">Signed in as <b className="text-navy">{user.name}</b></p>
-                <a className={buttonClass("navy", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Explore Events</a>
-                <a className={buttonClass("line", "md", "flex-1")} href={AFTER_SIGN_IN}>My dashboard</a>
-                <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-1")}>Sign out</button>
+                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={AFTER_SIGN_IN}>Browse events</a>
+                <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-[1_1_100%]")}>Sign out</button>
               </>
             ) : (
               <>
-                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Explore Events</a>
                 <Link className={buttonClass("line", "md", "flex-1")} href={SIGNIN}>Sign in</Link>
                 <Link className={buttonClass("navy", "md", "flex-1")} href={SIGNUP}>Join now</Link>
               </>
@@ -218,8 +224,6 @@ export default function Header() {
           </div>
         </nav>
         <div className={`flex items-center gap-3 upto-1080:hidden`}>
-          {/* GCODE Events, for everyone: every other call to action on this site already leads to Advisory. */}
-          <a className={buttonClass("line", "sm")} href={EVENTS_APP}>Explore Events</a>
           {user ? (
             <>
               <AccountMenu name={user.name} email={user.email} open={openDd === 2} onToggle={() => toggleDd(2)} onSignOut={signOut} />

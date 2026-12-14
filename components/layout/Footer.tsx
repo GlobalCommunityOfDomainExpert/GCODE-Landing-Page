@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ADVISORY, ADVISORY_SIGNUP, APP, AUDIENCES, EMAIL, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, APP, EMAIL, NAV_AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
 
 const LINK = "text-[14px] transition-colors duration-200 hover:text-white";
 const TITLE = "mb-1 text-[14px] font-semibold text-white";
@@ -25,7 +25,7 @@ export default function Footer({ top }: { top?: ReactNode }) {
           </div>
           <div className={COL}>
             <p className={TITLE}>GCODE for</p>
-            {AUDIENCES.map((o) => <Link key={o.href} className={LINK} href={o.href}>{o.label}</Link>)}
+            {NAV_AUDIENCES.map((o) => <Link key={o.href} className={LINK} href={o.href}>{o.label}</Link>)}
           </div>
           <div className={COL}>
             <p className={TITLE}>Platforms</p>

@@ -19,10 +19,11 @@ type Step = 0 | 1 | 2;
 const STEPS = ["Your details", "Verify email", "Who you are"] as const;
 
 const ROLES: { role: SignUpRole; title: string; subtitle: string; icon: IconName }[] = [
-  { role: "EXPERT", title: "Domain Expert", subtitle: "Mentor, advise and earn", icon: "home-domain-experts" },
-  { role: "FRESHER", title: "Intern / Fresher", subtitle: "Learn and get experience", icon: "home-interns" },
-  { role: "STARTUP", title: "Startup / MSME", subtitle: "Get expertise and talent", icon: "home-startups" },
-  { role: "INSTITUTION", title: "Institution", subtitle: "Bridge academia and industry", icon: "home-institutions" },
+  { role: "FRESHER", title: "Student / Fresher", subtitle: "Students and freshers starting out", icon: "home-interns" },
+  { role: "BUSINESS", title: "Business", subtitle: "Corporates, MSMEs, startups and entrepreneurs", icon: "home-startups" },
+  { role: "INSTITUTION", title: "Institution", subtitle: "Universities, colleges, government bodies, incubation centres and NGOs", icon: "home-institutions" },
+  { role: "EXPERT", title: "Domain Expert", subtitle: "Consultants, corporate professionals, advisors, mentors and tech experts", icon: "home-domain-experts" },
+  { role: "INVESTOR", title: "Investor", subtitle: "Angel investors and investment firms", icon: "home-partners" },
 ];
 
 function Progress({ step }: { step: Step }) {
@@ -212,7 +213,7 @@ function RoleStep({ email, redirectTo }: { email: string; redirectTo: string }) 
               aria-checked={selected}
               onClick={() => setRole(r.role)}
               className={cn(
-                "relative flex cursor-pointer flex-col items-start gap-2 rounded-[14px] border-[1.5px] bg-white p-3.5 text-left transition-[border-color,box-shadow,background-color] duration-200",
+                "relative flex cursor-pointer flex-col items-start gap-2 rounded-[14px] last:col-span-2 upto-420:last:col-span-1 border-[1.5px] bg-white p-3.5 text-left transition-[border-color,box-shadow,background-color] duration-200",
                 selected ? "border-navy bg-[#1b304108] shadow-[0_0_0_4px_rgba(27,48,65,.08)]" : "border-line-2 hover:border-[#1a2f3f55]",
               )}
             >

@@ -21,7 +21,9 @@ export const viewport: Viewport = { themeColor: "#1b3041" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-motion={ANIMATIONS_OFF ? "off" : undefined}>
+    // data-scroll-behavior: Next 16 only turns off the CSS smooth scroll while navigating when this is set;
+    // without it, the jump to the top of a new page animates and can stop near the bottom.
+    <html lang="en" data-scroll-behavior="smooth" data-motion={ANIMATIONS_OFF ? "off" : undefined}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
