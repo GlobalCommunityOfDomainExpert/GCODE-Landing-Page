@@ -8,7 +8,7 @@ export const SIGNIN = "/sign-in";
 // GCODE Events and Advisory are separate deployments that proxy.ts serves under this domain, so links stay
 // same-origin and the gcode_session cookie reaches them.
 export const EVENTS_APP = "/events";
-export const EMAIL = "connect@gcode.in";
+export const EMAIL = "support@gcode.in";
 
 // GCODE Advisory (live): the app root sends signed-out visitors to sign-in and signed-in ones to their dashboard.
 export const ADVISORY = "/advisory";
@@ -48,7 +48,7 @@ export type NavItem = {
 export const OFFERINGS: NavItem[] = [
   { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · coming soon", icon: "home-domain-experts" },
   { href: "/about-events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
-  { href: "/solution-architecture", label: "Solution Architecture", desc: "One plan and the partners to deliver it", icon: "home-startups" },
+  { href: "/solution-architecture", label: "Solution Architecture", desc: "Post a problem, get a direction or a partner", icon: "home-startups" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },
   { href: "/guest-lectures", label: "Guest Lectures", desc: "Practitioners in your classroom", icon: "home-institutions", hidden: true },
   { href: "/opportunities", label: "Jobs & Projects", desc: "Roles and project work · coming soon", icon: "home-startups", hidden: true },
@@ -57,14 +57,18 @@ export const OFFERINGS: NavItem[] = [
 /** Offerings shown in the header menu and footer. */
 export const NAV_OFFERINGS = OFFERINGS.filter((o) => !o.hidden);
 
+/** The five sign-up roles (GCODE_ROLES), in sign-up order. Partners keep their page but aren't a role. */
 export const AUDIENCES: NavItem[] = [
-  { href: "/for-startups", label: "Startups & MSMEs", desc: "Expertise and talent without heavy costs", icon: "home-startups" },
-  { href: "/for-institutions", label: "Institutions", desc: "Bridge academia and industry", icon: "home-institutions" },
-  { href: "/for-experts", label: "Domain Experts", desc: "Mentor, advise and earn", icon: "home-domain-experts" },
-  { href: "/for-interns", label: "Interns & Freshers", desc: "Real-world experience, faster", icon: "home-interns" },
-  { href: "/for-partners", label: "Partners", desc: "Accelerate the community", icon: "home-partners" },
-  { href: "/for-investors", label: "Investors", desc: "Meet startups early, groundwork done", icon: "home-domain-experts" },
+  { href: "/for-interns", label: "Students & Freshers", desc: "Students and freshers starting out", icon: "home-interns" },
+  { href: "/for-startups", label: "Businesses", desc: "Corporates, MSMEs, startups & entrepreneurs", icon: "home-startups" },
+  { href: "/for-institutions", label: "Institutions", desc: "Universities, colleges, government bodies, incubators & NGOs", icon: "home-institutions" },
+  { href: "/for-experts", label: "Domain Experts", desc: "Consultants, professionals, advisors & mentors", icon: "home-domain-experts" },
+  { href: "/for-investors", label: "Investors", desc: "Angel investors & investment firms", icon: "home-partners" },
+  { href: "/for-partners", label: "Partners", desc: "Accelerate the community", icon: "home-partners", hidden: true },
 ];
+
+/** Audiences shown in the header menu, footer and related links. */
+export const NAV_AUDIENCES = AUDIENCES.filter((a) => !a.hidden);
 
 export const icon = (name: IconName) => `/assets/img/${name}.png`;
 

@@ -1,7 +1,7 @@
 import SubPage from "@/components/layout/SubPage";
 import { BenefitGroups, Button, Chapter, Faq, PageHero, Photo, Platforms, Related, Section, SectionHead } from "@/components/ui";
 import type { Audience } from "@/data/audiences";
-import { SIGNUP, mailto } from "@/lib/site";
+import { SIGNUP } from "@/lib/site";
 
 /** Template shared by all "GCODE for …" pages. Content comes from data/audiences.ts. */
 export default function AudiencePage({ a }: { a: Audience }) {
@@ -9,8 +9,8 @@ export default function AudiencePage({ a }: { a: Audience }) {
     <SubPage
       ctaTitle={a.ctaTitle}
       cta={<>
-        <Button href={SIGNUP} kind="red" arrow>Join GCODE</Button>
-        <Button href={mailto()} kind="white">Talk to us</Button>
+        <Button href={SIGNUP} kind="red" arrow>{a.join}</Button>
+        <Button href={a.action.href} kind="white">{a.action.label}</Button>
       </>}
     >
       <PageHero
@@ -19,8 +19,8 @@ export default function AudiencePage({ a }: { a: Audience }) {
         title={<>{a.title[0]}<span>{a.title[1]}</span></>}
         lead={a.lead}
         actions={<>
-          <Button href={SIGNUP} arrow>Join GCODE</Button>
-          <Button href="#start" kind="line">Where to start</Button>
+          <Button href={SIGNUP} arrow>{a.join}</Button>
+          <Button href={a.action.href} kind="line">{a.action.label}</Button>
         </>}
         visual={<Photo src={a.image} alt={a.imageAlt} webp={a.imageWebp} />}
       />
@@ -34,7 +34,7 @@ export default function AudiencePage({ a }: { a: Audience }) {
       </Section>
 
       <Section id="start" className="pt-0 upto-720:pt-0">
-        <SectionHead chapter="Start here" title="Two ways to start today" text="GCODE Advisory and GCODE Events are both live. Here is what each one does for you." />
+        <SectionHead chapter="Start here" title="Two ways to start today" text="Solution Architecture and GCODE Events are both open. Here is what each one does for you." />
         <Platforms {...a.platforms} />
       </Section>
 

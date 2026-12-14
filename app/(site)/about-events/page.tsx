@@ -4,7 +4,7 @@ import { EventBrowse, EventFilters, EventPage, MiniEventCard, PhoneTicket, SAMPL
 import {
   Button, Cards, Faq, Feature, Formats, PageHero, PlatformPromo, Related, Section, SectionHead,
 } from "@/components/ui";
-import { ADVISORY_SIGNUP, EMAIL, EVENTS_APP, mailto } from "@/lib/site";
+import { EMAIL, EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { EVENT_FORMATS, PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
 
@@ -96,16 +96,16 @@ export default function EventsPage() {
 
       <Section tone="tint">
         <PlatformPromo
-          platform="advisory"
+          platform="solutions"
           chapter="After the event"
-          title="Met an expert you want to hear more from?"
-          text="Events open the door; GCODE Advisory keeps it open. Book the judges, speakers and mentors you meet for a focused 1:1 video session."
+          title="Left with a problem worth solving?"
+          text="Events open the door; Solution Architecture takes it further. Post the problem, then get ideas, an expert to set your direction, or partners who quote to solve it."
           pitch={{
-            title: "Continue the conversation 1:1",
-            text: "Find experts by skill or industry, pick a slot and meet in a built-in video room.",
-            points: ["Free and paid sessions", "Book in your time zone", "Experts who speak at events can offer sessions too"],
-            primary: { label: "Book an expert", href: ADVISORY_SIGNUP },
-            secondary: { label: "How Advisory works", href: "/about-advisory" },
+            title: "Post your problem statement",
+            text: "Pick up ideas for free, book an expert for a direction, or ask partners for quotations.",
+            points: ["Free to post a problem", "Expert direction at ₹4,999 per hour", "Partners quote to solve it for you"],
+            primary: { label: "Post my problem", href: mailto("My problem statement") },
+            secondary: { label: "How it works", href: "/solution-architecture" },
           }}
         />
       </Section>

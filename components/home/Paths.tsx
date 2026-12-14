@@ -65,8 +65,8 @@ export default function Paths() {
       <div className="reveal mt-8 grid grid-cols-2 gap-6 upto-960:mx-auto upto-960:max-w-[520px] upto-960:grid-cols-1">
         <AlsoItem href="/for-institutions" img="home-institutions" title="Representing an institution?"
           text="Bridge academia and industry with live projects, guest lectures and placements." />
-        <AlsoItem href="/for-partners" img="home-partners" title="An enabling partner?"
-          text="Incubators, accelerators, associations and financiers — accelerate the community." />
+        <AlsoItem href="/for-investors" img="home-partners" title="An investor?"
+          text="Angel investors and investment firms — meet founders early, with the groundwork done." />
       </div>
     </section>
   );

@@ -6,13 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
-import { AFTER_SIGN_IN, AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
+import { AFTER_SIGN_IN, NAV_AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
 
-function Dropdown({ label, items, open, onToggle, current }: {
+function Dropdown({ label, items, open, onToggle, onClose, current }: {
   label: string;
   items: NavItem[];
   open: boolean;
   onToggle: () => void;
+  onClose: () => void;
   current: string;
 }) {
   return (
@@ -48,6 +49,14 @@ function Dropdown({ label, items, open, onToggle, current }: {
             key={it.href}
             href={it.href}
             aria-current={it.href === current ? "page" : undefined}
+            // Same page: the router wouldn't move, so go back to the top instead (and skip the navigation, which
+            // would interrupt the smooth scroll).
+            onClick={it.href === current ? (e) => {
+              e.preventDefault();
+              e.currentTarget.blur(); // focus-within would keep the menu open
+              onClose();
+              window.scrollTo({ top: 0 });
+            } : undefined}
             className="group/item flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors duration-200 hover:bg-[#1b30410b] aria-[current=page]:bg-[#1b30410b]"
           >
             <img className="size-[34px] flex-none rounded-[10px] border border-line bg-white p-1.5" src={icon(it.icon)} alt="" />
@@ -195,8 +204,8 @@ export default function Header() {
             menuOpen && `upto-1080:visible upto-1080:translate-y-0 upto-1080:opacity-100`,
           )}
         >
-          <Dropdown label="Offerings" items={NAV_OFFERINGS} current={pathname} open={openDd === 0} onToggle={() => toggleDd(0)} />
-          <Dropdown label="Who it's for" items={AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} />
+          <Dropdown label="Offerings" items={NAV_OFFERINGS} current={pathname} open={openDd === 0} onToggle={() => toggleDd(0)} onClose={() => setOpenDd(null)} />
+          <Dropdown label="Who it's for" items={NAV_AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} onClose={() => setOpenDd(null)} />
           <Link className={NAV_LINK} href={`${home}#how`}>How it works</Link>
           <Link className={NAV_LINK} href={`${home}#faq`}>FAQ</Link>
           <div className={`hidden flex-wrap gap-2 border-t border-line pt-4 mt-2 upto-1080:flex`}>

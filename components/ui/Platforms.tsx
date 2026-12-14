@@ -17,11 +17,11 @@ export type PlatformPitch = {
 };
 
 const PLATFORM = {
-  advisory: { name: "GCODE Advisory", domain: "advisory.gcode.in" },
-  events: { name: "GCODE Events", domain: "events.gcode.in" },
+  solutions: { name: "Solution Architecture", status: "Open now · post a problem" },
+  events: { name: "GCODE Events", status: "Live · events.gcode.in" },
 };
 
-/** One platform card. Events is navy, Advisory is white, so the pair reads as two distinct products. */
+/** One platform card. Events is navy, Solution Architecture is white, so the pair reads as two distinct offerings. */
 export function PlatformCard({ platform, pitch, reveal = true }: { platform: keyof typeof PLATFORM; pitch: PlatformPitch; reveal?: boolean }) {
   const dark = platform === "events";
   const p = PLATFORM[platform];
@@ -34,7 +34,7 @@ export function PlatformCard({ platform, pitch, reveal = true }: { platform: key
     )}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className={cn("font-display text-[15px] font-bold tracking-[-0.01em]", dark ? "text-white" : "text-navy")}>{p.name}</span>
-        <LaunchPill live className={cn(dark && "border-[#6ee09a40] bg-[#6ee09a1a] text-[#7ee8a6]")}>Live · {p.domain}</LaunchPill>
+        <LaunchPill live className={cn(dark && "border-[#6ee09a40] bg-[#6ee09a1a] text-[#7ee8a6]")}>{p.status}</LaunchPill>
       </div>
       <h3 className={cn("mb-2.5 mt-6 text-[clamp(24px,2.3vw,30px)]", dark && "text-white")}>{pitch.title}</h3>
       <p className={cn("text-[15.5px]", dark ? "text-white/75" : "text-ink-2")}>{pitch.text}</p>
@@ -65,11 +65,11 @@ export function PlatformPromo({ platform, chapter, title, text, pitch }: {
   );
 }
 
-/** Advisory and Events side by side, each with CTAs written for the page's reader. Pass `reveal={false}` inside tabs (hidden panels never scroll into view). */
-export function Platforms({ advisory, events, reveal }: { advisory: PlatformPitch; events: PlatformPitch; reveal?: boolean }) {
+/** Solution Architecture and Events side by side, each with CTAs written for the page's reader. Pass `reveal={false}` inside tabs (hidden panels never scroll into view). */
+export function Platforms({ solutions, events, reveal }: { solutions: PlatformPitch; events: PlatformPitch; reveal?: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-6 upto-900:grid-cols-1">
-      <PlatformCard platform="advisory" pitch={advisory} reveal={reveal} />
+      <PlatformCard platform="solutions" pitch={solutions} reveal={reveal} />
       <PlatformCard platform="events" pitch={events} reveal={reveal} />
     </div>
   );

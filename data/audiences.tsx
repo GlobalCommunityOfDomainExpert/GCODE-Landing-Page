@@ -1,17 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { BenefitGroup, FaqItem, PlatformPitch } from "@/components/ui";
-import { ADVISORY, ADVISORY_SIGNUP, EMAIL, EVENTS_APP, OPPS, SIGNUP, mailto } from "@/lib/site";
+import type { BenefitGroup, Cta, FaqItem, PlatformPitch } from "@/components/ui";
+import { EMAIL, EVENTS_APP, OPPS, SIGNUP, mailto } from "@/lib/site";
 
 const Mail = ({ subject, children }: { subject?: string; children?: ReactNode }) =>
   <a href={mailto(subject)}>{children ?? EMAIL}</a>;
 const EventsLink = () => <a href={EVENTS_APP}>events.gcode.in</a>;
 const Register = () => <a href={SIGNUP}>Create a GCODE account</a>;
+const POST = mailto("My problem statement");
+const PARTNER = mailto("Become a Solution Architecture partner");
 
 export type Audience = {
   /** Route segment, e.g. "for-startups" */
   slug: string;
   name: string;
+  /** Hero and closing button that signs up with this role, e.g. "Join as a business" */
+  join: string;
+  /** The role's own next step, shown beside the join button */
+  action: Cta;
   /** Hero heading: [plain part, accent part] */
   title: [string, string];
   lead: string;
@@ -21,8 +27,8 @@ export type Audience = {
   introTitle: string;
   intro: string;
   benefits: BenefitGroup[];
-  /** The "Start here" section: what GCODE Advisory and GCODE Events offer this reader, with tailored CTAs */
-  platforms: { advisory: PlatformPitch; events: PlatformPitch };
+  /** The "Start here" section: what Solution Architecture and GCODE Events offer this reader, with tailored CTAs */
+  platforms: { solutions: PlatformPitch; events: PlatformPitch };
   ctaTitle: string;
   /** Questions shown in the FAQ section near the bottom of the page */
   faq: FaqItem[];
@@ -31,7 +37,9 @@ export type Audience = {
 export const AUDIENCE_PAGES: Audience[] = [
   {
     slug: "for-startups",
-    name: "Startups & MSMEs",
+    join: "Join as a business",
+    action: { label: "Post my problems", href: POST },
+    name: "Businesses",
     title: ["Expert guidance and fresh talent — ", "without heavy costs."],
     lead: "Domain experts and interns working together on your problems: deep industry knowledge plus fresh perspectives, for an innovative, cost-effective way to grow.",
     image: "/assets/img/card-mentorship.jpg",
@@ -53,12 +61,12 @@ export const AUDIENCE_PAGES: Audience[] = [
       { title: "Credibility", bullets: ["Association with GCODE enhances brand trust and market credibility.", "Make it easier to partner with larger corporates or secure key clients."] },
     ],
     platforms: {
-      advisory: {
-        title: "Book an expert for the problem in front of you",
-        text: "Get 1:1 time with operators and specialists who have solved it before: product, fundraising, compliance, go-to-market.",
-        points: ["Filter by expertise and price, or show only free sessions", "Pay securely and meet in a built-in video room", "Come back whenever the next question comes up"],
-        primary: { label: "Book an expert", href: ADVISORY_SIGNUP },
-        secondary: { label: "How Advisory works", href: "/about-advisory" },
+      solutions: {
+        title: "Post your business problems and get them solved",
+        text: "Send one problem or a whole list. Pick up ideas, book an expert for a direction, or get quotations from partners who solve it for you.",
+        points: ["Free to post, and free ideas from the community", "Expert direction at ₹4,999 per hour", "Strategy, orchestration and governance from one place"],
+        primary: { label: "Post my problems", href: POST },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Pitch, scout talent and find partners",
@@ -70,16 +78,18 @@ export const AUDIENCE_PAGES: Audience[] = [
     },
     ctaTitle: "Build smarter with the right people around you.",
     faq: [
-      { q: "How do I join GCODE as a startup or MSME?", a: <><Register /> and choose Startup / MSME as your role. Build a profile so experts, interns and partners can find you.</> },
-      { q: "How do I find a domain expert for a specific problem?", a: <>Search experts by industry and skill on <Link href="/about-advisory">GCODE Advisory</Link>. Pick a slot, pay securely (some sessions are free) and meet in a built-in video room.</> },
+      { q: "How do I join GCODE as a business?", a: <><Register /> and choose Business as your role. Build a profile so experts, interns and partners can find you.</> },
+      { q: "How do I find a domain expert for a specific problem?", a: <>Post the problem on <Link href="/solution-architecture">Solution Architecture</Link> and book an expert for a direction session (₹4,999 per hour), or meet experts at AMAs and workshops on <EventsLink />.</> },
       { q: "Can I hire interns through GCODE?", a: <>Internships and jobs &amp; projects are coming soon. You&apos;ll be able to post live projects and roles and reach interns, freshers and experts directly. <a href={OPPS}>Get notified</a> when they open.</> },
       { q: "Does GCODE help with funding?", a: "GCODE runs pitch events and investor meets, and connects members to grants, subsidies and government schemes through its institutional partners." },
       { q: "Can we take part in or host events?", a: <>Yes. Browse hackathons, AMAs, webinars and workshops on <EventsLink />. To host one, write to <Mail subject="Host an event on GCODE" />.</> },
-      { q: "Who do I talk to about a partnership or a larger engagement?", a: <>Email <Mail subject="Startup / MSME enquiry" /> — the team replies Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
+      { q: "Who do I talk to about a partnership or a larger engagement?", a: <>Email <Mail subject="Business enquiry" /> — the team replies Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
     ],
   },
   {
     slug: "for-institutions",
+    join: "Join as an institution",
+    action: { label: "Host a campus event", href: mailto("Host a campus event with GCODE") },
     name: "Institutions",
     title: ["Bridge academia and ", "industry."],
     lead: "Bring cutting-edge industry knowledge, real-world projects and entrepreneurial insight to students and faculty — and produce industry-ready graduates.",
@@ -100,12 +110,12 @@ export const AUDIENCE_PAGES: Audience[] = [
       { title: "Economic & social impact", bullets: ["Drive local and regional growth by empowering startups and MSMEs.", "Contribute to society through applied research and community engagement."] },
     ],
     platforms: {
-      advisory: {
-        title: "Put your faculty in front of industry",
-        text: "List your institution on GCODE Advisory, add the services your faculty offer and their weekly hours, and take 1:1 bookings.",
-        points: ["One institution profile for many services", "Free or paid sessions, your choice", "Weekly payouts to your bank account or UPI ID"],
-        primary: { label: "List your institution", href: ADVISORY_SIGNUP },
-        secondary: { label: "How Advisory works", href: "/about-advisory" },
+      solutions: {
+        title: "Bring real problems to your campus",
+        text: "Post the challenges your institution, incubatees or partners face, and get ideas, expert direction or partners who can deliver.",
+        points: ["Live problem statements for students and faculty", "Experts and service providers for your incubation centre", "Partners who quote to solve larger projects"],
+        primary: { label: "Post a problem statement", href: POST },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Bring hackathons and expert talks to campus",
@@ -120,13 +130,15 @@ export const AUDIENCE_PAGES: Audience[] = [
       { q: "How do we invite an expert for a guest lecture?", a: <>Send your topic, format and preferred dates to <Mail subject="Guest lecture request" />. We match you with a domain expert and coordinate the session. See <Link href="/guest-lectures">Guest Lectures</Link> for formats.</> },
       { q: "What subjects do guest experts cover?", a: "Experts come from technology, consulting, analytics, law and more. Sessions can be lectures, hands-on workshops or student mentoring." },
       { q: "Can our students get internships through GCODE?", a: <>Internships on live startup and MSME projects are coming soon. <a href={OPPS}>Get notified</a> when they open, and point your students to <Link href="/for-interns">GCODE for Interns</Link>.</> },
-      { q: "Can our faculty offer 1:1 sessions?", a: <>Yes. Institutions can <a href={ADVISORY_SIGNUP}>sign up on GCODE Advisory</a>, list services and weekly hours, and take bookings.</> },
+      { q: "Can our faculty offer 1:1 sessions?", a: <>Yes. Faculty can join the <Link href="/solution-architecture">Solution Architecture</Link> partner network to give direction sessions and quote on projects. Write to <Mail subject="Faculty as solution partners" /> to get started.</> },
       { q: "Can we run a hackathon or ideathon with GCODE?", a: <>Yes. Write to <Mail subject="Campus event with GCODE" /> with your idea. Events are listed and registered on <EventsLink />.</> },
       { q: "How do we sign up as an institution?", a: <><Register /> and choose Institution as your role, or email <Mail subject="Institution partnership" /> to talk it through first.</> },
     ],
   },
   {
     slug: "for-experts",
+    join: "Join as a domain expert",
+    action: { label: "Become a partner", href: PARTNER },
     name: "Domain Experts",
     title: ["Your experience, ", "put to work."],
     lead: "Mentor young talent, help transform startups, MSMEs and institutes, and open doors to co-founding roles, consulting gigs and investments.",
@@ -145,16 +157,16 @@ export const AUDIENCE_PAGES: Audience[] = [
       { title: "Continuous learning", bullets: ["Participate in workshops, seminars and courses.", "Exposure to new technologies and methodologies."] },
       { title: "Collaborative problem-solving", bullets: ["Tackle real-world challenges with multiple stakeholders.", "Benefit from multidisciplinary solutions to complex issues."] },
       { title: "Recognition & thought leadership", bullets: ["Contribute as a mentor or advisor and enhance your reputation.", "Publish joint papers or lead collaborative projects."] },
-      { title: "Funding & earnings", bullets: ["Access funding opportunities via partnerships or startup investments.", <>Offer paid 1:1 sessions on <Link href="/about-advisory">GCODE Advisory</Link>.</>] },
+      { title: "Funding & earnings", bullets: ["Access funding opportunities via partnerships or startup investments.", <>Give paid direction sessions and quote on projects through <Link href="/solution-architecture">Solution Architecture</Link>.</>] },
       { title: "Community impact", bullets: ["Drive socially impactful projects with institutes and startups.", "Foster innovation that addresses local and global challenges."] },
     ],
     platforms: {
-      advisory: {
-        title: "Get paid for 1:1 sessions, on your terms",
-        text: "Publish your services and weekly hours, accept the requests that fit, and meet in a built-in room. GCODE handles booking and payments.",
-        points: ["Set your own prices, or make sessions free", "Accept, decline or propose a new time", "GCODE keeps 15%; payouts every Monday"],
-        primary: { label: "Start offering sessions", href: ADVISORY_SIGNUP },
-        secondary: { label: "How it works for experts", href: "/about-advisory#experts" },
+      solutions: {
+        title: "Solve real problems as a solution partner",
+        text: "Businesses post their problems to GCODE. Give direction sessions, join best-fit teams, or quote to solve projects in your area.",
+        points: ["Paid direction sessions with businesses", "Join teams assembled for specific problems", "Quote directly on projects that match your expertise"],
+        primary: { label: "Become a partner", href: PARTNER },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Judge, mentor or host an AMA",
@@ -167,7 +179,7 @@ export const AUDIENCE_PAGES: Audience[] = [
     ctaTitle: "Pass on what you know — and grow while you do.",
     faq: [
       { q: "How do I join as a domain expert?", a: <><Register />, choose Domain Expert as your role and build a profile that shows your industry, skills and experience.</> },
-      { q: "How do I earn on GCODE?", a: <>Offer paid 1:1 sessions on <Link href="/about-advisory">GCODE Advisory</Link>. You set your services, prices and weekly hours. GCODE keeps 15% of paid sessions; payouts go every Monday to your bank account or UPI ID.</> },
+      { q: "How do I earn on GCODE?", a: <>Join <Link href="/solution-architecture">Solution Architecture</Link> as a partner: give paid direction sessions, join teams assembled for a problem, or quote to solve projects in your area. Paid 1:1 sessions on GCODE Advisory are coming soon.</> },
       { q: "Can I offer free sessions?", a: "Yes. You choose whether each service is free or paid. Free sessions skip payment entirely." },
       { q: "How much time do I need to commit?", a: "As much as you like. You publish your own weekly hours and accept or reschedule each booking request." },
       { q: "What else can I do besides 1:1 sessions?", a: <>Give guest lectures at institutions, mentor interns, speak at AMAs and webinars on <EventsLink />, and find consulting, co-founding and investment opportunities through the community.</> },
@@ -176,7 +188,9 @@ export const AUDIENCE_PAGES: Audience[] = [
   },
   {
     slug: "for-interns",
-    name: "Interns & Freshers",
+    join: "Join as a student",
+    action: { label: "Join an event", href: EVENTS_APP },
+    name: "Students & Freshers",
     title: ["Real-world experience, ", "faster."],
     lead: "Learn directly from seasoned professionals, work on real problems and build the skills and network that set you apart.",
     image: "/assets/img/card-internship.jpg",
@@ -194,12 +208,12 @@ export const AUDIENCE_PAGES: Audience[] = [
       { title: "Career edge", bullets: ["Stand out in the job market with practical, multi-faceted experience.", "Showcase adaptability, cross-domain knowledge and networking skills."] },
     ],
     platforms: {
-      advisory: {
-        title: "Talk to a mentor before your next big step",
-        text: "Book 1:1 time with professionals in the field you want to enter: career choices, portfolio reviews, interview prep.",
-        points: ["Show only free sessions with one filter", "Add a note so your mentor can prepare", "Meet in your browser, nothing to install"],
-        primary: { label: "Find a mentor", href: ADVISORY_SIGNUP },
-        secondary: { label: "How Advisory works", href: "/about-advisory" },
+      solutions: {
+        title: "Stuck on a problem? Post it",
+        text: "Whether it's a project, an idea or a career question, post it and pick up ideas from the community, or book an expert for a direction.",
+        points: ["Free to post, with ideas from experts and peers", "Book an expert by the hour when you need a direction", "See the real problems businesses are trying to solve"],
+        primary: { label: "Post my problem", href: POST },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Compete, learn and get noticed",
@@ -213,14 +227,16 @@ export const AUDIENCE_PAGES: Audience[] = [
     faq: [
       { q: "Who counts as an intern or fresher?", a: "Students and early-career professionals who want hands-on experience — whether you're still studying or just graduated." },
       { q: "How do I find an internship?", a: <>Internships on live projects with startups and MSMEs are coming soon. <a href={OPPS}>Get notified</a> when they open, and register now so your profile is ready.</> },
-      { q: "Can I get mentorship?", a: <>Yes. Book 1:1 sessions with domain experts on <Link href="/about-advisory">GCODE Advisory</Link>. Experts also mentor through internships and events.</> },
+      { q: "Can I get mentorship?", a: <>Yes. Post your problem on <Link href="/solution-architecture">Solution Architecture</Link> and book an expert for a direction session, or meet mentors at events. Experts also mentor through internships.</> },
       { q: "What events can I join right now?", a: <>Hackathons, ideathons, expert AMAs, webinars and workshops are live on <EventsLink />. Some are free, some paid — each event page shows the details.</> },
-      { q: "How do I build a profile that stands out?", a: <><Register />, choose Intern / Fresher and add your skills, projects and interests. Taking part in events and projects builds your track record.</> },
+      { q: "How do I build a profile that stands out?", a: <><Register />, choose Student / Fresher and add your skills, projects and interests. Taking part in events and projects builds your track record.</> },
       { q: "Can GCODE help me get a full-time job?", a: <>Jobs &amp; projects posted by startups, MSMEs and partners are coming soon. <a href={OPPS}>Get notified</a> when they open.</> },
     ],
   },
   {
     slug: "for-partners",
+    join: "Join GCODE",
+    action: { label: "Become a partner", href: PARTNER },
     name: "Partners",
     title: ["Connect and accelerate ", "the community."],
     lead: "Incubators, accelerators, industry associations, financial institutions and skill-development organisations drive growth, innovation and sustainable development across GCODE.",
@@ -240,12 +256,12 @@ export const AUDIENCE_PAGES: Audience[] = [
       { title: "Government & policy alignment", bullets: ["Tap into government-backed programs that foster innovation and growth.", "Work with institutes and experts to shape beneficial policy frameworks."] },
     ],
     platforms: {
-      advisory: {
-        title: "Give your community expert access",
-        text: "Send your founders, members or portfolio companies to GCODE Advisory for 1:1 help, and list your own specialists as experts.",
-        points: ["One place to send people who need expert help", "Your specialists can publish services and take bookings", "Free sessions are supported, ideal for office hours"],
-        primary: { label: "Partner on Advisory", href: mailto("Partner with GCODE Advisory") },
-        secondary: { label: "Explore Advisory", href: ADVISORY },
+      solutions: {
+        title: "Deliver solutions to businesses",
+        text: "Join the partner network behind Solution Architecture and quote directly on the problems businesses post.",
+        points: ["Problems matched to the areas you cover", "Send your quotation to the business directly", "Work alongside experts on one plan"],
+        primary: { label: "Become a partner", href: PARTNER },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Sponsor or co-host an event",
@@ -267,28 +283,30 @@ export const AUDIENCE_PAGES: Audience[] = [
   },
   {
     slug: "for-investors",
+    join: "Join as an investor",
+    action: { label: "Meet founders at events", href: EVENTS_APP },
     name: "Investors",
     title: ["Meet startups early, ", "with the groundwork done."],
     lead: "Angels, funds and investor networks: find founders while they're still shaping the plan, backed by domain experts who've already pressure-tested it.",
     image: "/assets/img/card-job.jpg",
     imageAlt: "An investor reviewing figures at a desk",
     introTitle: "Better deal flow, less legwork",
-    intro: "GCODE sees startups from the first idea onward: through Advisory sessions, hackathons and pitch events, and through Solution Architecture, where domain experts and service providers help founders validate, plan, set up and grow. Investors who join the community meet those founders earlier, with clearer plans and fewer gaps, and can lend their own expertise along the way.",
+    intro: "GCODE sees startups from the first idea onward: through hackathons and pitch events, and through Solution Architecture, where domain experts and service providers help founders validate, plan, set up and grow. Investors who join the community meet those founders earlier, with clearer plans and fewer gaps, and can lend their own expertise along the way.",
     benefits: [
       { title: "Early deal flow", bullets: ["Meet founders at pitch events, ideathons and investor meets before they go to market.", "See startups move through validation, planning and setup on GCODE."] },
       { title: "Diligence support", bullets: ["Domain experts across industries can sense-check markets, products and teams.", "Startups in Solution Architecture arrive with business models, projections and governance in place."] },
-      { title: "Sector expertise on tap", bullets: ["Book 1:1 time with operators and specialists on GCODE Advisory.", "Pull in legal, financial and technical experts when a deal needs them."] },
+      { title: "Sector expertise on tap", bullets: ["Book direction sessions with operators and specialists through Solution Architecture.", "Pull in legal, financial and technical experts when a deal needs them."] },
       { title: "Portfolio support", bullets: ["Point portfolio companies to vetted service providers and experts.", "Help founders with hiring, operations and go-to-market through the community."] },
       { title: "Co-investment & networks", bullets: ["Connect with other angels, funds, incubators and accelerators.", "Form syndicates and strategic partnerships through GCODE events."] },
       { title: "Visibility & thought leadership", bullets: ["Judge hackathons, speak at AMAs and mentor founders.", "Build your reputation with startups, institutions and experts."] },
     ],
     platforms: {
-      advisory: {
-        title: "Offer office hours, or book an expert",
-        text: "List yourself on GCODE Advisory to meet founders 1:1, or book domain experts when you need a second opinion on a deal.",
-        points: ["Free sessions work well as office hours", "Filter experts by industry and skill", "Built-in video room, nothing to install"],
-        primary: { label: "Join Advisory", href: ADVISORY_SIGNUP },
-        secondary: { label: "How Advisory works", href: "/about-advisory" },
+      solutions: {
+        title: "See the problems founders are solving",
+        text: "Businesses bring their problems to GCODE and work through them with experts. Meet them early, with strategy and governance already in place.",
+        points: ["Startups arrive with a plan and the right partners", "Experts across industries to sense-check deals", "Point portfolio companies to vetted solution partners"],
+        primary: { label: "Talk to us", href: mailto("Investor enquiry") },
+        secondary: { label: "How it works", href: "/solution-architecture" },
       },
       events: {
         title: "Judge, mentor and meet founders",
@@ -303,8 +321,8 @@ export const AUDIENCE_PAGES: Audience[] = [
       { q: "How do investors join GCODE?", a: <>Register as an investor at a partner-onboarding event on <EventsLink />, or email <Mail subject="Investor joining GCODE" />.</> },
       { q: "What kind of startups will I meet?", a: "Early-stage startups and MSMEs across sectors, from founders validating an idea to companies preparing to raise, many working through GCODE's Solution Architecture with domain experts." },
       { q: "Is there a fee for investors?", a: <>Joining the community is free. Write to <Mail subject="Investor enquiry" /> for anything specific to your fund or network.</> },
-      { q: "Can I mentor or judge without investing?", a: "Yes. Investors often judge hackathons and pitch events, speak at AMAs or offer office hours on GCODE Advisory." },
-      { q: "Can my portfolio companies use GCODE?", a: <>Yes. They can book experts on <Link href="/about-advisory">GCODE Advisory</Link> and get a plan and partners through <Link href="/solution-architecture">Solution Architecture</Link>.</> },
+      { q: "Can I mentor or judge without investing?", a: "Yes. Investors often judge hackathons and pitch events, speak at AMAs or work with founders through Solution Architecture." },
+      { q: "Can my portfolio companies use GCODE?", a: <>Yes. They can post their problems on <Link href="/solution-architecture">Solution Architecture</Link> and get expert direction and partners to solve them.</> },
     ],
   },
 ];

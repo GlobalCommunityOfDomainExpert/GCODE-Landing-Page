@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AUDIENCES, OFFERINGS, icon, type NavItem } from "@/lib/site";
+import { AUDIENCES, NAV_AUDIENCES, OFFERINGS, icon, type NavItem } from "@/lib/site";
 
 /** Icon + label + description card linking to another page. */
 export function LinkCard({ item }: { item: NavItem }) {
@@ -26,7 +26,7 @@ export function LinkCardGrid({ items }: { items: NavItem[] }) {
 /** "More ways to get involved" block: lists sibling offerings or audiences, excluding the current page. */
 export function Related({ current }: { current: string }) {
   const isAudience = AUDIENCES.some((a) => a.href === current);
-  const pool = isAudience ? AUDIENCES : OFFERINGS;
+  const pool = isAudience ? NAV_AUDIENCES : OFFERINGS;
   return (
     <section className="wrap pb-28 upto-600:pb-20">
       <h2 className="reveal mb-7 text-[clamp(26px,3vw,34px)]">{isAudience ? "GCODE for everyone else" : "More ways to get involved"}</h2>
