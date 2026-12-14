@@ -157,13 +157,15 @@ function authRepository(db: Queryable) {
       passwordHash: string | null;
       roleId: number | null;
     }): Promise<string> {
-      const out = await db.call<{ userId: string }>(
+      const out = await db.call<{ userId: string | string[] }>(
         `INSERT INTO gcode_users (email, full_name, phone, password_hash, role_id)
          VALUES (:email, :fullName, :phone, :passwordHash, :roleId)
          RETURNING TO_CHAR(user_id) INTO :userId`,
         { ...p, userId: { out: "string" } },
       );
-      return out.userId;
+      // DML RETURNING INTO gives OUT binds as arrays (one value per row);
+      // passing the array on as a bind fails with ORA-01484.
+      return Array.isArray(out.userId) ? out.userId[0] : out.userId;
     },
 
     // Completes an Events guest account (no password yet) from a verified
