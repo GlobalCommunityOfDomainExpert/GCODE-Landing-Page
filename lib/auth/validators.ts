@@ -28,8 +28,8 @@ export function normalizeOtp(value: string): string | null {
   return code.length === OTP_LENGTH ? code : null;
 }
 
-/** The four stakeholder roles a new account can choose. Values are `GCODE_ROLES.ROLE_NAME`. */
-export const SIGN_UP_ROLES = ["EXPERT", "FRESHER", "STARTUP", "INSTITUTION"] as const;
+/** The five stakeholder roles a new account can choose. Values are `GCODE_ROLES.ROLE_NAME`. */
+export const SIGN_UP_ROLES = ["EXPERT", "FRESHER", "BUSINESS", "INSTITUTION", "INVESTOR"] as const;
 export type SignUpRole = (typeof SIGN_UP_ROLES)[number];
 
 export function isSignUpRole(value: unknown): value is SignUpRole {
