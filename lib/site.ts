@@ -16,16 +16,16 @@ export const ADVISORY_SIGNUP = `${ADVISORY}/sign-up`;
 export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
 /** The expert directory inside the Advisory app; public, so signed-out visitors can browse it too. */
 export const DIRECTORY = `${ADVISORY}/directory`;
-/**
- * Where signing in (or up) lands when nothing asked for a page: Advisory is the core product. A ?redirect= from Events,
- * Advisory or a page here still wins.
- */
 export const ADVISORY_DASHBOARD = `${ADVISORY}/dashboard`;
-export const AFTER_SIGN_IN = ADVISORY_DASHBOARD;
+/**
+ * Where signing in (or up) lands when nothing asked for a page: GCODE Events (Advisory is coming soon). A ?redirect=
+ * from Events, Advisory or a page here still wins.
+ */
+export const AFTER_SIGN_IN = EVENTS_APP;
 /** Your own profile, as others see it (Advisory holds the full GCODE profile). */
 export const MY_PROFILE = `${ADVISORY}/profile/view`;
 /**
- * The home page for someone signed in: the bare "/" sends them to Advisory (proxy.ts), ?via= says they asked for it.
+ * The home page for someone signed in: the bare "/" sends them to Events (proxy.ts), ?via= says they asked for it.
  * Footers in Events and Advisory use ?via=footer.
  */
 export const homeFor = (signedIn: boolean) => (signedIn ? "/?via=nav" : "/");
@@ -48,7 +48,7 @@ export type NavItem = {
 };
 
 export const OFFERINGS: NavItem[] = [
-  { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · live now", icon: "home-domain-experts" },
+  { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · coming soon", icon: "home-domain-experts" },
   { href: "/about-events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
   { href: "/solution-architecture", label: "Solution Architecture", desc: "One plan and the partners to deliver it", icon: "home-startups" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },

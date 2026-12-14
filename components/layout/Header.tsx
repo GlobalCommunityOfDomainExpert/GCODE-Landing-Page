@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
-import { ADVISORY, AFTER_SIGN_IN, AUDIENCES, EVENTS_APP, MY_PROFILE, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
+import { AFTER_SIGN_IN, AUDIENCES, MY_PROFILE, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
 
 function Dropdown({ label, items, open, onToggle, current }: {
   label: string;
@@ -99,8 +99,7 @@ function AccountMenu({ name, email, open, onToggle, onSignOut }: {
           {email && <p className="truncate text-[12.5px] text-ink-2">{email}</p>}
         </div>
         <a role="menuitem" className={MENU_ITEM} href={MY_PROFILE}>View my profile</a>
-        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Advisory dashboard</a>
-        <a role="menuitem" className={MENU_ITEM} href={`${ADVISORY}/directory`}>Find an expert</a>
+        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Browse events</a>
         <div className="my-1 h-px bg-line" />
         <button role="menuitem" type="button" onClick={onSignOut} className={cn(MENU_ITEM, "cursor-pointer text-red")}>Sign out</button>
       </div>
@@ -169,7 +168,7 @@ export default function Header() {
     setOpenDd(null);
   }
 
-  // Off the home page, links back to it need ?via= for signed-in people, or proxy.ts sends them to Advisory.
+  // Off the home page, links back to it need ?via= for signed-in people, or proxy.ts sends them to Events.
   const home = isHome ? "" : homeFor(!!user);
   const toggleDd = (i: number) => setOpenDd((cur) => (cur === i ? null : i));
 
@@ -205,14 +204,12 @@ export default function Header() {
             {user ? (
               <>
                 <p className="flex-[1_1_100%] text-[13px] text-ink-2">Signed in as <b className="text-navy">{user.name}</b></p>
-                <a className={buttonClass("navy", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Explore Events</a>
                 <a className={buttonClass("line", "md", "flex-1")} href={MY_PROFILE}>View my profile</a>
-                <a className={buttonClass("line", "md", "flex-1")} href={AFTER_SIGN_IN}>My dashboard</a>
+                <a className={buttonClass("line", "md", "flex-1")} href={AFTER_SIGN_IN}>Browse events</a>
                 <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-[1_1_100%]")}>Sign out</button>
               </>
             ) : (
               <>
-                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Explore Events</a>
                 <Link className={buttonClass("line", "md", "flex-1")} href={SIGNIN}>Sign in</Link>
                 <Link className={buttonClass("navy", "md", "flex-1")} href={SIGNUP}>Join now</Link>
               </>
@@ -220,8 +217,6 @@ export default function Header() {
           </div>
         </nav>
         <div className={`flex items-center gap-3 upto-1080:hidden`}>
-          {/* GCODE Events, for everyone: every other call to action on this site already leads to Advisory. */}
-          <a className={buttonClass("line", "sm")} href={EVENTS_APP}>Explore Events</a>
           {user ? (
             <>
               <AccountMenu name={user.name} email={user.email} open={openDd === 2} onToggle={() => toggleDd(2)} onSignOut={signOut} />

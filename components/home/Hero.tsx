@@ -1,5 +1,5 @@
 import { Actions, Button, Kicker } from "@/components/ui";
-import { DIRECTORY, SIGNUP } from "@/lib/site";
+import { EVENTS_APP, SIGNUP } from "@/lib/site";
 import MatchCard from "./MatchCard";
 
 export default function Hero() {
@@ -19,7 +19,7 @@ export default function Hero() {
         </p>
         <Actions className="reveal">
           <Button href={SIGNUP}>Join GCODE</Button>
-          <Button href={DIRECTORY} kind="line" arrow>Talk to an Advisor</Button>
+          <Button href={EVENTS_APP} kind="line" arrow>Browse Events</Button>
         </Actions>
       </div>
 
