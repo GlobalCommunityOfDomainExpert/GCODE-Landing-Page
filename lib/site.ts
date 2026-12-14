@@ -22,8 +22,6 @@ export const ADVISORY_DASHBOARD = `${ADVISORY}/dashboard`;
  * from Events, Advisory or a page here still wins.
  */
 export const AFTER_SIGN_IN = EVENTS_APP;
-/** Your own profile, as others see it (Advisory holds the full GCODE profile). */
-export const MY_PROFILE = `${ADVISORY}/profile/view`;
 /**
  * The home page for someone signed in: the bare "/" sends them to Events (proxy.ts), ?via= says they asked for it.
  * Footers in Events and Advisory use ?via=footer.
