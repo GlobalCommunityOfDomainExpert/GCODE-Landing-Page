@@ -28,7 +28,7 @@ export default function InternshipsPage() {
           <Button href={OPPS} arrow>Notify me</Button>
           <Button href="#steps" kind="line">How it will work</Button>
         </>}
-        visual={<Photo src="/assets/img/card-internship.jpg" alt="Interns collaborating around laptops" />}
+        visual={<Photo src="/assets/img/photo-internship.jpg" webp="/assets/img/photo-internship.webp" alt="Interns presenting their work on a laptop to a mentor" />}
       />
 
       <Section>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import { MATCH_ROLES } from "@/data/home";
 import { SIGNUP, icon } from "@/lib/site";
 import { reduceMotion } from "@/lib/motion";
@@ -8,24 +9,15 @@ import { cn } from "@/lib/cn";
 
 const MS = 3800;
 
-/** Hero "I'm a ___" card that cycles through member groups while visible. */
-export default function MatchCard() {
-  const ref = useRef<HTMLDivElement>(null);
+type Match = { target: number; shown: number; swapping: boolean; tick: number; go: (n: number) => void };
+const MatchContext = createContext<Match | null>(null);
+
+/** Holds which role the hero shows, so the card and the hero's join button change together. */
+export function MatchProvider({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState(0);
   const [shown, setShown] = useState(0);
   const [swapping, setSwapping] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [tick, setTick] = useState(0); // remounts the active dot so its fill animation restarts
-  const [reduce, setReduce] = useState(false);
-
-  useEffect(() => {
-    setReduce(reduceMotion());
-    if (!ref.current || !("IntersectionObserver" in window)) { setVisible(true); return; }
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
 
   const go = (n: number) => {
     setTarget(n);
@@ -37,6 +29,48 @@ export default function MatchCard() {
     }, 220);
   };
 
+  return <MatchContext.Provider value={{ target, shown, swapping, tick, go }}>{children}</MatchContext.Provider>;
+}
+
+function useMatch(): Match {
+  const m = useContext(MatchContext);
+  if (!m) throw new Error("MatchCard and JoinCta need a <MatchProvider> around them");
+  return m;
+}
+
+/** Role and list items fade/slide out while swapping to the next group. */
+const swapClass = (swapping: boolean) => cn("transition-[opacity,translate] duration-[280ms] ease-brand", swapping && "translate-y-1.5 opacity-0");
+
+/** The hero's main sign-up button: "Join as a business", … then "Join the GCODE community", in step with the card. */
+export function JoinCta() {
+  const { shown, swapping } = useMatch();
+  // Without motion the card never cycles, so offer the whole community rather than the first role.
+  const [still, setStill] = useState(false);
+  useEffect(() => setStill(reduceMotion()), []);
+  const cta = still ? MATCH_ROLES[MATCH_ROLES.length - 1].cta : MATCH_ROLES[shown].cta;
+  return (
+    <a href={SIGNUP} className={buttonClass("navy", "lg", "min-w-[292px] upto-480:min-w-0")}>
+      <span className={cn("inline-block", swapClass(swapping))}>{cta}</span>
+    </a>
+  );
+}
+
+/** Hero "I'm a ___" card that cycles through member groups while visible. */
+export default function MatchCard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { target, shown, swapping, tick, go } = useMatch();
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduce, setReduce] = useState(false);
+
+  useEffect(() => {
+    setReduce(reduceMotion());
+    if (!ref.current || !("IntersectionObserver" in window)) { setVisible(true); return; }
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     if (reduce || paused || !visible) return;
     const t = setTimeout(() => go((target + 1) % MATCH_ROLES.length), MS);
@@ -44,8 +78,7 @@ export default function MatchCard() {
   }, [target, paused, visible, reduce]);
 
   const r = MATCH_ROLES[shown];
-  // Role and list items fade/slide out while swapping to the next group
-  const swap = cn("transition-[opacity,translate] duration-[280ms] ease-brand", swapping && "translate-y-1.5 opacity-0");
+  const swap = swapClass(swapping);
 
   return (
     <div
@@ -74,7 +107,7 @@ export default function MatchCard() {
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3.5 upto-400:flex-wrap">
+      <div className="mt-4 flex items-center gap-3 border-t border-line pt-3.5">
         <div className="flex gap-1.5" role="tablist" aria-label="Choose who you are">
           {MATCH_ROLES.map((role, k) => (
             <button
@@ -92,9 +125,6 @@ export default function MatchCard() {
             />
           ))}
         </div>
-        <a className="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-navy px-3.5 py-[9px] text-[13.5px] font-semibold text-white transition-colors duration-200 hover:bg-navy-2" href={SIGNUP}>
-          {r.cta} <span aria-hidden="true" className="transition-transform duration-200 ease-brand group-hover/cta:translate-x-[3px]">→</span>
-        </a>
       </div>
     </div>
   );

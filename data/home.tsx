@@ -26,6 +26,11 @@ export const MATCH_ROLES: MatchRole[] = [
     ["home-startups", "Founders with a plan, met early"],
     ["home-domain-experts", "Experts to sense-check deals"],
     ["home-partners", "Pitch events & co-investors"]] },
+  // Last slide: everyone together, before the loop starts again.
+  { role: "ready to connect", label: "Everyone", cta: "Join the GCODE community", items: [
+    ["home-interns", "Students, freshers & institutions"],
+    ["home-startups", "Businesses with problems to solve"],
+    ["home-domain-experts", "Domain experts & investors"]] },
 ];
 
 /* ---------------------------------------------------------------- 01 The gap: ecosystem map */

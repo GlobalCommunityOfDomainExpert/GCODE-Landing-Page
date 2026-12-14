@@ -1,6 +1,8 @@
 import Link from "next/link";
 import SubPage from "@/components/layout/SubPage";
-import { Button, Cards, Faq, Feature, LaunchPill, PageHero, Related, Section, SectionHead, StepsRow } from "@/components/ui";
+import {
+  Button, Cards, Faq, Feature, HeroArt, LaunchPill, PageHero, Related, Section, SectionHead, StepsRow,
+} from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { EMAIL, EVENTS_APP, NAV_AUDIENCES, icon, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
@@ -63,40 +65,6 @@ const DIRECTION_TRACKS = [
   { title: "Orchestration", sub: "Find the best-fit team", text: "We assemble the right experts and service providers and keep the pieces working together." },
   { title: "Governance", sub: "Monthly retainership", text: "An expert stays with you month to month, reviewing progress and keeping delivery on track." },
 ];
-
-/** Hero visual: the flow from the whiteboard. Two ways in, one problem bank, three ways forward. */
-function ProblemFlow() {
-  const source = "rounded-xl border border-line bg-page px-3 py-2.5 text-[13px] leading-snug";
-  return (
-    <div className="rounded-[22px] border border-line bg-card p-5 shadow-[0_28px_56px_-32px_#1a2f3f66]">
-      <div className="grid grid-cols-2 gap-2.5">
-        <div className={source}>
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-ink-2">Solo problem · B2C</span>
-          <b className="text-navy">Post directly on gcode.in</b>
-        </div>
-        <div className={source}>
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-ink-2">List of problems · B2B</span>
-          <b className="text-navy">Startups, MSMEs &amp; businesses</b>
-        </div>
-      </div>
-      <div aria-hidden className="mx-auto h-5 w-px bg-line-2" />
-      <div className="rounded-xl border-[1.5px] border-navy bg-navy px-4 py-3 text-center text-white">
-        <span className="block text-[11px] font-semibold uppercase tracking-wide text-white/70">GCODE</span>
-        <b className="text-[16px]">Problem Statement Bank</b>
-      </div>
-      <div aria-hidden className="mx-auto h-5 w-px bg-line-2" />
-      <ol className="grid grid-cols-3 gap-2 upto-480:grid-cols-1">
-        {PATHS.map((p, i) => (
-          <li key={p.title} className={cn("rounded-xl border px-3 py-2.5 text-[12.5px] leading-snug", p.featured ? "border-[#c8323c33] bg-red-soft" : "border-line bg-page")}>
-            <span className={cn("mb-1 grid size-5 place-items-center rounded-full text-[11px] font-semibold", p.featured ? "bg-red text-white" : "bg-navy/10 text-navy")}>{i + 1}</span>
-            <b className={p.featured ? "text-red" : "text-navy"}>{p.title}</b>
-            <span className="mt-0.5 block text-ink-2">{p.price}{p.per ? ` ${p.per}` : ""}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
 
 /** Short facts under the hero, like chips. */
 function Chips() {
@@ -181,7 +149,8 @@ export default function SolutionArchitecturePage() {
           <Button href="#paths" kind="line">See the three paths</Button>
         </>}
         extra={<Chips />}
-        visual={<ProblemFlow />}
+        visual={<HeroArt name="solutions-hero" width={1142} height={705} wide caption="Illustration of the GCODE Solution Architecture flow · sample data"
+          alt="Illustration: a business owner drops a problem into the GCODE Problem Statement Bank, which routes it to a student team, a domain expert, or a partner firm" />}
       />
 
       <Section id="how">

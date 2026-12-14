@@ -1,8 +1,8 @@
 import SubPage from "@/components/layout/SubPage";
 import { EventGrid } from "@/components/events/EventCard";
-import { EventBrowse, EventFilters, EventPage, MiniEventCard, PhoneTicket, SAMPLE_EVENTS, SampleNote } from "@/components/events/mocks";
+import { EventBrowse, EventPage, PhoneTicket } from "@/components/events/mocks";
 import {
-  Button, Cards, Faq, Feature, Formats, PageHero, PlatformPromo, Related, Section, SectionHead,
+  Button, Cards, Faq, Feature, Formats, HeroArt, PageHero, PlatformPromo, Related, Section, SectionHead,
 } from "@/components/ui";
 import { EMAIL, EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
@@ -35,16 +35,8 @@ export default function EventsPage() {
           <Button href={EVENTS_APP} arrow>Explore events</Button>
           <Button href="#upcoming" kind="line">See what&apos;s on</Button>
         </>}
-        visual={<>
-          <div className="relative pb-10 pr-[40%] upto-1080:pb-0 upto-1080:pr-0 upto-960:pb-10 upto-960:pr-[40%] upto-560:p-0">
-            <div className="grid -rotate-[1.5deg] gap-3.5 upto-560:rotate-0">
-              <EventFilters />
-              <MiniEventCard ev={SAMPLE_EVENTS[1]} />
-            </div>
-            <PhoneTicket zoom={0.74} className="absolute bottom-0 right-0 rotate-[2deg] upto-1080:hidden upto-960:block upto-560:static upto-560:mx-auto upto-560:mt-5 upto-560:rotate-0" />
-          </div>
-          <SampleNote />
-        </>}
+        visual={<HeroArt name="events-hero" width={1200} height={1103} caption="Illustration of the GCODE Events interface · sample data"
+          alt="Illustration of GCODE Events: an event search with format filters, an Expert AMA card with a Reserve seat button, and a phone showing a confirmed hackathon ticket with a QR code for check-in" />}
       />
 
       <Section>

@@ -1,9 +1,9 @@
 import SubPage from "@/components/layout/SubPage";
 import {
-  BookingRequest, Calendar, Checkout, DirCard, DirectoryPair, PRODUCT_MENTOR, Payouts, SampleNote, VideoRoom,
+  BookingRequest, Calendar, Checkout, DirectoryPair, Payouts, VideoRoom,
 } from "@/components/advisory/mocks";
 import {
-  Button, FactBar, Faq, Feature, LaunchPill, PageHero, PlatformPromo, Related, Section, SectionHead, StepsRow,
+  Button, FactBar, Faq, Feature, HeroArt, LaunchPill, PageHero, PlatformPromo, Related, Section, SectionHead, StepsRow,
 } from "@/components/ui";
 import { EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
@@ -34,13 +34,8 @@ export default function AdvisoryPage() {
           <Button href={NOTIFY} arrow>Notify me</Button>
           <Button href="#experts" kind="line">I&apos;m an expert</Button>
         </>}
-        visual={<>
-          <div className="relative grid grid-cols-1 pb-[120px] pr-[22%] upto-560:gap-3.5 upto-560:p-0">
-            <DirCard {...PRODUCT_MENTOR} tags={["Product", "Go-to-market", "Pricing"]} className="max-w-[330px] -rotate-2 upto-560:max-w-none upto-560:rotate-0" />
-            <div className="absolute bottom-0 right-0 w-[64%] rotate-[1.5deg] upto-560:static upto-560:w-full upto-560:rotate-0"><Calendar className="max-w-none" /></div>
-          </div>
-          <SampleNote />
-        </>}
+        visual={<HeroArt name="advisory-hero" width={1400} height={1198} caption="Illustration of the GCODE Advisory interface · sample data"
+          alt="Illustration of GCODE Advisory: a product strategy mentor's profile card beside a booking calendar, where a founder picks an 11:30 AM slot and adds a note about their seed pitch" />}
       />
 
       <Section tight>

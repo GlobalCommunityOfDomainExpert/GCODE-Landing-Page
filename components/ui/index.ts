@@ -4,7 +4,7 @@ export { default as LaunchPill } from "./LaunchPill";
 export { default as Section, type Tone } from "./Section";
 export { default as SectionHead } from "./SectionHead";
 export { default as PageHero, Crumbs, Actions } from "./PageHero";
-export { Photo, BrowserFrame, PhoneFrame } from "./Media";
+export { Photo, BrowserFrame, PhoneFrame, HeroArt } from "./Media";
 export { default as Ticks } from "./Ticks";
 export { default as Feature } from "./Feature";
 export { Cards, Formats, StepsRow, FactBar, BenefitGroups, type Item, type BenefitGroup } from "./Grids";

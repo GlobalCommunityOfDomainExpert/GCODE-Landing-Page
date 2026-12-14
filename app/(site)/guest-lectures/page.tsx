@@ -29,7 +29,7 @@ export default function GuestLecturesPage() {
           <Button href={REQUEST} arrow>Request a lecture</Button>
           <Button href={DIRECTORY} kind="line">Browse experts</Button>
         </>}
-        visual={<Photo src="/assets/img/card-lecture.jpg" alt="An expert presenting to a lecture hall" />}
+        visual={<Photo src="/assets/img/photo-lecture.jpg" webp="/assets/img/photo-lecture.webp" alt="An industry expert giving a guest lecture to university students" />}
       />
 
       <Section>

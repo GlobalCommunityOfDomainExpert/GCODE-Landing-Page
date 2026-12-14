@@ -1,9 +1,10 @@
 import { Actions, Button, Kicker } from "@/components/ui";
-import { EVENTS_APP, SIGNUP } from "@/lib/site";
-import MatchCard from "./MatchCard";
+import { EVENTS_APP } from "@/lib/site";
+import MatchCard, { JoinCta, MatchProvider } from "./MatchCard";
 
 export default function Hero() {
   return (
+    <MatchProvider>
     <section className="mx-auto grid h-[clamp(560px,calc(100svh-220px),640px)] max-w-[1440px] grid-cols-[1.08fr_0.92fr] upto-960:h-auto upto-960:grid-cols-1" id="top">
       {/* Left padding lines the copy up with the 1200px content column on wide screens */}
       <div className="max-w-[760px] self-center py-10 pl-[max(28px,calc((100vw-1200px)/2+28px))] pr-14 min-[1441px]:pl-[148px] upto-960:max-w-none upto-960:px-4 upto-960:pb-10 upto-960:pt-11">
@@ -18,7 +19,7 @@ export default function Hero() {
           GCODE brings together domain experts, industry leaders, entrepreneurs, incubators, investors, academia and ecosystem partners to unlock collective potential. We enable meaningful connections and purposeful collaborations that transform expertise into opportunities and possibilities into value.
         </p>
         <Actions className="reveal">
-          <Button href={SIGNUP}>Join GCODE</Button>
+          <JoinCta />
           <Button href={EVENTS_APP} kind="line" arrow>Browse Events</Button>
         </Actions>
       </div>
@@ -35,5 +36,6 @@ export default function Hero() {
         <MatchCard />
       </div>
     </section>
+    </MatchProvider>
   );
 }

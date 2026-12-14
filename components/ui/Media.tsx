@@ -42,3 +42,24 @@ export function PhoneFrame({ src, alt, className }: { src: string; alt: string; 
     </figure>
   );
 }
+
+/**
+ * Hero illustration for product pages (Advisory, Events, Solution Architecture).
+ * One treatment everywhere: frameless art on the page, same caption underneath.
+ * `wide` lets a landscape image spill a little past its column so it carries
+ * the same visual weight as the squarer ones beside a tall headline.
+ */
+export function HeroArt({ name, width, height, alt, caption, wide = false }: {
+  name: string; width: number; height: number; alt: string; caption: string; wide?: boolean;
+}) {
+  return (
+    <figure className={cn("m-0", wide && "-mr-[14%] upto-960:mr-0")}>
+      <picture>
+        <source srcSet={`/assets/img/${name}.webp`} type="image/webp" />
+        <img src={`/assets/img/${name}.png`} width={width} height={height} alt={alt} fetchPriority="high"
+          className="mx-auto h-auto w-full max-w-[580px] data-[wide]:max-w-none" data-wide={wide || undefined} />
+      </picture>
+      <figcaption className="mt-4 text-center text-[12px] tracking-[.02em] text-ink-2">{caption}</figcaption>
+    </figure>
+  );
+}

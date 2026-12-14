@@ -48,7 +48,7 @@ export default function Belong() {
                 <>A <b>founder</b> scaling a startup or MSME</>,
                 <>A <b>domain expert</b> ready to mentor and advise</>,
                 <>An <b>institution</b> preparing industry-ready graduates</>,
-                <>A <b>partner</b> that accelerates innovation</>,
+                <>An <b>investor</b> looking for founders early</>,
               ].map((li, i) => (
                 <li key={i} className="relative pl-[22px] text-[15px] before:absolute before:left-0 before:text-red before:content-['→']">{li}</li>
               ))}
