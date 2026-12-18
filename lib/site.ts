@@ -18,12 +18,12 @@ export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
 export const DIRECTORY = `${ADVISORY}/directory`;
 export const ADVISORY_DASHBOARD = `${ADVISORY}/dashboard`;
 /**
- * Where signing in (or up) lands when nothing asked for a page: GCODE Events. A ?redirect=
+ * Where signing in (or up) lands when nothing asked for a page: the GCODE Advisory dashboard. A ?redirect=
  * from Events, Advisory or a page here still wins.
  */
-export const AFTER_SIGN_IN = EVENTS_APP;
+export const AFTER_SIGN_IN = ADVISORY_DASHBOARD;
 /**
- * The home page for someone signed in: the bare "/" sends them to Events (proxy.ts), ?via= says they asked for it.
+ * The home page for someone signed in: the bare "/" sends them to their Advisory dashboard (proxy.ts), ?via= says they asked for it.
  * Footers in Events and Advisory use ?via=footer.
  */
 export const homeFor = (signedIn: boolean) => (signedIn ? "/?via=nav" : "/");

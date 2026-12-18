@@ -1,6 +1,6 @@
 import { Actions, Button, Kicker } from "@/components/ui";
-import { EVENTS_APP } from "@/lib/site";
-import MatchCard, { HeroPhotos, JoinCta, MatchProvider } from "./MatchCard";
+import { EVENTS_APP, SIGNUP } from "@/lib/site";
+import MatchCard, { HeroPhotos, MatchProvider } from "./MatchCard";
 
 export default function Hero() {
   return (
@@ -19,13 +19,13 @@ export default function Hero() {
           GCODE is a member association of domain experts, businesses, students, institutions and investors. Join once and you belong to a community that shares problems, opens doors and builds together, so your expertise turns into opportunity and your ideas find the people to make them real.
         </p>
         <Actions className="reveal">
-          <JoinCta />
+          <Button href={SIGNUP} kind="navy" size="lg">Join us</Button>
           <Button href={EVENTS_APP} kind="line" arrow>Browse Events</Button>
         </Actions>
       </div>
 
       {/* Desktop: photo with the match card floating over it. Mobile: card stacks under the photo. */}
-      <div className="relative overflow-hidden rounded-bl-[44px] bg-navy-deep after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(15,29,41,0)_55%,rgba(15,29,41,.45)_100%),linear-gradient(90deg,rgba(15,29,41,.12),rgba(15,29,41,0)_40%)] after:content-[''] upto-960:mx-4 upto-960:grid upto-960:overflow-visible upto-960:rounded-3xl upto-960:bg-transparent upto-960:after:hidden">
+      <div className="relative overflow-hidden rounded-bl-[44px] bg-navy-deep after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:bg-[linear-gradient(180deg,rgba(15,29,41,0)_55%,rgba(15,29,41,.45)_100%),linear-gradient(90deg,rgba(15,29,41,.12),rgba(15,29,41,0)_40%)] after:content-[''] upto-960:mx-4 upto-960:grid upto-960:overflow-visible upto-960:rounded-3xl upto-960:bg-transparent upto-960:after:hidden">
         <HeroPhotos />
         <MatchCard />
       </div>

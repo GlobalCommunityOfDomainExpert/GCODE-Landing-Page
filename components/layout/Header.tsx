@@ -4,9 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
+import SmartLink from "@/components/ui/SmartLink";
+import { EXPLORE_GROUPS } from "@/data/explore";
+import FeaturedEvent from "./FeaturedEvent";
 import { callAuth } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
-import { AFTER_SIGN_IN, NAV_AUDIENCES, NAV_OFFERINGS, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
+import { AFTER_SIGN_IN, EVENTS_APP, NAV_AUDIENCES, SIGNIN, SIGNUP, homeFor, icon, type NavItem } from "@/lib/site";
 
 function Dropdown({ label, items, open, onToggle, onClose, current }: {
   label: string;
@@ -22,14 +25,7 @@ function Dropdown({ label, items, open, onToggle, onClose, current }: {
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3 font-sans text-[14.5px] font-medium leading-none text-ink-2 transition-colors duration-200",
-          // Chevron
-          "after:size-[7px] after:border-b-[1.5px] after:border-r-[1.5px] after:border-current after:transition-transform after:duration-[250ms] after:ease-brand after:content-[''] after:[transform:translateY(-2px)_rotate(45deg)]",
-          "group-hover/dd:bg-[#1b304110] group-hover/dd:text-navy group-hover/dd:after:[transform:translateY(1px)_rotate(225deg)]",
-          "aria-expanded:bg-[#1b304110] aria-expanded:text-navy aria-expanded:after:[transform:translateY(1px)_rotate(225deg)]",
-          `upto-1080:h-auto upto-1080:w-full upto-1080:justify-between upto-1080:p-3 upto-1080:text-[16px] upto-1080:text-navy`,
-        )}
+        className={DD_BUTTON}
       >
         {label}
       </button>
@@ -65,6 +61,66 @@ function Dropdown({ label, items, open, onToggle, onClose, current }: {
               <small className="text-[12.5px] text-ink-2">{it.desc}</small>
             </span>
           </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Trigger button shared by the dropdowns: label plus a chevron that flips when open. */
+const DD_BUTTON = cn(
+  "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3 font-sans text-[14.5px] font-medium leading-none text-ink-2 transition-colors duration-200",
+  "after:size-[7px] after:border-b-[1.5px] after:border-r-[1.5px] after:border-current after:transition-transform after:duration-[250ms] after:ease-brand after:content-[''] after:[transform:translateY(-2px)_rotate(45deg)]",
+  "group-hover/dd:bg-[#1b304110] group-hover/dd:text-navy group-hover/dd:after:[transform:translateY(1px)_rotate(225deg)]",
+  "aria-expanded:bg-[#1b304110] aria-expanded:text-navy aria-expanded:after:[transform:translateY(1px)_rotate(225deg)]",
+  "upto-1080:h-auto upto-1080:w-full upto-1080:justify-between upto-1080:p-3 upto-1080:text-[16px] upto-1080:text-navy",
+);
+
+/** "Explore" mega menu: the featured upcoming event on the left, then directories and opportunities. */
+function ExploreMenu({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  // Fetch the event as soon as the page settles, so it is ready before anyone opens the menu.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(() => setArmed(true), { timeout: 2000 });
+      return () => cancelIdleCallback(id);
+    }
+    const t = setTimeout(() => setArmed(true), 300);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => { if (open) setArmed(true); }, [open]);
+  return (
+    <div className="group/dd" data-dd onPointerEnter={() => setArmed(true)} onFocus={() => setArmed(true)}>
+      <button type="button" aria-expanded={open} onClick={onToggle} className={DD_BUTTON}>Explore</button>
+      <div className={cn(
+        "invisible absolute left-1/2 top-[calc(100%-2px)] z-[60] grid w-[min(1240px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1.5 grid-cols-[minmax(0,352px)_repeat(3,minmax(min-content,1fr))] gap-x-4 gap-y-2 rounded-[22px] border border-line bg-white p-5 opacity-0 shadow-[0_30px_60px_-24px_#1a2f3f59] transition-[opacity,translate,visibility] duration-200 ease-brand",
+        "before:absolute before:inset-x-0 before:-top-5 before:h-5 before:content-['']",
+        "group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100",
+        "group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100",
+        open && "visible translate-y-0 opacity-100",
+        // Mobile: inline accordion, menu columns first and the event card last
+        "upto-1080:visible upto-1080:static upto-1080:hidden upto-1080:w-auto upto-1080:translate-x-0 upto-1080:translate-y-0 upto-1080:grid-cols-1 upto-1080:border-0 upto-1080:p-0 upto-1080:pb-3 upto-1080:opacity-100 upto-1080:shadow-none",
+        open && "upto-1080:grid",
+      )}>
+        <div className="grid content-start gap-2 pl-3 upto-1080:order-last upto-1080:pl-0">
+          <FeaturedEvent load={armed} />
+        </div>
+        {EXPLORE_GROUPS.map((g) => (
+          <div key={g.title} className="grid content-start gap-0.5 px-1 py-2 upto-1080:py-0">
+            <p className="px-3 pb-1.5 text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-2">{g.title}</p>
+            {g.items.map((it) => (
+              <SmartLink key={it.label} href={it.href} className="group/item flex items-start gap-3 rounded-[10px] px-3 py-2.5 transition-colors duration-200 hover:bg-[#1b30410b]">
+                <img className="size-[34px] flex-none rounded-[10px] border border-line bg-white p-1.5" src={icon(it.icon)} alt="" />
+                <span className="grid leading-[1.3]">
+                  <b className="flex items-center gap-2 whitespace-nowrap text-[14.5px] font-semibold text-navy">
+                    {it.label}
+                    {it.soon && <small className="rounded-full bg-[#1b304112] px-2 py-px text-[10.5px] font-semibold text-ink-2">Soon</small>}
+                  </b>
+                  <small className="text-[12.5px] text-ink-2">{it.desc}</small>
+                </span>
+              </SmartLink>
+            ))}
+          </div>
         ))}
       </div>
     </div>
@@ -107,7 +163,8 @@ function AccountMenu({ name, email, open, onToggle, onSignOut }: {
           <p className="truncate text-[14.5px] font-semibold text-navy">{name}</p>
           {email && <p className="truncate text-[12.5px] text-ink-2">{email}</p>}
         </div>
-        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>Browse events</a>
+        <a role="menuitem" className={MENU_ITEM} href={AFTER_SIGN_IN}>My dashboard</a>
+        <a role="menuitem" className={MENU_ITEM} href={EVENTS_APP}>Browse events</a>
         <div className="my-1 h-px bg-line" />
         <button role="menuitem" type="button" onClick={onSignOut} className={cn(MENU_ITEM, "cursor-pointer text-red")}>Sign out</button>
       </div>
@@ -188,7 +245,7 @@ export default function Header() {
         scrolled && "border-line bg-white/88",
       )}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-7">
+      <div className="relative mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-7">
         <Link href={isHome ? "#top" : homeFor(!!user)} aria-label="GCODE home">
           <img className="h-10 w-auto" src="/assets/gcode-logo.png" alt="GCODE – Power it up" width={111} height={48} />
         </Link>
@@ -204,7 +261,7 @@ export default function Header() {
             menuOpen && `upto-1080:visible upto-1080:translate-y-0 upto-1080:opacity-100`,
           )}
         >
-          <Dropdown label="Offerings" items={NAV_OFFERINGS} current={pathname} open={openDd === 0} onToggle={() => toggleDd(0)} onClose={() => setOpenDd(null)} />
+          <ExploreMenu open={openDd === 3} onToggle={() => toggleDd(3)} />
           <Dropdown label="Who it's for" items={NAV_AUDIENCES} current={pathname} open={openDd === 1} onToggle={() => toggleDd(1)} onClose={() => setOpenDd(null)} />
           <Link className={NAV_LINK} href={`${home}#how`}>How it works</Link>
           <Link className={NAV_LINK} href={`${home}#faq`}>FAQ</Link>
@@ -212,7 +269,8 @@ export default function Header() {
             {user ? (
               <>
                 <p className="flex-[1_1_100%] text-[13px] text-ink-2">Signed in as <b className="text-navy">{user.name}</b></p>
-                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={AFTER_SIGN_IN}>Browse events</a>
+                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={AFTER_SIGN_IN}>My dashboard</a>
+                <a className={buttonClass("line", "md", "flex-[1_1_100%]")} href={EVENTS_APP}>Browse events</a>
                 <button type="button" onClick={signOut} className={buttonClass("line", "md", "flex-[1_1_100%]")}>Sign out</button>
               </>
             ) : (

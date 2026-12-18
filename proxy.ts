@@ -27,7 +27,7 @@ const EVENTS_ONLY =
   /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)(?:\/|$)/;
 
 /**
- * Signed-in visitors who open the bare home page go to GCODE Events: the pitch is for newcomers. Any other
+ * Signed-in visitors who open the bare home page go to their Advisory dashboard: the pitch is for newcomers. Any other
  * page (/for-investors, /solution-architecture, ...) always shows, since opening one means they want it, and so does
  * the home page when the link says so with ?via= (an app's footer, or this site's own header for signed-in people).
  */

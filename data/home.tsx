@@ -4,31 +4,31 @@ import { ADVISORY, ADVISORY_SIGNUP, EMAIL, EVENTS_APP, SIGNUP, type IconName } f
 
 /* ---------------------------------------------------------------- Hero "I'm a ___" card */
 /** `photo` names a file pair in /assets/img (.webp + .jpg) shown behind the card for that role. */
-export type MatchRole = { role: string; label: string; cta: string; photo: string; alt: string; items: [IconName, string][] };
+export type MatchRole = { role: string; label: string; photo: string; alt: string; items: [IconName, string][] };
 
 export const MATCH_ROLES: MatchRole[] = [
-  { role: "a business", label: "Business", cta: "Join as a business", photo: "photo-mentorship", alt: "A senior advisor and a founder going through a business plan together in a café", items: [
+  { role: "a business", label: "Business", photo: "photo-mentorship", alt: "A senior advisor and a founder going through a business plan together in a café", items: [
     ["home-domain-experts", "Expert direction for your problems"],
     ["home-interns", "Students with fresh, modern skills"],
     ["home-partners", "Pitch events & investor meets"]] },
-  { role: "a student", label: "Student or fresher", cta: "Join as a student", photo: "photo-internship", alt: "Interns presenting their work on a laptop to a mentor", items: [
+  { role: "a student", label: "Student or fresher", photo: "photo-internship", alt: "Interns presenting their work on a laptop to a mentor", items: [
     ["home-startups", "Real problems from real businesses"],
     ["home-domain-experts", "Mentors from industry & academia"],
     ["home-institutions", "Hackathons, ideathons & workshops"]] },
-  { role: "an expert", label: "Domain expert", cta: "Join as an expert", photo: "photo-expert", alt: "A senior domain expert leading a workshop around a process diagram", items: [
+  { role: "an expert", label: "Domain expert", photo: "photo-expert", alt: "A senior domain expert leading a workshop around a process diagram", items: [
     ["home-interns", "Students & founders to mentor"],
     ["home-startups", "Paid direction sessions & projects"],
     ["home-partners", "Consulting, co-founding & investing"]] },
-  { role: "an institution", label: "Institution", cta: "Join as an institution", photo: "photo-lecture", alt: "An industry expert giving a guest lecture to university students", items: [
+  { role: "an institution", label: "Institution", photo: "photo-lecture", alt: "An industry expert giving a guest lecture to university students", items: [
     ["home-domain-experts", "Guest lectures by practitioners"],
     ["home-startups", "Live problems for your students"],
     ["home-interns", "Internship & placement pipelines"]] },
-  { role: "an investor", label: "Investor", cta: "Join as an investor", photo: "photo-investor", alt: "An investor listening to two founders pitch on a tablet", items: [
+  { role: "an investor", label: "Investor", photo: "photo-investor", alt: "An investor listening to two founders pitch on a tablet", items: [
     ["home-startups", "Founders with a plan, met early"],
     ["home-domain-experts", "Experts to sense-check deals"],
     ["home-partners", "Pitch events & co-investors"]] },
   // Last slide: everyone together, before the loop starts again.
-  { role: "ready to connect", label: "Everyone", cta: "Join the GCODE community", photo: "hero", alt: "A senior domain expert walking two interns and a founder through a plan on a laptop", items: [
+  { role: "ready to connect", label: "Everyone", photo: "hero", alt: "A senior domain expert walking two interns and a founder through a plan on a laptop", items: [
     ["home-interns", "Students, freshers & institutions"],
     ["home-startups", "Businesses with problems to solve"],
     ["home-domain-experts", "Domain experts & investors"]] },
