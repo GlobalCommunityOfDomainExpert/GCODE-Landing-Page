@@ -69,7 +69,7 @@ export default function GapMap() {
   const on = mode === "on";
 
   return (
-    <section className="py-20 upto-720:py-14" id="gap">
+    <section className="border-y border-line bg-white py-24 upto-720:py-16" id="gap">
       <div className="wrap grid grid-cols-[1fr_1.05fr] items-center gap-16 upto-1024:grid-cols-[minmax(0,1fr)] upto-1024:gap-12">
         <div className="min-w-0">
           <Chapter className="reveal"><span>01</span> The gap — and the fix</Chapter>

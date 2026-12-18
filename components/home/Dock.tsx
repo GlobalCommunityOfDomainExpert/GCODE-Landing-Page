@@ -31,7 +31,7 @@ export default function Dock() {
         on ? "opacity-100 [transform:translate(-50%,0)]" : "opacity-0 [transform:translate(-50%,140%)]",
       )}
     >
-      <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[14px]"><b>Ready to join the circle?</b> <span className="ml-1.5 text-white/60 upto-720:hidden">Experts, interns, startups, institutions &amp; partners.</span></span>
+      <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[14px]"><b>Ready to join the circle?</b> <span className="ml-1.5 text-white/60 upto-720:hidden">Students, businesses, institutions, experts &amp; investors.</span></span>
       <Button href={SIGNUP} kind="red" size="sm" tabIndex={on ? 0 : -1} className="rounded-full">Join GCODE</Button>
     </div>
   );

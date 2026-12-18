@@ -15,7 +15,7 @@ export default function Footer({ top }: { top?: ReactNode }) {
         <div className="grid grid-cols-[1.6fr_repeat(4,1fr)] gap-10 py-14 upto-960:grid-cols-2 upto-420:grid-cols-1">
           <div className="upto-960:col-span-full">
             <span className="mb-[18px] inline-block rounded-xl bg-white px-2.5 py-1.5"><img className="h-9 w-auto" src="/assets/gcode-logo.png" alt="GCODE" width={111} height={48} /></span>
-            <p className="max-w-[320px] text-[14px]">A global platform that connects domain experts, industry professionals and interns to collaborate, share expertise and drive innovation.</p>
+            <p className="max-w-[320px] text-[14px]">A global community where domain experts, businesses, students, institutions and investors connect, collaborate and contribute.</p>
             <address className="mt-3.5 text-[13.5px] not-italic leading-[1.6]">1st Floor, SPD Plaza, Koramangala,<br />Bengaluru South, Karnataka 560034, India</address>
             <a href={`mailto:${EMAIL}`} className="mt-2.5 inline-block border-b border-red text-[14px] font-semibold text-white">{EMAIL}</a>
           </div>

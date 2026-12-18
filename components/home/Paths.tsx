@@ -56,7 +56,7 @@ function AlsoItem({ href, img, title, text }: { href: string; img: IconName; tit
 /** "05 Your move" — tiers per audience plus secondary audience links. */
 export default function Paths() {
   return (
-    <section className="wrap py-20 upto-720:py-14" id="paths">
+    <section className="wrap py-24 upto-720:py-16" id="paths">
       <SectionHead chapter={<><span>05</span> Your move</>} title="Find your path"
         text="Pick the track that fits where you are right now. You can always grow into the next one." />
       <div className="grid grid-cols-3 items-stretch gap-6 pt-3.5 upto-960:mx-auto upto-960:max-w-[520px] upto-960:grid-cols-1">

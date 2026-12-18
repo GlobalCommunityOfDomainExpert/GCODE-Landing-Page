@@ -3,31 +3,32 @@ import type { FaqItem } from "@/components/ui";
 import { EMAIL, EVENTS_APP, SIGNUP, type IconName } from "@/lib/site";
 
 /* ---------------------------------------------------------------- Hero "I'm a ___" card */
-export type MatchRole = { role: string; label: string; cta: string; items: [IconName, string][] };
+/** `photo` names a file pair in /assets/img (.webp + .jpg) shown behind the card for that role. */
+export type MatchRole = { role: string; label: string; cta: string; photo: string; alt: string; items: [IconName, string][] };
 
 export const MATCH_ROLES: MatchRole[] = [
-  { role: "a business", label: "Business", cta: "Join as a business", items: [
+  { role: "a business", label: "Business", cta: "Join as a business", photo: "photo-mentorship", alt: "A senior advisor and a founder going through a business plan together in a café", items: [
     ["home-domain-experts", "Expert direction for your problems"],
     ["home-interns", "Students with fresh, modern skills"],
     ["home-partners", "Pitch events & investor meets"]] },
-  { role: "a student", label: "Student or fresher", cta: "Join as a student", items: [
+  { role: "a student", label: "Student or fresher", cta: "Join as a student", photo: "photo-internship", alt: "Interns presenting their work on a laptop to a mentor", items: [
     ["home-startups", "Real problems from real businesses"],
     ["home-domain-experts", "Mentors from industry & academia"],
     ["home-institutions", "Hackathons, ideathons & workshops"]] },
-  { role: "an expert", label: "Domain expert", cta: "Join as an expert", items: [
+  { role: "an expert", label: "Domain expert", cta: "Join as an expert", photo: "photo-expert", alt: "A senior domain expert leading a workshop around a process diagram", items: [
     ["home-interns", "Students & founders to mentor"],
     ["home-startups", "Paid direction sessions & projects"],
     ["home-partners", "Consulting, co-founding & investing"]] },
-  { role: "an institution", label: "Institution", cta: "Join as an institution", items: [
+  { role: "an institution", label: "Institution", cta: "Join as an institution", photo: "photo-lecture", alt: "An industry expert giving a guest lecture to university students", items: [
     ["home-domain-experts", "Guest lectures by practitioners"],
     ["home-startups", "Live problems for your students"],
     ["home-interns", "Internship & placement pipelines"]] },
-  { role: "an investor", label: "Investor", cta: "Join as an investor", items: [
+  { role: "an investor", label: "Investor", cta: "Join as an investor", photo: "photo-investor", alt: "An investor listening to two founders pitch on a tablet", items: [
     ["home-startups", "Founders with a plan, met early"],
     ["home-domain-experts", "Experts to sense-check deals"],
     ["home-partners", "Pitch events & co-investors"]] },
   // Last slide: everyone together, before the loop starts again.
-  { role: "ready to connect", label: "Everyone", cta: "Join the GCODE community", items: [
+  { role: "ready to connect", label: "Everyone", cta: "Join the GCODE community", photo: "hero", alt: "A senior domain expert walking two interns and a founder through a plan on a laptop", items: [
     ["home-interns", "Students, freshers & institutions"],
     ["home-startups", "Businesses with problems to solve"],
     ["home-domain-experts", "Domain experts & investors"]] },
@@ -126,15 +127,6 @@ export const TIERS: Tier[] = [
   { variant: "lead", name: "Lead", tag: "Domain Experts", tagTone: "light", for: "For seasoned professionals ready to give back — and grow.",
     big: ["Pass it ", "on."], cta: "Join as an expert", ctaKind: "white", more: "/for-experts",
     perks: ["Mentor interns and transform startups and MSMEs", "Paid direction sessions through Solution Architecture", "Recognition as a mentor and thought leader", "Doors to co-founding, consulting and investing", "A network across industry and academia"] },
-];
-
-/* ---------------------------------------------------------------- 07 Footer chooser */
-export const START_OPTIONS: { icon: IconName; label: string }[] = [
-  { icon: "home-interns", label: "I'm a student or fresher" },
-  { icon: "home-startups", label: "I run a business" },
-  { icon: "home-institutions", label: "I represent an institution" },
-  { icon: "home-domain-experts", label: "I'm a domain expert" },
-  { icon: "home-partners", label: "I'm an investor" },
 ];
 
 /* ---------------------------------------------------------------- FAQ */
