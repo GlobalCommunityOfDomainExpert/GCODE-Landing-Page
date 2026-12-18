@@ -70,67 +70,68 @@ export default function GapMap() {
 
   return (
     <section className="border-y border-line bg-white py-24 upto-720:py-16" id="gap">
-      <div className="wrap grid grid-cols-[1fr_1.05fr] items-center gap-16 upto-1024:grid-cols-[minmax(0,1fr)] upto-1024:gap-12">
-        <div className="min-w-0">
+      {/* Desktop: copy and detail card stacked left, map spanning both rows right. Mobile: copy, map, then the card it drives. */}
+      <div className="wrap grid grid-cols-[1fr_1.05fr] gap-x-16 upto-1024:grid-cols-[minmax(0,1fr)] upto-1024:gap-y-10">
+        <div className="min-w-0 self-end">
           <Chapter className="reveal"><span>01</span> The gap — and the fix</Chapter>
-          <h2 className="reveal mb-4 text-[clamp(32px,3.8vw,50px)] leading-[1.08] [&_em]:not-italic [&_em]:text-red">Talent, expertise and opportunity already exist. <em>They just don&apos;t meet.</em></h2>
-          <p className="reveal max-w-[540px] text-[17px] text-ink-2">Every group has something the others need — and a problem it can&apos;t solve alone. Pick a group to see its gap, then flip GCODE on to see what changes.</p>
+          <h2 className="reveal mb-4 text-[clamp(30px,3.3vw,44px)] leading-[1.08] [&_em]:not-italic [&_em]:text-red">Talent, expertise and opportunity already exist. <em>They just don&apos;t meet.</em></h2>
+          <p className="reveal max-w-[540px] text-[17px] text-ink-2">Every group has something the others need — and a problem it can&apos;t solve alone. Tap a group on the map to see its gap, then switch GCODE on to see what changes.</p>
 
-          <button
-            className={cn(
-              "reveal mb-6 mt-[30px] inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-line-2 bg-white px-[18px] py-2.5 font-sans text-[15px] font-semibold leading-[normal] shadow-[0_10px_30px_-18px_#1a2f3f55] transition-[border-color,box-shadow] duration-300 hover:border-navy",
-              "upto-420:gap-2.5 upto-420:px-3.5 upto-420:py-2 upto-420:text-[13.5px]",
-              on && "border-[#c8323c55] shadow-[0_10px_30px_-16px_#c8323c66] hover:border-[#c8323c55]",
-            )}
-            type="button" role="switch" aria-checked={on} aria-label="Show the community with GCODE" onClick={toggle}
-          >
-            <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-ink-2 opacity-60" : "text-navy")}>Without GCODE</span>
-            <span className={cn("relative h-[34px] w-16 flex-none rounded-full shadow-[inset_0_1px_3px_rgba(15,29,41,.2)] transition-[background-color] duration-[400ms] ease-brand upto-420:h-[30px] upto-420:w-14", on ? "bg-red" : "bg-[#c9d0d7]")} aria-hidden="true">
-              <span className={cn(
-                "absolute left-[3px] top-[3px] grid size-7 place-items-center overflow-hidden rounded-full bg-white shadow-[0_2px_6px_rgba(15,29,41,.3)] transition-[translate] duration-[450ms] ease-[cubic-bezier(.5,1.6,.4,1)] upto-420:size-6",
-                on && "translate-x-[30px] upto-420:translate-x-[26px]",
-              )}>
-                {/* Shows just the "G" ring from the wordmark */}
-                <img className={cn("size-[22px] object-cover object-[3%_50%] transition-[filter] duration-[400ms] upto-420:size-[19px]", !on && "[filter:grayscale(1)_opacity(.6)]")} src="/assets/gcode-logo.png" alt="" />
-              </span>
-            </span>
-            <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-red" : "text-ink-2 opacity-60")}>With GCODE</span>
-          </button>
 
-          <div className="reveal flex flex-wrap gap-2 upto-600:no-scrollbar upto-600:-mx-4 upto-600:flex-nowrap upto-600:overflow-x-auto upto-600:px-4 upto-600:pb-1" role="tablist" aria-label="Choose a group">
-            {GAP_TAB_ORDER.map((k) => {
-              const g = BY_KEY[k];
-              const isOn = k === sel;
-              return (
-                <button key={k} type="button" role="tab" aria-selected={isOn} onClick={() => pick(k)}
-                  className={cn(
-                    "inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-2 bg-white py-1.5 pl-1.5 pr-3 font-sans text-[14px] font-medium leading-[normal] text-navy transition-[border-color,background-color,color] duration-200 hover:border-navy upto-600:flex-none",
-                    isOn && "border-navy bg-navy text-white",
-                  )}>
-                  <img className="size-[26px] rounded-full border border-line bg-white p-1" src={icon(g.icon)} alt="" />{g.label}
-                </button>
-              );
-            })}
-          </div>
+        </div>
 
+        <div className="min-w-0 self-start upto-1024:order-3">
           {/* .is-swap is toggled on this element via classList (see effect above); children fade with in-[.is-swap]: */}
-          <article ref={detailRef} className="reveal mt-5 rounded-[18px] border border-line bg-white p-6 shadow-[0_24px_48px_-32px_#1a2f3f55] upto-600:p-[18px]" aria-live="polite">
+          <article ref={detailRef} className="reveal mt-8 rounded-[18px] upto-1024:mt-0 border border-line bg-white p-6 shadow-[0_24px_48px_-32px_#1a2f3f55] upto-600:p-[18px]" aria-live="polite">
+            <p className={`mb-3 flex items-center gap-2.5 ${SWAP}`}>
+              <img className="size-8 rounded-[10px] border border-line bg-white p-1" src={icon(d.icon)} alt="" />
+              <span className="text-[13px] font-bold uppercase tracking-[.08em] text-navy">{d.label}</span>
+            </p>
             <p className={`mb-[18px] font-display text-[21px] font-semibold leading-[1.3] text-navy ${SWAP}`}>{d.quote}</p>
             <div className="grid grid-cols-2 gap-3 upto-600:grid-cols-1">
               <div className="grid gap-1 rounded-xl bg-page px-4 py-3.5"><small className={LABEL}>{d.p} bring</small><b className={`text-[14.5px] font-semibold leading-[1.4] text-navy ${SWAP}`}>{d.has}</b></div>
               <div className="grid gap-1 rounded-xl bg-page px-4 py-3.5"><small className={LABEL}>{d.p} need</small><b className={`text-[14.5px] font-semibold leading-[1.4] text-navy ${SWAP}`}>{d.need}</b></div>
             </div>
-            <p className={cn(
-              "mt-3 flex items-baseline gap-3 rounded-xl border-l-[3px] px-4 py-3.5 transition-[background-color,border-color] duration-[400ms] upto-600:flex-col upto-600:gap-1",
-              on ? "border-red bg-red-soft" : "border-ink-2 bg-[#1b30410a]",
-            )}>
-              <span className={cn("flex-none text-[11.5px] font-bold uppercase tracking-[.08em]", on ? "text-red" : "text-ink-2")}>{text.mode === "on" ? "With GCODE" : "Without GCODE"}</span>
-              <b className={`text-[14.5px] font-medium leading-[1.45] text-ink ${SWAP}`}>{text.mode === "on" ? d.on : d.off}</b>
-            </p>
+            <div className="mt-3 grid gap-2">
+              {(["off", "on"] as const).map((m) => {
+                const active = text.mode === m;
+                return (
+                  <p key={m} className={cn(
+                    "flex items-baseline gap-3 rounded-xl border-l-[3px] px-4 py-3 transition-[background-color,border-color,opacity] duration-[400ms] upto-600:flex-col upto-600:gap-1",
+                    m === "on" ? "border-red bg-red-soft" : "border-ink-2 bg-[#1b30410a]",
+                    !active && "opacity-45",
+                  )}>
+                    <span className={cn("w-[118px] flex-none whitespace-nowrap text-[11.5px] font-bold uppercase tracking-[.08em] upto-600:w-auto", m === "on" ? "text-red" : "text-ink-2")}>{m === "on" ? "With GCODE" : "Without GCODE"}</span>
+                    <b className={cn("text-[14.5px] font-medium leading-[1.45] text-ink", SWAP, m === "off" && !active && "line-through decoration-ink-2/40")}>{m === "on" ? d.on : d.off}</b>
+                  </p>
+                );
+              })}
+            </div>
           </article>
         </div>
 
-        <div className="reveal relative mx-auto aspect-square w-full min-w-0 max-w-[560px] before:absolute before:inset-[6%] before:rounded-full before:bg-[radial-gradient(circle,#fff_0%,#ffffff00_70%)] before:content-[''] upto-1024:max-w-[480px]" ref={mapRef} data-state={mode} data-sel={sel}>
+        <div className="reveal col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col items-center gap-4 self-center upto-1024:col-start-1 upto-1024:row-span-1 upto-1024:row-start-auto upto-1024:order-2">
+              <button
+                className={cn(
+                  "relative z-[3] inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-line-2 bg-white px-[18px] py-2.5 font-sans text-[15px] font-semibold leading-[normal] shadow-[0_10px_30px_-18px_#1a2f3f55] transition-[border-color,box-shadow] duration-300 hover:border-navy",
+                  "upto-420:gap-2.5 upto-420:px-3.5 upto-420:py-2 upto-420:text-[13.5px]",
+                  on && "border-[#c8323c55] shadow-[0_10px_30px_-16px_#c8323c66] hover:border-[#c8323c55]",
+                )}
+                type="button" role="switch" aria-checked={on} aria-label="Show the community with GCODE" onClick={toggle}
+              >
+                <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-ink-2 opacity-60" : "text-navy")}>Without GCODE</span>
+                <span className={cn("relative h-[34px] w-16 flex-none rounded-full shadow-[inset_0_1px_3px_rgba(15,29,41,.2)] transition-[background-color] duration-[400ms] ease-brand upto-420:h-[30px] upto-420:w-14", on ? "bg-red" : "bg-[#c9d0d7]")} aria-hidden="true">
+                  <span className={cn(
+                    "absolute left-[3px] top-[3px] grid size-7 place-items-center overflow-hidden rounded-full bg-white shadow-[0_2px_6px_rgba(15,29,41,.3)] transition-[translate] duration-[450ms] ease-[cubic-bezier(.5,1.6,.4,1)] upto-420:size-6",
+                    on && "translate-x-[30px] upto-420:translate-x-[26px]",
+                  )}>
+                    {/* Shows just the "G" ring from the wordmark */}
+                    <img className={cn("size-[22px] object-cover object-[3%_50%] transition-[filter] duration-[400ms] upto-420:size-[19px]", !on && "[filter:grayscale(1)_opacity(.6)]")} src="/assets/gcode-logo.png" alt="" />
+                  </span>
+                </span>
+                <span className={cn("whitespace-nowrap transition-[color,opacity] duration-300", on ? "text-red" : "text-ink-2 opacity-60")}>With GCODE</span>
+              </button>
+        <div className="relative mx-auto aspect-square w-full min-w-0 max-w-[560px] before:absolute before:inset-[6%] before:rounded-full before:bg-[radial-gradient(circle,#fff_0%,#ffffff00_70%)] before:content-[''] upto-1024:max-w-[480px]" ref={mapRef} data-state={mode} data-sel={sel}>
           <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500" aria-hidden="true">
             <circle className="fill-none stroke-line-2 [stroke-dasharray:3_7] [stroke-width:1.5]" cx="250" cy="250" r="185" />
             {GAP_GROUPS.map((g) => {
@@ -195,6 +196,7 @@ export default function GapMap() {
             );
           })}
           <p className={cn("absolute inset-x-0 -bottom-2 text-center text-[14px] font-semibold", on ? "text-red" : "text-ink-2")}>{on ? "One community. Every need has a match." : "Five groups, working in silos."}</p>
+        </div>
         </div>
       </div>
     </section>

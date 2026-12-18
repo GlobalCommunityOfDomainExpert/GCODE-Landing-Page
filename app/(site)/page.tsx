@@ -4,7 +4,7 @@ import Dock from "@/components/home/Dock";
 import GapMap from "@/components/home/GapMap";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
-import LiveNow from "@/components/home/LiveNow";
+import Needs from "@/components/home/Needs";
 import Paths from "@/components/home/Paths";
 import { Button, Faq } from "@/components/ui";
 import { HOME_FAQ } from "@/data/home";
@@ -21,7 +21,7 @@ export const metadata = {
 
 /**
  * Home storyboard, one job per section:
- * Hero (who it's for) -> 01 the gap (why) -> 02 open today (what you can use now)
+ * Hero (who it's for) -> 01 the gap (why) -> 02 what brings you here (need -> product explainer page)
  * -> 03 how it works (how) -> word band + 04 is this you (belonging) -> 05 your move (pick a track, sign up)
  * -> 06 FAQ (doubts) -> closing CTA.
  * Backgrounds: page / white / navy (02) / white / navy band + white / page / white / navy footer,
@@ -33,7 +33,7 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <GapMap />
-        <LiveNow />
+        <Needs />
         <HowItWorks />
         <Belong />
         <Paths />
