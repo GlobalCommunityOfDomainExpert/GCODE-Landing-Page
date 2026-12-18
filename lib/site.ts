@@ -18,7 +18,7 @@ export const ADVISORY_SIGNIN = `${ADVISORY}/sign-in`;
 export const DIRECTORY = `${ADVISORY}/directory`;
 export const ADVISORY_DASHBOARD = `${ADVISORY}/dashboard`;
 /**
- * Where signing in (or up) lands when nothing asked for a page: GCODE Events (Advisory is coming soon). A ?redirect=
+ * Where signing in (or up) lands when nothing asked for a page: GCODE Events. A ?redirect=
  * from Events, Advisory or a page here still wins.
  */
 export const AFTER_SIGN_IN = EVENTS_APP;
@@ -46,7 +46,7 @@ export type NavItem = {
 };
 
 export const OFFERINGS: NavItem[] = [
-  { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions · coming soon", icon: "home-domain-experts" },
+  { href: "/about-advisory", label: "Advisory", desc: "1:1 expert sessions", icon: "home-domain-experts" },
   { href: "/about-events", label: "Events", desc: "Hackathons, AMAs, webinars & more", icon: "home-partners" },
   { href: "/solution-architecture", label: "Solution Architecture", desc: "Post a problem, get a direction or a partner", icon: "home-startups" },
   { href: "/internships", label: "Internships", desc: "Real projects with startups · coming soon", icon: "home-interns", hidden: true },

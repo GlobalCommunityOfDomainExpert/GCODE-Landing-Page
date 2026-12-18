@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { BenefitGroup, Cta, FaqItem, PlatformPitch } from "@/components/ui";
-import { EMAIL, EVENTS_APP, OPPS, SIGNUP, mailto } from "@/lib/site";
+import { ADVISORY_SIGNUP, EMAIL, EVENTS_APP, OPPS, SIGNUP, mailto } from "@/lib/site";
 
 const Mail = ({ subject, children }: { subject?: string; children?: ReactNode }) =>
   <a href={mailto(subject)}>{children ?? EMAIL}</a>;
@@ -181,7 +181,7 @@ export const AUDIENCE_PAGES: Audience[] = [
     ctaTitle: "Pass on what you know — and grow while you do.",
     faq: [
       { q: "How do I join as a domain expert?", a: <><Register />, choose Domain Expert as your role and build a profile that shows your industry, skills and experience.</> },
-      { q: "How do I earn on GCODE?", a: <>Join <Link href="/solution-architecture">Solution Architecture</Link> as a partner: give paid direction sessions, join teams assembled for a problem, or quote to solve projects in your area. Paid 1:1 sessions on GCODE Advisory are coming soon.</> },
+      { q: "How do I earn on GCODE?", a: <>Join <Link href="/solution-architecture">Solution Architecture</Link> as a partner: give paid direction sessions, join teams assembled for a problem, or quote to solve projects in your area. You can also <a href={ADVISORY_SIGNUP}>offer paid 1:1 sessions on GCODE Advisory</a>.</> },
       { q: "Can I offer free sessions?", a: "Yes. You choose whether each service is free or paid. Free sessions skip payment entirely." },
       { q: "How much time do I need to commit?", a: "As much as you like. You publish your own weekly hours and accept or reschedule each booking request." },
       { q: "What else can I do besides 1:1 sessions?", a: <>Give guest lectures at institutions, mentor interns, speak at AMAs and webinars on <EventsLink />, and find consulting, co-founding and investment opportunities through the community.</> },

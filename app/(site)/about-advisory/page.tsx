@@ -5,33 +5,31 @@ import {
 import {
   Button, FactBar, Faq, Feature, HeroArt, LaunchPill, PageHero, PlatformPromo, Related, Section, SectionHead, StepsRow,
 } from "@/components/ui";
-import { EVENTS_APP, mailto } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, DIRECTORY, EVENTS_APP, mailto } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
   "GCODE Advisory",
-  "GCODE Advisory is coming soon: book domain experts, mentors and institutions for focused 1:1 video sessions.",
+  "Book domain experts, mentors and institutions for focused 1:1 video sessions.",
   "/about-advisory",
 );
-
-const NOTIFY = mailto("Notify me when GCODE Advisory opens");
 
 export default function AdvisoryPage() {
   return (
     <SubPage
-      ctaTitle="GCODE Advisory is coming soon. Be the first to know when it opens."
+      ctaTitle="GCODE Advisory is live. Book your first session today."
       cta={<>
-        <Button href={NOTIFY} kind="red" arrow>Notify me</Button>
-        <Button href={EVENTS_APP} kind="white">Browse events</Button>
+        <Button href={ADVISORY_SIGNUP} kind="red" arrow>Book an expert</Button>
+        <Button href={ADVISORY_SIGNUP} kind="white">Offer 1:1 sessions</Button>
       </>}
     >
       <PageHero
         crumb="Advisory"
-        kicker={<LaunchPill grey>Coming soon</LaunchPill>}
+        kicker={<LaunchPill live>Live now</LaunchPill>}
         title={<>Get unstuck in <span>one conversation.</span></>}
-        lead="GCODE Advisory will let you book domain experts, mentors and institutions for focused 1:1 video sessions. Pick a slot, pay securely and meet in a built-in room — no cold emails, no back-and-forth."
+        lead="GCODE Advisory lets you book domain experts, mentors and institutions for focused 1:1 video sessions. Pick a slot, pay securely and meet in a built-in room — no cold emails, no back-and-forth."
         actions={<>
-          <Button href={NOTIFY} arrow>Notify me</Button>
+          <Button href={DIRECTORY} arrow>Find an expert</Button>
           <Button href="#experts" kind="line">I&apos;m an expert</Button>
         </>}
         visual={<HeroArt name="advisory-hero" width={1400} height={1198} caption="Illustration of the GCODE Advisory interface · sample data"
@@ -91,7 +89,7 @@ export default function AdvisoryPage() {
           { title: "Add services & hours", text: "List the sessions you offer, set prices (or make them free) and your weekly availability." },
           { title: "Publish & get booked", text: "Your profile goes live in the directory. Share it to get your first request." },
         ]} />
-        <div className="reveal mt-12 text-center"><Button href={mailto("I'd like to offer 1:1 sessions on GCODE Advisory")} kind="red" arrow>Get early access</Button></div>
+        <div className="reveal mt-12 text-center"><Button href={ADVISORY_SIGNUP} kind="red" arrow>Start offering sessions</Button></div>
       </Section>
 
       <Section>
@@ -111,7 +109,7 @@ export default function AdvisoryPage() {
       </Section>
 
       <Faq items={[
-        { q: "Is GCODE Advisory live?", a: <>Not yet. GCODE Advisory is coming soon. <a href={NOTIFY}>Leave your email</a> and we'll tell you when it opens. Meanwhile, meet experts at <a href={EVENTS_APP}>GCODE Events</a>.</> },
+        { q: "Is GCODE Advisory live?", a: <>Yes. <a href={ADVISORY}>GCODE Advisory</a> is live. Create an account to browse experts and book, or to publish your own services. You can also <a href={DIRECTORY}>browse the expert directory</a> without signing in.</> },
         { q: "Who can offer sessions?", a: "Domain experts and institutions can sign up on GCODE Advisory, add their services and weekly hours, and publish their profile." },
         { q: "Can sessions be free?", a: "Yes. Experts choose whether each service is free or paid. Free sessions skip payment entirely." },
         { q: "What if I need a different time?", a: "Either side can suggest a new time with a short reason. The other person can accept it, or decline and the original time stands." },

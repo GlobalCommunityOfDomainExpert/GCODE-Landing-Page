@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button, LaunchPill, SectionHead, Ticks } from "@/components/ui";
-import { EVENTS_APP } from "@/lib/site";
+import { DIRECTORY, EVENTS_APP } from "@/lib/site";
 
 type Product = {
   name: string;
@@ -21,8 +21,18 @@ const PRODUCTS: Product[] = [
     title: "Stuck on a problem? Post it.",
     text: "Drop it into the Problem Statement Bank, then choose how far to take it.",
     points: ["Free ideas from the community", "₹4,999 per hour expert direction", "Partners quote to solve it end to end"],
-    primary: { label: "Post my problem", href: "/solution-architecture" },
+    primary: { label: "Post a problem", href: "/solution-architecture" },
     more: "/solution-architecture",
+  },
+  {
+    name: "GCODE Advisory",
+    status: "Live",
+    art: { name: "advisory-hero", width: 1400, height: 1198, alt: "A mentor's profile card beside a booking calendar where a founder picks a slot" },
+    title: "Need an expert? Book an hour.",
+    text: "Pick a domain expert, choose a slot, pay securely and meet in the built-in video room.",
+    points: ["Browse the expert directory free", "Free and paid 1:1 sessions", "Experts set their own hours and prices"],
+    primary: { label: "Find an expert", href: DIRECTORY },
+    more: "/about-advisory",
   },
   {
     name: "GCODE Events",
@@ -40,14 +50,14 @@ function ProductCard({ p }: { p: Product }) {
   return (
     <article className="reveal group/card flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] transition-[translate,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:shadow-[0_48px_90px_-40px_rgba(0,0,0,.7)]">
       {/* Fixed-height art panel so a landscape and a squarer illustration line up */}
-      <div className="flex h-[300px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_60%,#fff_0%,var(--color-page)_70%)] px-8 pt-8 upto-720:h-[220px] upto-720:px-5 upto-720:pt-5">
+      <div className="flex h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_60%,#fff_0%,var(--color-page)_70%)] px-8 pt-8 upto-720:h-[220px] upto-720:px-5 upto-720:pt-5">
         <picture className="contents">
           <source srcSet={`/assets/img/${p.art.name}.webp`} type="image/webp" />
           <img src={`/assets/img/${p.art.name}.png`} width={p.art.width} height={p.art.height} alt={p.art.alt} loading="lazy"
             className="h-full min-h-0 w-auto max-w-full object-contain transition-transform duration-500 ease-brand group-hover/card:scale-[1.03]" />
         </picture>
       </div>
-      <div className="flex flex-1 flex-col border-t border-line p-8 upto-720:p-6">
+      <div className="flex flex-1 flex-col border-t border-line p-7 upto-720:p-6">
         <div className="flex items-center justify-between gap-3">
           <span className="font-display text-[15px] font-bold text-navy">{p.name}</span>
           <LaunchPill live>{p.status}</LaunchPill>
@@ -55,7 +65,7 @@ function ProductCard({ p }: { p: Product }) {
         <h3 className="mb-2 mt-5 text-[clamp(24px,2.3vw,30px)]">{p.title}</h3>
         <p className="text-[15.5px] text-ink-2">{p.text}</p>
         <Ticks items={p.points} />
-        <div className="mt-auto flex flex-wrap items-center gap-5 pt-7">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-7">
           <Button href={p.primary.href} kind="red" size="md" arrow>{p.primary.label}</Button>
           <Link href={p.more} className="text-[14.5px] font-semibold text-navy hover:text-red">How it works →</Link>
         </div>
@@ -64,7 +74,7 @@ function ProductCard({ p }: { p: Product }) {
   );
 }
 
-/** "02 Open today" (the page's navy scene): the two products people can use right now, shown with their illustrations. */
+/** "02 Open today" (the page's navy scene): the three products people can use right now, shown with their illustrations. */
 export default function LiveNow() {
   return (
     <section data-tone="dark" className="group/sec bg-navy bg-[radial-gradient(circle_at_85%_0%,var(--color-navy-glow),transparent_55%)] py-24 text-white upto-720:py-16" id="live">
@@ -72,16 +82,12 @@ export default function LiveNow() {
         <SectionHead
           light
           chapter={<><span>02</span> Open today</>}
-          title="Two ways to start right now"
-          text="Whoever you are, these are live on GCODE today. Use either one free."
+          title="Three ways to start right now"
+          text="Whoever you are, these are live on GCODE today. Start with whichever fits."
         />
-        <div className="grid grid-cols-2 gap-7 upto-960:mx-auto upto-960:max-w-[560px] upto-960:grid-cols-1">
+        <div className="grid grid-cols-3 gap-6 upto-1080:mx-auto upto-1080:max-w-[560px] upto-1080:grid-cols-1">
           {PRODUCTS.map((p) => <ProductCard key={p.name} p={p} />)}
         </div>
-        <p className="reveal mt-10 text-center text-[15px] text-white/70">
-          Coming next: <b className="text-white">GCODE Advisory</b>, 1:1 video sessions with domain experts.{" "}
-          <Link href="/about-advisory" className="font-semibold text-pink hover:underline">Get notified →</Link>
-        </p>
       </div>
     </section>
   );

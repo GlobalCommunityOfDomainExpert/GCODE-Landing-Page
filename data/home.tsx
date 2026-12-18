@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { FaqItem } from "@/components/ui";
-import { EMAIL, EVENTS_APP, SIGNUP, type IconName } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, EMAIL, EVENTS_APP, SIGNUP, type IconName } from "@/lib/site";
 
 /* ---------------------------------------------------------------- Hero "I'm a ___" card */
 /** `photo` names a file pair in /assets/img (.webp + .jpg) shown behind the card for that role. */
@@ -134,8 +134,8 @@ export const HOME_FAQ: FaqItem[] = [
   { q: "How do I join GCODE?", a: <><a href={SIGNUP}>Create a GCODE account</a> and tell us how you&apos;ll use GCODE — as a student or fresher, business, institution, domain expert or investor.</> },
   { q: "Who can join?", a: "GCODE is built for five groups: domain experts, interns & freshers, startups & MSMEs, institutions and enabling partners such as incubators, accelerators, industry associations and financial institutions." },
   { q: "What can I do on GCODE?", a: "Find internships, jobs and projects, get mentorship, invite experts for guest lectures, join events like hackathons and AMAs, and post your problems to Solution Architecture for ideas, expert direction or a partner to solve them." },
-  { q: "What is live today?", a: <>GCODE Events is live at <a href={EVENTS_APP}>events.gcode.in</a>, and <Link href="/solution-architecture">Solution Architecture</Link> is open for problem statements. GCODE Advisory, internships and jobs &amp; projects are coming soon.</> },
-  { q: "How do I work with businesses as an expert?", a: <>Join <Link href="/solution-architecture">Solution Architecture</Link> as a partner: give paid direction sessions, join teams assembled for a problem, or quote to solve projects in your area. Paid 1:1 sessions on GCODE Advisory are coming soon.</> },
+  { q: "What is live today?", a: <>GCODE Events is live at <a href={EVENTS_APP}>events.gcode.in</a>, <a href={ADVISORY}>GCODE Advisory</a> is open for 1:1 expert sessions, and <Link href="/solution-architecture">Solution Architecture</Link> takes problem statements. Internships and jobs &amp; projects are coming soon.</> },
+  { q: "How do I work with businesses as an expert?", a: <>Join <Link href="/solution-architecture">Solution Architecture</Link> as a partner: give paid direction sessions, join teams assembled for a problem, or quote to solve projects in your area. You can also <a href={ADVISORY_SIGNUP}>offer paid 1:1 sessions on GCODE Advisory</a>.</> },
   { q: "Are events free?", a: <>GCODE Events hosts both free and paid events depending on the organiser and format. Fees and conditions are shown on each event page. See the <a href={`${EVENTS_APP}/refund-policy`}>refund policy</a> for paid events.</> },
   { q: "How do I reach the team?", a: <>Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> — we&apos;re available Monday to Friday, 10:00 AM to 6:00 PM IST.</> },
 ];
