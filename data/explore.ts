@@ -1,16 +1,16 @@
-import { DIRECTORY, NAV_OFFERINGS, type IconName } from "@/lib/site";
+import { ADVISORY, DIRECTORY, NAV_OFFERINGS, type IconName } from "@/lib/site";
 
-/**
- * Directory for each member group. Only the domain expert directory exists so far, so every group opens it for
- * now (to try the menu end to end). Point each entry at its own directory once those ship.
- */
+/** The Advisory app's directory, one tab per member group. Public: signed-out visitors can browse, and sign in to act. */
 const MEMBER_DIRECTORY = {
-  students: DIRECTORY,
-  businesses: DIRECTORY,
-  institutions: DIRECTORY,
+  students: `${DIRECTORY}?tab=students`,
+  businesses: `${DIRECTORY}?tab=businesses`,
+  institutions: `${DIRECTORY}?tab=institutions`,
   experts: DIRECTORY,
-  investors: DIRECTORY,
+  investors: `${DIRECTORY}?tab=investors`,
 };
+
+/** Jobs, internships and projects in the Advisory app, public in the same way. */
+const OPPORTUNITIES = `${ADVISORY}/opportunities`;
 
 export type ExploreItem = { href: string; label: string; desc: string; icon: IconName; soon?: boolean };
 export type ExploreGroup = { title: string; items: ExploreItem[] };
@@ -31,8 +31,8 @@ export const EXPLORE_GROUPS: ExploreGroup[] = [
   {
     title: "Opportunities",
     items: [
-      { href: "/opportunities", label: "Jobs & projects", desc: "Roles and project work from the community", icon: "home-startups", soon: true },
-      { href: "/opportunities", label: "Internships", desc: "Live projects with startups and MSMEs", icon: "home-interns", soon: true },
+      { href: OPPORTUNITIES, label: "Jobs & projects", desc: "Roles and project work from the community", icon: "home-startups" },
+      { href: `${OPPORTUNITIES}?type=INTERNSHIP`, label: "Internships", desc: "Live projects with startups and MSMEs", icon: "home-interns" },
     ],
   },
 ];
