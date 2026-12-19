@@ -9,7 +9,7 @@ const MEMBER_DIRECTORY = {
   investors: `${DIRECTORY}?tab=investors`,
 };
 
-/** Jobs, internships and projects in the Advisory app, public in the same way. */
+/** Jobs, internships and projects in the Advisory app, public in the same way; ?type= opens it on one kind. */
 const OPPORTUNITIES = `${ADVISORY}/opportunities`;
 
 export type ExploreItem = { href: string; label: string; desc: string; icon: IconName; soon?: boolean };
@@ -31,8 +31,9 @@ export const EXPLORE_GROUPS: ExploreGroup[] = [
   {
     title: "Opportunities",
     items: [
-      { href: OPPORTUNITIES, label: "Jobs & projects", desc: "Roles and project work from the community", icon: "home-startups" },
-      { href: `${OPPORTUNITIES}?type=INTERNSHIP`, label: "Internships", desc: "Live projects with startups and MSMEs", icon: "home-interns" },
+      { href: `${OPPORTUNITIES}?type=JOB`, label: "Jobs", desc: "Roles at startups, MSMEs and growing companies", icon: "home-startups" },
+      { href: `${OPPORTUNITIES}?type=PROJECT`, label: "Projects", desc: "Short-term and contract work", icon: "home-partners" },
+      { href: `${OPPORTUNITIES}?type=INTERNSHIP`, label: "Internships", desc: "Real projects with mentorship", icon: "home-interns" },
     ],
   },
 ];

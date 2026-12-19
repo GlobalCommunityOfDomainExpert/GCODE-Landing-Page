@@ -174,9 +174,12 @@ export default function Needs() {
           title="Start with what you need."
           text="Pick the job you need done. We'll show you the part of GCODE built for it."
         />
+        {/* .reveal sits on a wrapper whose classes never change: ScrollReveal adds .is-in to it by hand, and a
+            re-render that rewrote className would strip it and hide the section again */}
+        <div className="reveal">
         <div
           className={cn(
-            "reveal @container grid gap-6 transition-[grid-template-columns] duration-500 ease-brand in-data-[motion=off]:transition-none",
+            "@container grid gap-6 transition-[grid-template-columns] duration-500 ease-brand in-data-[motion=off]:transition-none",
             COL_CLASS[COLS[open]],
             "upto-1080:mx-auto upto-1080:max-w-[560px] upto-1080:grid-cols-1",
           )}
@@ -184,6 +187,7 @@ export default function Needs() {
           {NEEDS.map((n, i) => (
             <NeedCard key={n.product} n={n} i={i} open={open === i} onOpen={() => { cancel(); setOpen(i); }} onHover={() => hover(i)} onLeave={cancel} />
           ))}
+        </div>
         </div>
       </div>
     </section>
