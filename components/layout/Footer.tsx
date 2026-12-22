@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ADVISORY, ADVISORY_SIGNUP, APP, EMAIL, NAV_AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
+import { ADVISORY, ADVISORY_SIGNUP, APP, DIRECTORY, EMAIL, NAV_AUDIENCES, EVENTS_APP, NAV_OFFERINGS, SIGNIN, SIGNUP } from "@/lib/site";
 
 const LINK = "text-[14px] transition-colors duration-200 hover:text-white";
 const TITLE = "mb-1 text-[14px] font-semibold text-white";
@@ -31,15 +31,16 @@ export default function Footer({ top }: { top?: ReactNode }) {
             <p className={TITLE}>Platforms</p>
             <a className={LINK} href={EVENTS_APP}>GCODE Events ↗</a>
             <a className={LINK} href={ADVISORY}>GCODE Advisory ↗</a>
+            <a className={LINK} href={DIRECTORY}>Find an expert</a>
             <a className={LINK} href={ADVISORY_SIGNUP}>Offer 1:1 sessions</a>
             <a className={LINK} href={SIGNUP}>Register</a>
             <a className={LINK} href={SIGNIN}>Sign in</a>
           </div>
           <div className={COL}>
-            <p className={TITLE}>About</p>
-            <a className={LINK} href={`${APP}/privacy-policy`}>Privacy</a>
-            <a className={LINK} href={`${APP}/terms-of-services`}>Terms of Service</a>
-            <a className={LINK} href={`${APP}/cancellation-and-refunds-policy`}>Cancellation &amp; Refunds</a>
+            <p className={TITLE}>Legal</p>
+            <Link className={LINK} href="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link className={LINK} href="/privacy-policy">Privacy Policy</Link>
+            <Link className={LINK} href="/refund-policy">Cancellation &amp; Refunds</Link>
             <a className={LINK} href={`${APP}/shipping-and-delivery-policy`}>Shipping &amp; Delivery</a>
           </div>
         </div>

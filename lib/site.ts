@@ -2,7 +2,7 @@
 
 export const APP = "https://www.gcode.in/ords/r/gcode2/gcode";
 // GCODE accounts: this site's own pages; the server forwards to the GCODE Events auth API (lib/server/events-api.ts).
-// APP stays only for the policy pages that haven't moved yet.
+// APP stays only for the Shipping & Delivery policy, which hasn't moved yet.
 export const SIGNUP = "/sign-up";
 export const SIGNIN = "/sign-in";
 // GCODE Events and Advisory are separate deployments that proxy.ts serves under this domain, so links stay

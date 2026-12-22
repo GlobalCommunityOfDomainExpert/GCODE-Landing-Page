@@ -21,10 +21,10 @@ const ZONES: Record<string, string> = {
 /**
  * GCODE Events' pages from before it moved under /events (events.gcode.in/my-organized-events, /481, ...). Old
  * bookmarks, autocomplete and shared links still use them; on this domain they'd 404, so send them to /events/...
- * Sign-in, sign-up and the password pages are this site's own and stay here.
+ * Sign-in, sign-up, the password pages and the policy pages (/privacy-policy, ...) are this site's own and stay here.
  */
 const EVENTS_ONLY =
-  /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)(?:\/|$)/;
+  /^\/(?:\d+|my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team)(?:\/|$)/;
 
 /**
  * Signed-in visitors who open the bare home page go to their Advisory dashboard: the pitch is for newcomers. Any other
@@ -64,7 +64,7 @@ export const config = {
     "/advisory/:path*",
     // EVENTS_ONLY: old Events paths without the /events prefix.
     "/:id(\\d+)/:path*",
-    "/(my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team|privacy-policy|refund-policy|terms-and-conditions)/:path*",
+    "/(my-events|my-organized-events|judge|panelist-invites|partner|client|profile|about-us|contact-us|our-team)/:path*",
     // The home page: signed-in visitors go to Events.
     "/",
   ],
