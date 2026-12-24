@@ -12,6 +12,8 @@ type Need = {
   job: string;
   /** Smaller jobs inside it: the chips; each swaps the line under the picture */
   jobs: Job[];
+  /** The card's call to action, verb first: what clicking gets them */
+  cta: string;
   product: string;
   /** The product's explainer page on this site, never the app itself: the funnel explains before it sends. */
   href: string;
@@ -20,34 +22,37 @@ type Need = {
 
 const NEEDS: Need[] = [
   {
-    job: "Get a solution",
+    job: "Solve a business problem",
     jobs: [
-      { label: "Post a problem", text: "Share it once. Students bring fresh ideas, experts give direction and partners can take it end to end." },
-      { label: "Get expert direction", text: "A domain expert reviews your problem and tells you which way to go, and what to avoid." },
-      { label: "Find a delivery partner", text: "Vetted partners pick up the problem and deliver it, from first plan to working solution." },
+      { label: "Post my problem", text: "Share it once. Students bring fresh ideas, experts give direction and partners can take it end to end." },
+      { label: "Get direction on it", text: "A domain expert reviews your problem and tells you which way to go, and what to avoid." },
+      { label: "Find a team to build it", text: "Vetted partners pick up the problem and deliver it, from first plan to working solution." },
     ],
+    cta: "Solve my problem",
     product: "Solution Architecture",
     href: "/solution-architecture",
     art: { name: "solutions-hero", width: 1142, height: 705, alt: "A problem statement routed to students, experts and partners" },
   },
   {
-    job: "Get expert advice",
+    job: "Talk to an expert, 1:1",
     jobs: [
       { label: "Book a 1:1", text: "Find a domain expert, meet them 1:1 on video and leave with a clear next step." },
       { label: "Review my pitch", text: "Walk an investor-minded expert through your deck before the room that counts." },
       { label: "Plan my career", text: "Talk to someone who has done the job you want, and learn the shortest way there." },
     ],
+    cta: "Find my expert",
     product: "GCODE Advisory",
     href: "/about-advisory",
     art: { name: "advisory-hero", width: 1400, height: 1198, alt: "A mentor's profile beside a booking calendar" },
   },
   {
-    job: "Get noticed",
+    job: "Get seen by the right people",
     jobs: [
       { label: "Join a hackathon", text: "Build against real problems with a team, and put the result in front of founders and recruiters." },
-      { label: "Ask an expert (AMA)", text: "Live sessions where practitioners answer the questions books don't." },
+      { label: "Ask experts live", text: "Live sessions where practitioners answer the questions books don't." },
       { label: "Meet founders & investors", text: "Meetups and demo days where the right people are already in the room." },
     ],
+    cta: "Find my event",
     product: "GCODE Events",
     href: "/about-events",
     art: { name: "events-hero", width: 1200, height: 1103, alt: "An event listing and a confirmed hackathon ticket on a phone" },
@@ -68,7 +73,7 @@ const PANEL = "flex items-center justify-center overflow-hidden rounded-[18px] b
 /**
  * One job card. Both views stay mounted and cross-fade, so nothing remounts or reflows while the columns resize:
  * - the wide view is laid out at the open column's final width (container units), and the card clips it;
- * - the narrow view is the title, "Show me" and a peek of the picture.
+ * - the narrow view is the title, its call to action and a peek of the picture.
  * Below 1080px the cards stack and always show the wide view.
  */
 function NeedCard({ n, i, open, onOpen, onHover, onLeave }: { n: Need; i: number; open: boolean; onOpen: () => void; onHover: () => void; onLeave: () => void }) {
@@ -97,7 +102,7 @@ function NeedCard({ n, i, open, onOpen, onHover, onLeave }: { n: Need; i: number
         <span className="font-display text-[13px] font-bold text-pink">0{i + 1}</span>
         <h3 className="mt-2 font-display text-[28px] font-bold leading-[1.1] text-white">{n.job}</h3>
         <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-white">
-          Show me <span aria-hidden="true" className="transition-transform duration-300 group-hover/need:translate-x-1">→</span>
+          {n.cta} <span aria-hidden="true" className="transition-transform duration-300 group-hover/need:translate-x-1">→</span>
         </span>
         <div className={cn(PANEL, "mt-auto h-[230px] px-4 pt-4 opacity-80 transition-opacity duration-300 group-hover/need:opacity-100")}>
           <Art n={n} className="h-full min-h-0 w-auto max-w-full object-contain" />
@@ -140,7 +145,7 @@ function NeedCard({ n, i, open, onOpen, onHover, onLeave }: { n: Need; i: number
         </div>
         <p className="mt-4 min-h-[50px] text-[15.5px] leading-[1.6] text-white/75" role="tabpanel">{n.jobs[j].text}</p>
         <Link href={n.href} tabIndex={open ? 0 : -1} className="group/cta mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4 upto-1080:mt-5">
-          <span className="text-[13px] text-white/60">Show me how, with <b className="font-semibold text-white">{n.product}</b></span>
+          <span className="text-[13px] text-white/60"><b className="font-semibold text-white">{n.cta}</b> with {n.product}</span>
           <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-red text-white transition-[translate,background-color] duration-300 ease-brand group-hover/cta:translate-x-1 group-hover/cta:bg-red-hover">→</span>
         </Link>
       </div>
@@ -172,7 +177,7 @@ export default function Needs() {
           light
           chapter={<><span>02</span> Your next step</>}
           title="What do you need to get done?"
-          text="Solve a problem, get expert advice or get your work noticed. Pick one and we'll take you straight there."
+          text="Solve a problem, talk to an expert or get seen by the right people. Pick one and we'll take you straight there."
         />
         {/* .reveal sits on a wrapper whose classes never change: ScrollReveal adds .is-in to it by hand, and a
             re-render that rewrote className would strip it and hide the section again */}
