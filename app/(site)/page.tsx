@@ -21,7 +21,7 @@ export const metadata = {
 
 /**
  * Home storyboard, one job per section:
- * Hero (who it's for) -> 01 the gap (why) -> 02 what brings you here (need -> product explainer page)
+ * Hero (who it's for) -> 01 the gap (why) -> 02 your next step (job to be done -> product explainer page)
  * -> 03 how it works (how) -> word band + 04 is this you (belonging) -> 05 your move (pick a track, sign up)
  * -> 06 FAQ (doubts) -> closing CTA.
  * Backgrounds: page / white / navy (02) / white / navy band + white / page / white / navy footer,

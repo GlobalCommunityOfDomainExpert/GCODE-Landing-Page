@@ -156,7 +156,7 @@ const COL_CLASS: Record<(typeof COLS)[number], string> = {
 };
 
 /**
- * "02 What brings you here?" (the page's navy scene). Three jobs to be done in a row; the one in focus opens wide with
+ * "02 Your next step" (the page's navy scene). Three jobs to be done in a row; the one in focus opens wide with
  * smaller jobs as chips. The footer link leads to the page that explains the matching product, not straight into an app.
  */
 export default function Needs() {
@@ -170,9 +170,9 @@ export default function Needs() {
       <div className="wrap">
         <SectionHead
           light
-          chapter={<><span>02</span> What brings you here?</>}
-          title="Start with what you need."
-          text="Pick the job you need done. We'll show you the part of GCODE built for it."
+          chapter={<><span>02</span> Your next step</>}
+          title="What do you need to get done?"
+          text="Solve a problem, get expert advice or get your work noticed. Pick one and we'll take you straight there."
         />
         {/* .reveal sits on a wrapper whose classes never change: ScrollReveal adds .is-in to it by hand, and a
             re-render that rewrote className would strip it and hide the section again */}
