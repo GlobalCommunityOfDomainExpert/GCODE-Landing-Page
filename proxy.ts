@@ -12,10 +12,15 @@ import { AFTER_SIGN_IN } from "@/lib/site";
  * that 404). Here we forward the original path and drop that header. Per the Next docs, the zone then answers with a
  * full prefetch instead of a per-segment one.
  */
-// EVENTS_ZONE_URL / ADVISORY_ZONE_URL point a zone elsewhere, e.g. the apps' dev servers on localhost.
+// Production deployments use the production apps; previews and local dev use UAT.
+// EVENTS_ZONE_URL / ADVISORY_ZONE_URL override either, e.g. to point at the apps' dev servers on localhost.
+const PRODUCTION = process.env.VERCEL_ENV === "production";
 const ZONES: Record<string, string> = {
-  "/events": process.env.EVENTS_ZONE_URL || "https://events-uat.vercel.app",
-  "/advisory": process.env.ADVISORY_ZONE_URL || "https://advisory-uat.vercel.app",
+  "/events":
+    process.env.EVENTS_ZONE_URL || (PRODUCTION ? "https://gcode-events.vercel.app" : "https://events-uat.vercel.app"),
+  "/advisory":
+    process.env.ADVISORY_ZONE_URL ||
+    (PRODUCTION ? "https://gcode-advisory.vercel.app" : "https://advisory-uat.vercel.app"),
 };
 
 /**
