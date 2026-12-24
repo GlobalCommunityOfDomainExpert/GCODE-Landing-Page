@@ -1,23 +1,6 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Chapter } from "@/components/ui";
-
-const BAND = ["Connect", "Collaborate", "Contribute", "Mentor", "Build", "Grow"];
-
-/** Navy word band. Words are rendered twice so it can loop seamlessly if animated. */
-function Band() {
-  return (
-    <div className="overflow-hidden bg-navy py-5 text-white" aria-hidden="true">
-      <div className="flex w-max items-center gap-9">
-        {[...BAND, ...BAND].map((w, i) => (
-          <Fragment key={i}>
-            <span className="whitespace-nowrap font-display text-[clamp(20px,2.2vw,28px)] font-semibold tracking-[-0.02em] opacity-[.92]">{w}</span>
-            <i className="size-[7px] flex-none rounded-full bg-red"></i>
-          </Fragment>
-        ))}
-      </div>
-    </div>
-  );
-}
+import Band from "./Band";
 
 /** Paragraph block with a circled red tick on the left. */
 function Check({ children }: { children: ReactNode }) {
@@ -28,12 +11,12 @@ function Check({ children }: { children: ReactNode }) {
   );
 }
 
-/** "04 Is this you?" identity section. */
+/** "04 Is this you?" — word band on top, then identity section. */
 export default function Belong() {
   return (
     <section className="overflow-x-clip border-y border-line bg-white">
       <Band />
-      <div className="wrap grid grid-cols-[1.05fr_1fr] items-center gap-16 pb-[120px] pt-24 upto-880:grid-cols-1 upto-880:gap-12 upto-720:pb-20 upto-720:pt-16">
+      <div className="wrap grid grid-cols-[1.05fr_1fr] items-center gap-16 py-20 upto-720:py-14 upto-880:grid-cols-1 upto-880:gap-12">
         <div>
           <Chapter className="reveal"><span>04</span> Is this you?</Chapter>
           <h2 className="reveal mb-9 text-[clamp(32px,4vw,48px)]">Who belongs at GCODE</h2>
@@ -48,7 +31,7 @@ export default function Belong() {
                 <>A <b>founder</b> scaling a startup or MSME</>,
                 <>A <b>domain expert</b> ready to mentor and advise</>,
                 <>An <b>institution</b> preparing industry-ready graduates</>,
-                <>A <b>partner</b> that accelerates innovation</>,
+                <>An <b>investor</b> looking for founders early</>,
               ].map((li, i) => (
                 <li key={i} className="relative pl-[22px] text-[15px] before:absolute before:left-0 before:text-red before:content-['→']">{li}</li>
               ))}

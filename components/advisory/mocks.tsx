@@ -118,22 +118,14 @@ export function DirCard({ initials, tone, name, role, location, tags, price, bad
   );
 }
 
-export const PRODUCT_MENTOR: DirCardProps = {
-  initials: "AR",
-  tone: "navy",
-  name: "Product strategy mentor",
-  role: "Product & growth · 18 yrs",
-  location: "Bengaluru",
-  tags: ["Product", "Go-to-market"],
-  price: "₹1,500",
-};
 
 export function DirectoryPair() {
   return (
     <div className="grid w-full gap-3.5">
       <Toolbar />
       <div className="grid grid-cols-2 gap-3.5 upto-560:grid-cols-1">
-        <DirCard {...PRODUCT_MENTOR} />
+        <DirCard initials="NM" tone="navy" name="Fundraising mentor" role="Venture finance · 15 yrs" location="Mumbai"
+          tags={["Fundraising", "Pitch deck"]} price="₹2,000" />
         <DirCard initials="SK" tone="green" name="Compliance advisor" role="Regulatory & legal · 12 yrs" location="Online"
           tags={["Compliance", "MSME"]} price="Free" badge="Free session" certified={false} />
       </div>

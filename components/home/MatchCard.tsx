@@ -1,22 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { MATCH_ROLES } from "@/data/home";
-import { SIGNUP, icon } from "@/lib/site";
+import { icon } from "@/lib/site";
 import { reduceMotion } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
-const MS = 3800;
+const MS = 6500;
+
+type Match = { target: number; shown: number; swapping: boolean; tick: number; go: (n: number) => void };
+const MatchContext = createContext<Match | null>(null);
+
+/** Holds which role the hero shows, so the card and the photo change together. */
+export function MatchProvider({ children }: { children: ReactNode }) {
+  const [target, setTarget] = useState(0);
+  const [shown, setShown] = useState(0);
+  const [swapping, setSwapping] = useState(false);
+  const [tick, setTick] = useState(0); // remounts the active dot so its fill animation restarts
+
+  const go = (n: number) => {
+    setTarget(n);
+    setSwapping(true);
+    setTimeout(() => {
+      setShown(n);
+      setTick((t) => t + 1);
+      setSwapping(false);
+    }, 380);
+  };
+
+  return <MatchContext.Provider value={{ target, shown, swapping, tick, go }}>{children}</MatchContext.Provider>;
+}
+
+function useMatch(): Match {
+  const m = useContext(MatchContext);
+  if (!m) throw new Error("MatchCard and HeroPhotos need a <MatchProvider> around them");
+  return m;
+}
+
+/** Role and list items fade/slide out while swapping to the next group. */
+const swapClass = (swapping: boolean) => cn("transition-[opacity,translate] duration-[450ms] ease-brand", swapping && "translate-y-1.5 opacity-0");
+
+/** Hero photo stack: one photo per role, cross-fading in step with the card. */
+export function HeroPhotos() {
+  const { target } = useMatch();
+  return (
+    <>
+      {MATCH_ROLES.map((r, k) => (
+        <picture key={r.photo} className="contents">
+          <source srcSet={`/assets/img/${r.photo}.webp`} type="image/webp" />
+          <img
+            className={cn(
+              // Outgoing photo stays put under the incoming one until it is fully covered, so the
+              // fade never dips through to the dark backdrop; it then resets its zoom while hidden.
+              "absolute inset-0 h-full w-full object-cover object-[55%_30%] opacity-0 [scale:1.04]",
+              "[transition:opacity_400ms_linear_2400ms,scale_0s_linear_2800ms]",
+              k === target && "z-[1] opacity-100 [scale:1] [transition:opacity_2400ms_cubic-bezier(.45,0,.25,1),scale_9000ms_cubic-bezier(.2,.6,.2,1)]",
+              "in-data-[motion=off]:transition-none",
+              "upto-960:relative upto-960:col-start-1 upto-960:row-start-1 upto-960:aspect-[4/3.3] upto-960:h-auto upto-960:rounded-t-3xl",
+            )}
+            src={`/assets/img/${r.photo}.jpg`}
+            width={1600}
+            height={1030}
+            fetchPriority={k === 0 ? "high" : "low"}
+            alt={k === target ? r.alt : ""}
+            aria-hidden={k !== target}
+          />
+        </picture>
+      ))}
+    </>
+  );
+}
 
 /** Hero "I'm a ___" card that cycles through member groups while visible. */
 export default function MatchCard() {
   const ref = useRef<HTMLDivElement>(null);
-  const [target, setTarget] = useState(0);
-  const [shown, setShown] = useState(0);
-  const [swapping, setSwapping] = useState(false);
+  const { target, shown, swapping, tick, go } = useMatch();
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [tick, setTick] = useState(0); // remounts the active dot so its fill animation restarts
   const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
@@ -27,16 +87,6 @@ export default function MatchCard() {
     return () => io.disconnect();
   }, []);
 
-  const go = (n: number) => {
-    setTarget(n);
-    setSwapping(true);
-    setTimeout(() => {
-      setShown(n);
-      setTick((t) => t + 1);
-      setSwapping(false);
-    }, 220);
-  };
-
   useEffect(() => {
     if (reduce || paused || !visible) return;
     const t = setTimeout(() => go((target + 1) % MATCH_ROLES.length), MS);
@@ -44,15 +94,14 @@ export default function MatchCard() {
   }, [target, paused, visible, reduce]);
 
   const r = MATCH_ROLES[shown];
-  // Role and list items fade/slide out while swapping to the next group
-  const swap = cn("transition-[opacity,translate] duration-[280ms] ease-brand", swapping && "translate-y-1.5 opacity-0");
+  const swap = swapClass(swapping);
 
   return (
     <div
       ref={ref}
       className={cn(
-        "absolute bottom-8 left-8 z-[2] w-[384px] rounded-[20px] bg-white/96 px-[22px] pb-[18px] pt-[22px] shadow-[0_30px_60px_-20px_rgba(15,29,41,.55),0_0_0_1px_rgba(255,255,255,.6)] backdrop-blur-[10px]",
-        "upto-960:relative upto-960:bottom-auto upto-960:left-auto upto-960:w-auto upto-960:rounded-none upto-960:rounded-b-3xl upto-960:border upto-960:border-t-0 upto-960:border-line upto-960:bg-white upto-960:shadow-none",
+        "absolute bottom-6 left-6 z-[2] w-[344px] rounded-[18px] border border-white/40 bg-white/50 px-[18px] pb-3.5 pt-[18px] shadow-[0_24px_48px_-20px_rgba(15,29,41,.5)]",
+        "upto-960:relative upto-960:row-start-2 upto-960:bottom-auto upto-960:left-auto upto-960:w-auto upto-960:rounded-none upto-960:rounded-b-3xl upto-960:border upto-960:border-t-0 upto-960:border-line upto-960:bg-white upto-960:shadow-none",
       )}
       id="match"
       aria-live="polite"
@@ -62,19 +111,19 @@ export default function MatchCard() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="flex items-baseline gap-2.5">
-        <span className="font-display text-[26px] font-medium text-ink-2 upto-400:text-[22px]">I&apos;m</span>
-        <span className={cn("bg-[linear-gradient(transparent_68%,#c8323c2e_68%)] px-0.5 font-display text-[26px] font-extrabold tracking-[-0.02em] text-navy upto-400:text-[22px]", swap)}>{r.role}</span>
+      <div className="flex items-baseline gap-1.5">
+        <span className="font-display text-[24px] font-extrabold text-black [-webkit-text-stroke:0.3px_currentColor] upto-400:text-[22px]">I&apos;m</span>
+        <span className={cn("bg-[linear-gradient(transparent_68%,#c8323c2e_68%)] px-0.5 font-display text-[24px] font-extrabold tracking-[-0.02em] text-black [-webkit-text-stroke:0.4px_currentColor] upto-400:text-[22px]", swap)}>{r.role}</span>
       </div>
-      <p className="mb-2.5 mt-3.5 text-[12.5px] font-semibold uppercase tracking-[.06em] text-ink-2">GCODE connects you with</p>
-      <ul className="grid gap-2">
+      <p className="mb-2 mt-2.5 text-[12px] font-bold uppercase tracking-[.07em] text-black">As a member, you meet</p>
+      <ul className="grid gap-1.5">
         {r.items.map(([ic, t]) => (
-          <li key={t} className={cn("flex min-h-[50px] items-center gap-3 rounded-xl bg-[#1b30410a] py-[9px] pl-[9px] pr-3 text-[14.5px] font-medium leading-[1.3] text-navy nth-2:delay-[40ms] nth-3:delay-[80ms]", swap)}>
-            <img className="size-[30px] flex-none rounded-[9px] border border-line bg-white p-[5px]" src={icon(ic)} alt="" />{t}
+          <li key={t} className={cn("flex h-10 items-center gap-2.5 rounded-[10px] bg-white/45 py-1.5 pl-1.5 pr-2.5 text-[13px] font-semibold leading-[1.3] whitespace-nowrap text-black upto-960:h-auto upto-960:min-h-10 upto-960:whitespace-normal nth-2:delay-[40ms] nth-3:delay-[80ms]", swap)}>
+            <img className="size-[26px] flex-none rounded-[8px] border border-line bg-white p-1" src={icon(ic)} alt="" />{t}
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3.5 upto-400:flex-wrap">
+      <div className="mt-3 flex items-center gap-3 border-t border-navy/10 pt-3">
         <div className="flex gap-1.5" role="tablist" aria-label="Choose who you are">
           {MATCH_ROLES.map((role, k) => (
             <button
@@ -92,9 +141,6 @@ export default function MatchCard() {
             />
           ))}
         </div>
-        <a className="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-navy px-3.5 py-[9px] text-[13.5px] font-semibold text-white transition-colors duration-200 hover:bg-navy-2" href={SIGNUP}>
-          {r.cta} <span aria-hidden="true" className="transition-transform duration-200 ease-brand group-hover/cta:translate-x-[3px]">→</span>
-        </a>
       </div>
     </div>
   );

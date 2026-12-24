@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "02 How it works": the step nearest the middle of the viewport is highlighted; the rail fills up to it. */
+/** "03 How it works": the step nearest the middle of the viewport is highlighted; the rail fills up to it. */
 export default function HowItWorks() {
   const listRef = useRef<HTMLOListElement>(null);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -41,13 +41,14 @@ export default function HowItWorks() {
   }, [active]);
 
   return (
-    <section className="wrap grid grid-cols-[0.9fr_1.1fr] items-start gap-16 py-[120px] upto-960:grid-cols-1 upto-960:gap-9 upto-720:py-20" id="how">
+    <div className="bg-white">
+    <section className="wrap grid grid-cols-[0.9fr_1.1fr] items-start gap-16 py-24 upto-720:py-16 upto-960:grid-cols-1 upto-960:gap-9" id="how">
       <div className="sticky top-[100px] upto-960:static">
-        <Chapter className="reveal text-[17px] text-ink-2"><span>02</span> How it works</Chapter>
+        <Chapter className="reveal"><span>03</span> How it works</Chapter>
         <h2 className="reveal mb-4 text-[clamp(32px,4vw,48px)]">From sign-up to impact in four steps.</h2>
         <p className="reveal text-[17px] text-ink-2 [&_b]:text-navy">Whoever you are, the journey on GCODE follows the same arc: <b>connect</b>, <b>collaborate</b>, <b>contribute</b>.</p>
         <figure className="reveal relative mt-7 aspect-[16/10] overflow-hidden rounded-card shadow-[0_30px_60px_-40px_#1a2f3f80] upto-960:hidden">
-          <img className="h-full w-full object-cover" src="/assets/img/card-mentorship.jpg" alt="Two professionals in conversation" loading="lazy" />
+          <picture><source srcSet="/assets/img/photo-mentorship.webp" type="image/webp" /><img className="h-full w-full object-cover" src="/assets/img/photo-mentorship.jpg" alt="A senior advisor and a founder going through a business plan together" loading="lazy" /></picture>
           <figcaption aria-hidden="true" className="absolute bottom-3.5 left-3.5 flex items-center gap-2.5 rounded-full bg-[#ffffffeb] py-2 pl-2 pr-3.5 text-[13.5px] text-ink-2 shadow-[0_10px_24px_-14px_#1a2f3f80] backdrop-blur-[8px]">
             <b className="grid h-[30px] min-w-[30px] place-items-center rounded-full bg-red px-2 font-display text-[13px] text-white">{pad(active + 1)}</b>
             <span><strong className="font-semibold text-navy">Step {active + 1} of {HOW_STEPS.length}</strong> · {HOW_STEPS[active].phase}</span>
@@ -90,5 +91,6 @@ export default function HowItWorks() {
         })}
       </ol>
     </section>
+    </div>
   );
 }

@@ -1,18 +1,10 @@
 import type { NextConfig } from "next";
 
-// Old static URLs (e.g. /events.html) keep working by redirecting to the new routes.
-const legacyPages = [
-  "advisory", "events", "internships", "guest-lectures", "opportunities",
-  "for-startups", "for-institutions", "for-experts", "for-interns", "for-partners",
-];
-
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      { source: "/index.html", destination: "/", permanent: true },
-      ...legacyPages.map((p) => ({ source: `/${p}.html`, destination: `/${p}`, permanent: true })),
-    ];
-  },
+  // oracledb (infrastructure/database) loads optional native modules and reads wallet files at runtime; bundling it
+  // breaks both, so Node require()s it instead (same as the Events app).
+  serverExternalPackages: ["oracledb", "pg"],
+  // /events and /advisory are proxied to the Events and Advisory apps by proxy.ts (not rewrites: see the note there).
 };
 
 export default nextConfig;

@@ -7,12 +7,6 @@ import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
 const SOON = {
-  advisory: {
-    tag: <LaunchPill>Launching end of November 2026</LaunchPill>,
-    title: "GCODE Advisory is almost here",
-    body: "1:1 video sessions with domain experts — discovery, booking, payments and the call itself, all in one place. The platform is built and launches at the end of this month.",
-    subject: "Notify me when GCODE Advisory launches",
-  },
   opps: {
     tag: <LaunchPill grey>Coming soon</LaunchPill>,
     title: "Internships, jobs & projects are coming soon",
@@ -23,10 +17,10 @@ const SOON = {
 
 type Key = keyof typeof SOON;
 
-/** "Coming soon" dialog for unreleased products. Any link to #soon-advisory or #soon-opps opens it. */
+/** "Coming soon" dialog for unreleased products. Any link to #soon-opps opens it. */
 export default function SoonDialog() {
   // Always mounted (hidden) so the CSS open transition plays without waiting for a frame
-  const [key, setKey] = useState<Key>("advisory");
+  const [key, setKey] = useState<Key>("opps");
   const opened = useRef(false);
   const [open, setOpen] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);

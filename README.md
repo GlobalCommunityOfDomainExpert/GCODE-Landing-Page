@@ -1,58 +1,61 @@
-# GCODE landing site (Next.js)
+# GCODE's Official Landing Page
 
-Next.js 16 App Router + TypeScript + Tailwind CSS v4. Every page is statically prerendered.
+Marketing site for GCODE (Global Community of Domain Experts), with its own sign-in and sign-up.
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4.
+
+## Run locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm start        # serve the build
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000 (or: npx next dev -p 3003)
 ```
 
-## Structure
+Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
+
+## Environment
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING` | `.env.local` | Oracle connection, same as the Events app. |
+| `DB_WALLET_DIR` or `DB_WALLET_PEM_BASE64`, `DB_WALLET_PASSWORD` | `.env.local` | Autonomous DB wallet (base64 PEM on Vercel). |
+| `AUTH_SECRET` | `.env.local` | Signs the `gcode_session` JWT. Same value as Events, so one session works on both. |
+| `APP_URL` | `.env.local` | Origin for password-reset links. Defaults to the request's origin. |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | `.env.local` | The "Continue with Google" button and `/api/v1/auth/google`. Unset: no Google button. The site's origin must be under Authorized JavaScript origins for this Client ID; the client secret is not used. |
+| `NEXT_PUBLIC_DISABLE_ANIMATIONS` | `.env` | `true` turns off all animations (handy for screenshots). |
+
+`.env.local` is git-ignored. The site needs a Node server (`next start`), not static hosting, because of the auth API
+routes. On Vercel, set the same variables for Production and Preview.
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/about-advisory`, `/about-events`, `/solution-architecture` | Offerings: GCODE Advisory, GCODE Events, Solution Architecture |
+| `/advisory`, `/events` | Proxied to the Advisory and Events apps (`proxy.ts`) |
+| `/for-startups`, `/for-institutions`, `/for-experts`, `/for-interns`, `/for-partners`, `/for-investors` | Audience pages |
+| `/internships`, `/guest-lectures`, `/opportunities` | Upcoming offerings |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` | Full-page auth |
+| `/api/v1/auth/*` | Auth API (sign-up, verify-otp, select-role, sign-in, me, sign-out, forgot/reset password, google) |
+
+## Project layout
 
 ```
-app/                      routes (one folder per page)
-  layout.tsx              <html>, fonts, shared header, "coming soon" dialog, scroll reveal
-  page.tsx                home
-  advisory/ events/ internships/ guest-lectures/ opportunities/
-  [audience]/page.tsx     the five "GCODE for …" pages, generated from data/audiences.tsx
-  globals.css             Tailwind entry: brand tokens (@theme), base styles, keyframes, custom variants
-components/
-  ui/                     reusable building blocks — import from "@/components/ui"
-                          Button (+ buttonClass), Section, SectionHead, Chapter, Kicker, PageHero, Actions,
-                          Feature, Cards, Formats, StepsRow, FactBar, BenefitGroups, Split/SplitCol, Faq,
-                          Related, LinkCard(Grid), Photo, BrowserFrame, PhoneFrame, LaunchPill, Ticks
-  layout/                 Header, Footer, SubPage (inner-page shell + CTA), SoonDialog, ScrollReveal
-  home/                   home-page sections (Hero, MatchCard, GapMap, HowItWorks, Offerings, …)
-  advisory/mocks.tsx      Advisory UI illustrations (directory card, calendar, checkout, …)
-  events/EventCard.tsx    event tile + grid
-  AudiencePage.tsx        template for the audience pages
-data/                     page content kept out of the markup (audiences, events, home)
-lib/site.ts               links + nav data (OFFERINGS, AUDIENCES) shared by header, footer, related links
-lib/cn.ts                 cn(...) — joins class names and resolves Tailwind conflicts (tailwind-merge)
-lib/motion.ts             NEXT_PUBLIC_DISABLE_ANIMATIONS switch
-public/assets/            images
-_legacy/                  the previous static HTML site and its Python build script (reference only)
+app/(site)/          marketing pages, with the site header
+app/(auth)/          sign-in / sign-up pages, own full-page layout
+app/api/v1/auth/     auth routes, copied from GCODE Events
+server/              Events server code: auth module, session, HTTP handler, rate limit
+infrastructure/      Events database layer (node-oracledb)
+components/          layout, home sections, UI kit, Advisory/Events mock-ups
+data/                page copy (home, audiences, events, solution areas)
+lib/site.ts          URLs, nav items, shared constants
+lib/auth/            browser auth client, validators, password rules
 ```
 
-## Common edits
+## Accounts
 
-- **Nav / footer links** — `lib/site.ts`. Header, footer and "More ways to get involved" all read from it.
-- **Audience page copy** — `data/audiences.tsx`. Add an entry there and to `AUDIENCES` in `lib/site.ts` to create a new one.
-- **Events lists** — `data/events.ts`. Images are read from `public/assets/events/ev-{id}.webp`.
-- **New inner page** — create `app/<slug>/page.tsx`, wrap it in `<SubPage ctaTitle cta>`, and compose it from `@/components/ui`.
-- **"Coming soon" links** — link to `#soon-advisory` or `#soon-opps` (constants `ADVISORY`, `OPPS`); `SoonDialog` opens instead of navigating.
-- **Scroll fade-in** — add `reveal` to the element's classes. Don't put `reveal` on an element whose `className` React changes after mount (the change would drop the `is-in` class).
-- **Turn off animations** (e.g. for annotation tools) — set `NEXT_PUBLIC_DISABLE_ANIMATIONS=true` in `.env.local` and restart the dev server.
-
-## Styling (Tailwind v4)
-
-- **Brand tokens** live in `@theme` in `app/globals.css`: colours (`navy`, `navy-2`, `navy-deep`, `red`, `red-soft`, `pink`, `green`, `ink`, `ink-2`, `page`, `card`, `line`, `line-2`), fonts (`font-display`, `font-sans`), `ease-brand`, `rounded-card`. Use them as normal utilities: `bg-navy text-ink-2 border-line`.
-- **Breakpoints** — use `upto-960:`, `upto-720:` etc. They apply at that width *and below*, like the original `max-width` media queries. (Tailwind's own `max-[960px]:` stops 1px short.) Available: 1080, 1024, 960, 900, 880, 860, 720, 640, 600, 560, 480, 420, 400.
-- **Container** — `wrap` (max 1200px, 16/28px side padding).
-- **Section backgrounds** — `<Section tone="tint">` / `<Section tone="dark">` / `<Section tight>`. Cards inside adapt with `group-data-[tone=tint]/sec:` and `group-data-[tone=dark]/sec:` classes.
-- **Overriding a component's classes** — components that take `className` merge it with `cn()`, so `<Button className="rounded-full">` replaces the default radius.
-- Write class names out in full. Tailwind only generates classes it can see in the source, so don't build them from variables (`` `upto-${bp}:hidden` `` won't work).
-
-URLs dropped the `.html` suffix (`/events`, not `/events.html`); `next.config.ts` redirects the old URLs.
+Auth is the GCODE Events server code (`server/`, `infrastructure/database`, `app/api/v1/auth`), copied as-is and run
+here against the same database, so accounts, sign-up codes and rate limits are shared with Events. Keep those folders
+in sync with the Events repo when its auth changes. The session is the same `gcode_session` JWT Events issues; with the
+same `AUTH_SECRET` it is valid on both apps.
